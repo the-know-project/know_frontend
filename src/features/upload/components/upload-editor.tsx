@@ -13,7 +13,7 @@ import SizePickerForm from "./size-picker.form";
 import TagPickerForm from "./tag-picker.form";
 
 const UploadEditor = () => {
-  const { uploadData, updateCategories } = useUploadContext();
+  const { uploadData, updateCategories, updatePrivacy } = useUploadContext();
   const categoriesQuery = useGetCategories();
   const addCategories = useAddCategories();
   const [newCategory, setNewCategory] = useState("");
@@ -209,6 +209,30 @@ const UploadEditor = () => {
             </p>
           )}
         </form>
+      </section>
+
+      <section className="rounded-2xl border border-neutral-200/80 bg-white p-4 shadow-sm sm:p-5">
+        <div className="flex items-center justify-between gap-4">
+          <div>
+            <h3 className="font-helvetica text-lg font-bold text-neutral-900">
+              Privacy
+            </h3>
+            <p className="font-grotesk mt-1 text-sm leading-5 text-neutral-500">
+              Private artworks are hidden from public listings until you make
+              them public again.
+            </p>
+          </div>
+          <label className="font-grotesk flex shrink-0 items-center gap-2 text-sm font-medium text-neutral-800">
+            <input
+              type="checkbox"
+              checked={uploadData.isPrivacyToggled}
+              onChange={(event) => updatePrivacy(event.target.checked)}
+              className="h-5 w-5 accent-[#1E3A8A]"
+              aria-label="Keep this artwork private"
+            />
+            Private
+          </label>
+        </div>
       </section>
     </div>
   );

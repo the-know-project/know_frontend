@@ -15,6 +15,7 @@ export function convertToFormData(data: IUploadAssetServer): FormData {
 
   formData.append("userId", data.userId);
   formData.append("fileName", data.fileName);
+  formData.append("isPrivacyToggled", String(data.isPrivacyToggled ?? false));
 
   if (Array.isArray(data.asset)) {
     data.asset.forEach((file) => {
@@ -76,6 +77,7 @@ export function convertToFormDataWithJSON(data: IUploadAssetServer): FormData {
   formData.append("size", JSON.stringify(data.size));
   formData.append("categories", JSON.stringify(data.categories));
   formData.append("tags", JSON.stringify(data.tags));
+  formData.append("isPrivacyToggled", String(data.isPrivacyToggled ?? false));
 
   if (data.customMetadata) {
     formData.append("customMetadata", JSON.stringify(data.customMetadata));

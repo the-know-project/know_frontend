@@ -90,7 +90,7 @@ const ArtistInfoCard = ({
           >
             {artist.name}
           </button>
-          <p className="font-grotesk mt-1 truncate text-xs text-neutral-500">
+          <p className="font-grotesk mt-1 truncate text-xs text-neutral-500 capitalize">
             {artist.country || "Creator on Know"}
           </p>
         </div>

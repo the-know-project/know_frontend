@@ -3,9 +3,9 @@ import { PROFILE_OP } from "../../../data/profile.route";
 
 export interface IUpdateAssetRequest {
   fileId: string;
-  fileName: string;
+  fileName?: string;
   description?: string;
-  size: {
+  size?: {
     width?: number;
     height?: number;
     depth?: number;
@@ -16,8 +16,9 @@ export interface IUpdateAssetRequest {
     weightUnit?: string;
     aspectRatio?: string;
   };
-  categories: string[];
-  tags: string[];
+  categories?: string[];
+  tags?: string[];
+  isPrivacyToggled?: boolean;
 }
 
 export function updateAsset(data: IUpdateAssetRequest) {

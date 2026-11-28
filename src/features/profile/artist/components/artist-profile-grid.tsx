@@ -246,6 +246,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 image={post.highResUrl || post.url}
                 role={user.role as string}
                 isListed={post.isListed}
+                isPrivacyToggled={post.isPrivacyToggled}
                 onClick={() => handleOpenArtDetails(post)}
                 onEditPost={() => setEditingPost(post)}
                 onAddToCollection={() => setCollectionAssetId(post.fileId)}

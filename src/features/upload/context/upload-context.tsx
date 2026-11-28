@@ -16,6 +16,8 @@ export interface ICompleteUploadForm {
   tags: string[];
 
   categories: string[];
+
+  isPrivacyToggled: boolean;
 }
 
 export type TUploadInitialData = Partial<Omit<ICompleteUploadForm, "files">> & {
@@ -31,6 +33,7 @@ interface UploadContextType {
   updateTags: (tags: string[]) => void;
   updateDescription: (description: string) => void;
   updateCategories: (categories: string[]) => void;
+  updatePrivacy: (isPrivacyToggled: boolean) => void;
   getAllFormData: () => ICompleteUploadForm;
   resetForm: () => void;
 }
@@ -52,6 +55,7 @@ const defaultUploadData: ICompleteUploadForm = {
   },
   tags: [],
   categories: [],
+  isPrivacyToggled: false,
 };
 
 const UploadContext = createContext<UploadContextType | undefined>(undefined);
@@ -122,6 +126,10 @@ export const UploadProvider: React.FC<{
     });
   };
 
+  const updatePrivacy = (isPrivacyToggled: boolean) => {
+    setUploadData((prev) => ({ ...prev, isPrivacyToggled }));
+  };
+
   const getAllFormData = () => {
     return uploadData;
   };
@@ -139,6 +147,7 @@ export const UploadProvider: React.FC<{
     updateSizeInfo,
     updateTags,
     updateCategories,
+    updatePrivacy,
     getAllFormData,
     resetForm,
   };

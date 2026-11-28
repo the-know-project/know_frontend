@@ -5,6 +5,8 @@ import { useState, useRef, useEffect } from "react";
 import {
   Check,
   Ellipsis,
+  Eye,
+  EyeOff,
   FolderPlus,
   Pencil,
   Store,
@@ -17,12 +19,14 @@ import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useDeleteAsset } from "../artist/hooks/use-delete-asset";
+import { useUpdateAsset } from "../artist/hooks/use-update-asset";
 
 interface IProfileEditToggle {
   id: string;
 
   image: string;
   isListed: boolean;
+  isPrivacyToggled: boolean;
   onEditPost?: () => void;
   onAddToCollection?: () => void;
 }
@@ -31,11 +35,14 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   image,
   id,
   isListed,
+  isPrivacyToggled,
   onEditPost,
   onAddToCollection,
 }) => {
   const { mutateAsync: unlistAsset } = useUnlistAsset();
   const { mutateAsync: deleteAsset } = useDeleteAsset();
+  const { mutateAsync: updateAsset, isPending: isPrivacyUpdating } =
+    useUpdateAsset();
   const [editToggled, setEditToggled] = useState(false);
   const [isListModalToggled, setIsListModalToggled] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -95,6 +102,47 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   const handleListToggle = () => {
     setIsListModalToggled((prev) => !prev);
     setEditToggled(false);
+  };
+
+  const handlePrivacyToggle = async () => {
+    const makePrivate = !isPrivacyToggled;
+    const toastId = toast.loading(
+      makePrivate ? "Making artwork private" : "Making artwork public",
+      {
+        style: {
+          backgroundColor: "oklch(62.7% 0.194 149.214)",
+          fontSize: "12px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          fontWeight: "600",
+        },
+      },
+    );
+    try {
+      await updateAsset({ fileId: id, isPrivacyToggled: makePrivate });
+      toast.success(makePrivate ? "Artwork is private" : "Artwork is public", {
+        id: toastId,
+      });
+
+      toast.success(makePrivate ? "Artwork is private" : "Artwork is public", {
+        id: toastId,
+        icon: <ToastIcon />,
+        style: {
+          backgroundColor: "oklch(62.7% 0.194 149.214)",
+          fontSize: "15px",
+          fontFamily: "Space Grotesk",
+          color: "#ffffff",
+          fontWeight: "600",
+        },
+      });
+
+      closeMenu();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not update privacy",
+        { id: toastId },
+      );
+    }
   };
 
   const handleDeleteAsset = async () => {
@@ -221,6 +269,26 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
               </div>
 
               <div className="space-y-0.5">
+                <button
+                  type="button"
+                  disabled={isPrivacyUpdating}
+                  aria-pressed={isPrivacyToggled}
+                  onClick={() => void handlePrivacyToggle()}
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  {isPrivacyToggled ? (
+                    <Eye className="h-4 w-4 text-neutral-500" />
+                  ) : (
+                    <EyeOff className="h-4 w-4 text-neutral-500" />
+                  )}
+                  <span>
+                    {isPrivacyUpdating
+                      ? "Updating privacy…"
+                      : isPrivacyToggled
+                        ? "Make public"
+                        : "Make private"}
+                  </span>
+                </button>
                 <button
                   type="button"
                   onClick={() => {

@@ -32,6 +32,7 @@ export const UserAssetData = z.object({
   createdAt: z.date(),
   isListed: z.boolean(),
   isLocked: z.boolean(),
+  isPrivacyToggled: z.boolean().default(false),
   url: z.string().url(),
   highResUrl: z.string().url().optional(),
   extraUrls: z.array(z.string().url()).optional(),

@@ -23,6 +23,7 @@ export const useUploadAsset = () => {
         size: uploadInput.size,
         categories: uploadInput.categories,
         tags: uploadInput.tags,
+        isPrivacyToggled: uploadInput.isPrivacyToggled,
         customMetadata: uploadInput.customMetadata
           ? transformCustomMetadata(uploadInput.customMetadata)
           : undefined,

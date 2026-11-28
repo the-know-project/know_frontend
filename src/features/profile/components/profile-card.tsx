@@ -23,6 +23,7 @@ interface IProfileCard {
   role?: string;
 
   isListed: boolean;
+  isPrivacyToggled?: boolean;
   onClick?: () => void;
   onEditPost?: () => void;
   showEditControls?: boolean;
@@ -86,6 +87,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
   createdAt,
   image,
   isListed,
+  isPrivacyToggled = false,
   onClick,
   onEditPost,
   showEditControls = true,
@@ -104,6 +106,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
             image={image}
             id={id as string}
             isListed={isListed}
+            isPrivacyToggled={isPrivacyToggled}
             onEditPost={onEditPost}
             onAddToCollection={onAddToCollection}
           />

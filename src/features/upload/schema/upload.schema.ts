@@ -71,6 +71,7 @@ export const UploadAssetSchemaServer = z.object({
   size: SizePickerSchema,
   categories: z.array(z.string()),
   tags: z.array(z.string()),
+  isPrivacyToggled: z.boolean().default(false),
   customMetadata: z.record(z.string()).optional(),
 });
 
@@ -83,5 +84,6 @@ export const UploadAssetSchema = z.object({
   size: SizePickerSchema,
   categories: z.array(z.string()),
   tags: z.array(z.string()),
+  isPrivacyToggled: z.boolean().default(false),
   customMetadata: z.record(z.string()).optional(),
 });

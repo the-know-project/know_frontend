@@ -20,6 +20,7 @@ export interface UploadAssetForEdit {
   size: ISizePickerForm;
   categories: string[];
   tags: string[];
+  isPrivacyToggled?: boolean;
   url: string;
   extraUrls?: string[];
 }
@@ -89,6 +90,7 @@ const UploadCanvasContent = ({
       size: formData.size,
       categories: formData.categories || [],
       tags: formData.tags || [],
+      isPrivacyToggled: formData.isPrivacyToggled,
       customMetadata: formData.tags || [],
       onProgress: (percent) => {
         toast.loading(
@@ -110,6 +112,7 @@ const UploadCanvasContent = ({
               size: formData.size,
               categories: formData.categories || [],
               tags: formData.tags || [],
+              isPrivacyToggled: formData.isPrivacyToggled,
             })
           : await uploadAsset(uploadData);
       if (data.status === 200) {
@@ -229,6 +232,7 @@ const UploadCanvas = ({
         size: asset.size,
         categories: asset.categories,
         tags: asset.tags,
+        isPrivacyToggled: asset.isPrivacyToggled ?? false,
       }
     : undefined;
 
