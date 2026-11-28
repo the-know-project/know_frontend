@@ -37,6 +37,7 @@ export const createCollection = (input: CreateCollectionInput) => {
   if (input.profileImage) body.append("profileImage", input.profileImage);
   body.append("bannerPositionX", String(input.bannerPositionX ?? 50));
   body.append("bannerPositionY", String(input.bannerPositionY ?? 50));
+  body.append("isPrivacyToggled", String(input.isPrivacyToggled ?? false));
   return ApiClient.post<CreateCollectionResponse>(
     COLLECTIONS_ROUTES.CREATE_COLLECTION,
     body,
@@ -54,6 +55,9 @@ export const updateCollection = (input: UpdateCollectionInput) => {
   if (input.profileImage) body.append("profileImage", input.profileImage);
   body.append("bannerPositionX", String(input.bannerPositionX ?? 50));
   body.append("bannerPositionY", String(input.bannerPositionY ?? 50));
+  if (input.isPrivacyToggled !== undefined) {
+    body.append("isPrivacyToggled", String(input.isPrivacyToggled));
+  }
   return ApiClient.patch(COLLECTIONS_ROUTES.UPDATE_COLLECTION, body, {
     headers: { "Content-Type": undefined },
   });

@@ -9,8 +9,12 @@ export function useUpdateCollection() {
     mutationFn: (input: UpdateCollectionInput) =>
       unwrapCollectionRequest(updateCollection(input), "update collection"),
     onSuccess: (_result, input) =>
-      queryClient.invalidateQueries({
-        queryKey: ["collection", input.collectionId],
-      }),
+      Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["collection", input.collectionId],
+        }),
+        queryClient.invalidateQueries({ queryKey: ["artist-collections"] }),
+        queryClient.invalidateQueries({ queryKey: ["explore-artist-content"] }),
+      ]),
   });
 }

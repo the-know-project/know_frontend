@@ -460,6 +460,7 @@ export default function CollectionDetail({ collectionId }: Props) {
       },
       categories: asset.artCategories ?? [],
       tags: asset.artTags ?? [],
+      isPrivacyToggled: asset.isArtPrivacyToggled ?? false,
       url: asset.assetUrl,
     });
   };
@@ -517,6 +518,18 @@ export default function CollectionDetail({ collectionId }: Props) {
         },
       },
     );
+  };
+
+  const handlePrivacyToggle = (isPrivacyToggled: boolean) => {
+    update.mutate({
+      collectionId,
+      title: collection.title,
+      description: collection.description ?? "",
+      tags: collection.tags ?? [],
+      bannerPositionX: collection.bannerPositionX ?? 50,
+      bannerPositionY: collection.bannerPositionY ?? 50,
+      isPrivacyToggled,
+    });
   };
 
   const addTag = () => {
@@ -794,6 +807,25 @@ export default function CollectionDetail({ collectionId }: Props) {
                       className="ios-range-slider mt-2 block w-full"
                     />
                   </label>
+                </div>
+                <div className="rounded-lg border border-neutral-200 p-3">
+                  <label className="font-helvetica flex items-center gap-2 text-sm text-neutral-800">
+                    <input
+                      type="checkbox"
+                      checked={collection.isPrivacyToggled}
+                      disabled={update.isPending}
+                      onChange={(event) =>
+                        handlePrivacyToggle(event.target.checked)
+                      }
+                      className="h-5 w-5 accent-[#1E3A8A]"
+                      aria-label="Keep this collection private"
+                    />
+                    Keep this collection private
+                  </label>
+                  <p className="font-grotesk mt-1 text-xs leading-5 text-neutral-500">
+                    Private collections are hidden from public listings and
+                    detail. Each asset keeps its own visibility setting.
+                  </p>
                 </div>
                 <button
                   className="font-bebas rounded-md border !border-[#666666] bg-[#1E3A8A] px-2 py-1 text-sm tracking-wider text-white transition-all duration-300 hover:scale-105 active:scale-95 lg:px-3 lg:py-2 lg:text-base"

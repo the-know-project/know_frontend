@@ -8,6 +8,7 @@ export interface CreateCollectionInput {
   profileImage?: File | null;
   bannerPositionX?: number;
   bannerPositionY?: number;
+  isPrivacyToggled?: boolean;
 }
 
 export interface UpdateCollectionInput {
@@ -19,6 +20,7 @@ export interface UpdateCollectionInput {
   profileImage?: File | null;
   bannerPositionX?: number;
   bannerPositionY?: number;
+  isPrivacyToggled?: boolean;
 }
 
 export interface CollectionAssetInput {

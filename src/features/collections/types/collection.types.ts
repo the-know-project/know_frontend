@@ -19,6 +19,7 @@ export interface CollectionAsset {
     dimensionUnit?: string;
   } | null;
   isArtListed?: boolean;
+  isArtPrivacyToggled?: boolean;
   artistProfileUrl?: string | null;
   artistId?: string | null;
   artCreatedAt?: string | Date | null;
@@ -28,6 +29,7 @@ export interface CollectionAsset {
 export interface Collection {
   id: string;
   ownerId: string;
+  isPrivacyToggled: boolean;
   title: string;
   firstName: string;
   lastName: string;
@@ -53,6 +55,7 @@ export interface Collection {
 export interface CollectionOverview {
   id: string;
   title: string;
+  isPrivacyToggled?: boolean;
   description?: string | null;
   bannerUrl?: string | null;
   imageUrl?: string | null;
@@ -83,6 +86,21 @@ export interface ArtistAssetOverview {
   url: string;
   highResUrl?: string;
   price?: string | number;
+  description?: string | null;
+  categories?: string[];
+  tags?: string[];
+  size?: {
+    width?: number;
+    height?: number;
+    depth?: number;
+    diameter?: number;
+    length?: number;
+    weight?: number;
+    dimensionUnit?: string;
+    weightUnit?: string;
+    aspectRatio?: string;
+  };
+  isPrivacyToggled?: boolean;
   createdAt: string;
 }
 

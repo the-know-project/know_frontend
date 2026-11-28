@@ -4,12 +4,13 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { Check, ImagePlus, X } from "lucide-react";
+import { Check, Eye, EyeOff, ImagePlus, X } from "lucide-react";
 import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useAddAssetToCollection } from "../hooks/use-add-asset-to-collection";
 import { useArtistAssets } from "../hooks/use-artist-assets";
+import { useUpdateAsset } from "@/src/features/profile/artist/hooks/use-update-asset";
 
 interface Props {
   artistId: string;
@@ -28,6 +29,7 @@ export default function AssetPickerDialog({
   const [selectedAssetIds, setSelectedAssetIds] = useState<string[]>([]);
   const assetsQuery = useArtistAssets(artistId);
   const addAsset = useAddAssetToCollection();
+  const updateAsset = useUpdateAsset();
   const assets =
     assetsQuery.data?.pages.flatMap((page) => page.data.items) ?? [];
   const existingIds = new Set(existingAssetIds);
@@ -47,6 +49,27 @@ export default function AssetPickerDialog({
         ? selected.filter((id) => id !== fileId)
         : [...selected, fileId],
     );
+  };
+
+  const togglePrivacy = async (asset: (typeof assets)[number]) => {
+    const makePrivate = !asset.isPrivacyToggled;
+    const toastId = toast.loading(
+      makePrivate ? "Making artwork private" : "Making artwork public",
+    );
+    try {
+      await updateAsset.mutateAsync({
+        fileId: asset.fileId,
+        isPrivacyToggled: makePrivate,
+      });
+      toast.success(makePrivate ? "Artwork is private" : "Artwork is public", {
+        id: toastId,
+      });
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not update privacy",
+        { id: toastId },
+      );
+    }
   };
 
   const handleAddSelected = async () => {
@@ -193,43 +216,72 @@ export default function AssetPickerDialog({
                   const alreadyAdded = existingIds.has(asset.fileId);
                   const selected = selectedAssetIds.includes(asset.fileId);
                   return (
-                    <button
+                    <article
                       key={asset.fileId}
-                      type="button"
-                      disabled={alreadyAdded || addAsset.isPending}
-                      aria-pressed={selected || alreadyAdded}
-                      onClick={() => toggleAsset(asset.fileId)}
-                      className={`group relative overflow-hidden rounded-xl border text-left transition ${alreadyAdded ? "cursor-not-allowed opacity-55" : selected ? "border-blue-800 ring-2 ring-blue-800" : "border-neutral-200 hover:border-neutral-400"}`}
+                      className={`overflow-hidden rounded-xl border transition ${alreadyAdded ? "border-neutral-200 opacity-80" : selected ? "border-blue-800 ring-2 ring-blue-800" : "border-neutral-200"}`}
                     >
-                      <div className="relative aspect-square bg-neutral-100">
-                        {asset.url && (
-                          <Image
-                            src={asset.highResUrl || asset.url}
-                            alt={asset.name}
-                            fill
-                            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                            className="object-cover"
-                          />
-                        )}
-                        {(selected || alreadyAdded) && (
-                          <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-blue-800 text-white">
-                            {alreadyAdded ? (
+                      <button
+                        type="button"
+                        disabled={alreadyAdded || addAsset.isPending}
+                        aria-pressed={selected || alreadyAdded}
+                        onClick={() => toggleAsset(asset.fileId)}
+                        className="group relative block w-full text-left disabled:cursor-not-allowed"
+                      >
+                        <div className="relative aspect-square bg-neutral-100">
+                          {asset.url && (
+                            <Image
+                              src={asset.highResUrl || asset.url}
+                              alt={asset.name}
+                              fill
+                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                              className="object-cover"
+                            />
+                          )}
+                          {(selected || alreadyAdded) && (
+                            <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-blue-800 text-white">
                               <Check className="h-4 w-4" />
-                            ) : (
-                              <Check className="h-4 w-4" />
-                            )}
-                          </span>
-                        )}
-                      </div>
-                      <span className="font-grotesk block truncate p-2 text-sm font-medium capitalize">
-                        {asset.name}
-                      </span>
-                      {alreadyAdded && (
-                        <span className="font-grotesk absolute inset-x-0 bottom-10 bg-black/60 px-2 py-1 text-center text-xs text-white">
-                          Already in collection
+                            </span>
+                          )}
+                        </div>
+                        <span className="font-grotesk block truncate p-2 text-sm font-medium capitalize">
+                          {asset.name}
                         </span>
+                      </button>
+                      <div className="flex items-center justify-between gap-2 border-t px-2 py-2">
+                        <span className="font-grotesk text-xs text-neutral-500">
+                          {asset.isPrivacyToggled ? "Private" : "Public"}
+                        </span>
+                        <button
+                          type="button"
+                          disabled={updateAsset.isPending}
+                          aria-pressed={Boolean(asset.isPrivacyToggled)}
+                          aria-label={
+                            asset.isPrivacyToggled
+                              ? `Make ${asset.name} public`
+                              : `Make ${asset.name} private`
+                          }
+                          onClick={() => void togglePrivacy(asset)}
+                          className="font-grotesk inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
+                        >
+                          {asset.isPrivacyToggled ? (
+                            <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                          ) : (
+                            <EyeOff
+                              className="h-3.5 w-3.5"
+                              aria-hidden="true"
+                            />
+                          )}
+                          {asset.isPrivacyToggled
+                            ? "Make public"
+                            : "Make private"}
+                        </button>
+                      </div>
+                      {alreadyAdded && (
+                        <p className="font-grotesk border-t bg-neutral-50 px-2 py-1 text-center text-xs text-neutral-500">
+                          Already in collection
+                        </p>
                       )}
-                    </button>
+                    </article>
                   );
                 })}
               </div>
