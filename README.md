@@ -1,34 +1,37 @@
 <div align="center">
   <img src="src/assets/know-logo.png" alt="Know Logo" width="200" height="auto" />
 
-  # Welcome to Know 🎨
+# Welcome to Know 🎨
 
   <img src="src/assets/hero1.png" alt="Know Platform Welcome" width="600" height="auto" />
 
-  ### *Connecting Artists with Art Lovers Worldwide*
+### _Connecting Artists with Art Lovers Worldwide_
 
-  [![Next.js](https://img.shields.io/badge/Next.js-15.2.4-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-  [![React](https://img.shields.io/badge/React-19.0.0-blue?style=flat-square&logo=react)](https://reactjs.org/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-  [![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.1.3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+[![Next.js](https://img.shields.io/badge/Next.js-15.5-black?style=flat-square&logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.2-blue?style=flat-square&logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
+[![TailwindCSS](https://img.shields.io/badge/TailwindCSS-4.1.3-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
+
 </div>
 
 ---
 
 ## 📖 About Know
 
-**Know** is a modern, full-featured art marketplace platform that bridges the gap between talented artists and passionate art collectors. Our platform provides a seamless experience for artists to showcase and sell their work while offering buyers a curated selection of unique artpieces from around the world.
+**Know** is an art marketplace frontend connecting artists and art collectors. Artists can manage artwork and profiles, while buyers can discover, save, and order artwork.
 
 ### ✨ Key Features
 
-- 🎨 **Artist Profiles** - Comprehensive portfolios for artists to showcase their work
-- 🛒 **Buyer Experience** - Intuitive browsing and purchasing experience
-- 🔍 **Explore & Discover** - Advanced search and filtering capabilities
-- 🎯 **Personalization** - Tailored recommendations based on user preferences
-- 💳 **Secure Payments** - Integrated payment processing with multiple options
-- 📦 **Shipping Management** - Streamlined logistics for artwork delivery
-- 🔐 **Authentication** - Secure user registration and login system
-- 📧 **Mail Integration** - Automated communications and newsletters
+- 🖼️ **Artist tools** - Create and edit artwork listings with descriptions, sizes, categories, tags, and privacy settings
+- 🔍 **Explore** - Discover artwork with category and preference selection, price and availability filters, sorting, and semantic search
+- ❤️ **Community** - Like artwork, comment on posts, and follow artists
+- 🗂️ **Collections** - Create collections and organize artwork
+- 🛍️ **Buyer dashboard** - Manage cart items and quantities, and review pending and completed orders
+- 🚚 **Checkout flow** - Enter shipping information, select a payment method, review an order, and view the completion screen
+- 🎯 **Personalization** - Choose preferred art styles and categories
+- 🔐 **Accounts** - Sign up, sign in with email or Google, verify email with a code, and recover a password
+- 📊 **Artist insights** - View artist and sales metrics, followers, and post performance
+- 🔔 **Notifications** - View and manage account notifications
 
 ---
 
@@ -40,45 +43,48 @@
 know_frontend/
 ├── src/
 │   ├── app/                    # Next.js App Router
-│   │   ├── (auth)/            # Authentication routes
-│   │   ├── (root)/            # Main application routes
-│   │   ├── artist-profile/    # Artist profile pages
-│   │   ├── buyer-profile/     # Buyer profile pages
-│   │   ├── explore/           # Discovery and search
-│   │   ├── personalize/       # Personalization features
-│   │   ├── publish/           # Content publishing
-│   │   └── upload/            # File upload functionality
+│   │   ├── (auth)/              # Sign-in, sign-up, verification, and recovery
+│   │   ├── (root)/              # Landing page
+│   │   ├── artist-profile/      # Artist profile and artwork
+│   │   ├── buyer-profile/       # Cart and order dashboard
+│   │   ├── checkout/            # Shipping and payment checkout screens
+│   │   ├── collections/         # Create and view collections
+│   │   ├── explore/             # Artwork discovery
+│   │   ├── personalize/         # Art preferences
+│   │   └── upload/              # Artist artwork upload and editing
 │   │
-│   ├── features/              # Feature-based modules
-│   │   ├── asset/            # Asset management
-│   │   ├── auth/             # Authentication logic
-│   │   ├── explore/          # Search and discovery
-│   │   ├── payments/         # Payment processing
-│   │   ├── profile/          # User profiles
-│   │   └── shipping/         # Logistics management
+│   ├── features/                # Feature modules and backend API routes
+│   │   ├── auth/                # Authentication and access guards
+│   │   ├── cart/                # Cart management
+│   │   ├── collections/         # Artwork collections
+│   │   ├── explore/             # Search, likes, and comments
+│   │   ├── metrics/             # Follows and artist metrics
+│   │   ├── notifications/       # Notifications
+│   │   ├── orders/              # Orders and summaries
+│   │   ├── personalize/         # User preferences
+│   │   ├── profile/             # Buyer and artist profiles
+│   │   ├── shipping/            # Shipping information
+│   │   └── upload/              # Artwork uploads
 │   │
-│   ├── shared/               # Shared components and utilities
-│   ├── lib/                  # Third-party library configurations
-│   ├── utils/                # Utility functions
-│   ├── config/               # Application configuration
-│   ├── constants/            # Application constants
-│   └── assets/               # Static assets and images
+│   ├── shared/                 # Shared components and utilities
+│   └── config/                 # API and environment configuration
 │
-├── public/                   # Public static files
-└── components.json           # shadcn/ui configuration
+├── lib/                        # Shared library code
+├── public/                     # Public static files
+└── components.json             # UI component configuration
 ```
 
 ### Tech Stack
 
-| Category | Technologies |
-|----------|-------------|
-| **Framework** | Next.js 15.2.4 with App Router |
-| **Frontend** | React 19, TypeScript 5 |
-| **Styling** | TailwindCSS 4.1.3, DaisyUI, Framer Motion |
-| **State Management** | Redux Toolkit, Zustand, React Query |
-| **Forms** | React Hook Form, Formik, Yup/Zod validation |
-| **UI Components** | Radix UI, Lucide Icons, Tabler Icons |
-| **Development** | ESLint, Prettier, Commitizen |
+| Category                 | Technologies                           |
+| ------------------------ | -------------------------------------- |
+| **Framework**            | Next.js 15.5 with App Router           |
+| **Frontend**             | React 19.2, TypeScript 5.7             |
+| **Styling and motion**   | Tailwind CSS 4, DaisyUI, Framer Motion |
+| **State and data**       | Redux Toolkit, Zustand, TanStack Query |
+| **Forms and validation** | React Hook Form, Formik, Yup, Zod      |
+| **UI and icons**         | Radix UI, Headless UI, Lucide, Tabler  |
+| **Tooling**              | Biome, ESLint, Prettier                |
 
 ### Key Design Patterns
 
@@ -96,42 +102,41 @@ know_frontend/
 
 Before you begin, make sure you have the following installed:
 
-- **Node.js** (v18.0.0 or higher)
-- **npm** (v8.0.0 or higher) or **yarn**
+- **Node.js** (v18.18 or higher)
+- **npm**
 - **Git**
 
 ### Quick Start
 
 1. **Clone the repository**
+
    ```bash
-   git clone https://github.com/yourusername/know_frontend.git
+   git clone <repository-url>
    cd know_frontend
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
-   # or
-   yarn install
    ```
 
-3. **Set up environment variables**
-   ```bash
-   cp .env.example .env.local
-   ```
+3. **Configure the backend**
 
-   Edit `.env.local` and add your configuration:
+   Create `.env.local` in the project root and set the backend API URLs and server-side API key:
+
    ```env
-   NEXT_PUBLIC_API_URL=your_api_url_here
-   NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=your_stripe_key_here
-   # Add other environment variables as needed
+   NEXT_PUBLIC_PROD_URL=https://your-production-api.example.com
+   NEXT_PUBLIC_STAGING_URL=http://localhost:8080
+   APP_API_KEY=your_backend_api_key
    ```
+
+   `NEXT_PUBLIC_STAGING_URL` defaults to `http://localhost:8080`. Set both API URLs to match your backend environments. Keep `APP_API_KEY` private; it is sent by the server-side API proxy and must not use a `NEXT_PUBLIC_` prefix.
 
 4. **Run the development server**
+
    ```bash
    npm run dev
-   # or
-   yarn dev
    ```
 
 5. **Open your browser**
@@ -140,12 +145,12 @@ Before you begin, make sure you have the following installed:
 
 ### Available Scripts
 
-| Command | Description |
-|---------|-------------|
-| `npm run dev` | Start the development server with Turbopack |
-| `npm run build` | Build the application for production |
-| `npm run start` | Start the production server |
-| `npm run lint` | Run ESLint to check code quality |
+| Command         | Description                                 |
+| --------------- | ------------------------------------------- |
+| `npm run dev`   | Start the development server with Turbopack |
+| `npm run build` | Build the application for production        |
+| `npm run start` | Start the production server                 |
+| `npm run lint`  | Run the configured Next.js lint command     |
 
 ### Production Deployment
 
@@ -172,32 +177,23 @@ npm run start
 
 ### Environment Variables
 
-Create a `.env.local` file in the root directory with the following variables:
+The frontend uses these environment variables for its backend API proxy:
 
 ```env
-# API Configuration
-NEXT_PUBLIC_API_URL=https://your-backend-api.com
+# Backend API base URLs
+NEXT_PUBLIC_PROD_URL=https://your-production-api.example.com
+NEXT_PUBLIC_STAGING_URL=http://localhost:8080
 
-# Authentication
-NEXT_PUBLIC_AUTH_SECRET=your-auth-secret
-
-# Payment Processing
-NEXT_PUBLIC_STRIPE_PUBLISHABLE_KEY=pk_your_stripe_key
-
-# Database (if applicable)
-DATABASE_URL=your_database_connection_string
-
-# Email Service
-SMTP_HOST=your-smtp-host
-SMTP_PORT=587
-SMTP_USER=your-smtp-user
-SMTP_PASSWORD=your-smtp-password
+# Required by the server-side backend proxy
+APP_API_KEY=your_backend_api_key
 ```
+
+The app selects `NEXT_PUBLIC_PROD_URL` in production and `NEXT_PUBLIC_STAGING_URL` otherwise. Backend-backed features require a reachable API configured for this frontend.
 
 ### Customization
 
 - **Themes**: Modify `tailwind.config.ts` for custom styling
-- **Components**: Update `components.json` for shadcn/ui configuration
+- **Components**: Update `components.json` for UI component configuration
 - **Fonts**: Add custom fonts in `src/app/fonts/`
 - **Assets**: Place images and static files in `src/assets/` or `public/`
 
@@ -221,15 +217,14 @@ We use Prettier and ESLint for code formatting and linting. Run the following be
 
 ```bash
 npm run lint
-npx prettier --write .
+npx prettier --check README.md
 ```
+
 ---
 
-## 📞 Support & Contact
+## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/yourusername/know_frontend/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/yourusername/know_frontend/discussions)
-- **Email**: support@know-platform.com
+For project support, contact the repository maintainers or open an issue in the project repository.
 
 ---
 
@@ -238,5 +233,6 @@ npx prettier --write .
 
   <img src="src/assets/trusted.jpeg" alt="Trusted Platform" width="400" height="auto" />
 
-  ### *Building the Future of Art Commerce*
+### _Building the Future of Art Commerce_
+
 </div>
