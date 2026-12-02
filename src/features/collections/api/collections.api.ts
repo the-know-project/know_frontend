@@ -10,7 +10,15 @@ import type {
   CollectionViewResponse,
 } from "../dto/collection.dto";
 import type { ArtistCollectionsPage } from "../types/collection.types";
-import { COLLECTIONS_ROUTES } from "../routes/collections.routes";
+import {
+  COLLECTION_LINKS_ROUTES,
+  COLLECTIONS_ROUTES,
+} from "../routes/collections.routes";
+import type {
+  CollectionPublicLinkInput,
+  CollectionPublicLinkResponse,
+  SharedCollectionResponse,
+} from "../dto/collection-link.dto";
 
 export const fetchArtistCollections = (
   artistId: string,
@@ -87,4 +95,26 @@ export const unlikeCollection = (input: CollectionMetricInput) =>
 export const fetchArtistAssets = (artistId: string, page: number, limit = 12) =>
   ApiClient.get<import("../types/collection.types").ArtistAssetsPage>(
     `/api/asset/artist-content?${new URLSearchParams({ artistId, type: "posts", page: String(page), limit: String(limit) })}`,
+  );
+
+export const fetchCollectionPublicLink = (collectionId: string) =>
+  ApiClient.get<CollectionPublicLinkResponse>(
+    `${COLLECTION_LINKS_ROUTES.COLLECTION_LINKS}/${encodeURIComponent(collectionId)}`,
+  );
+
+export const createOrReplaceCollectionPublicLink = (
+  input: CollectionPublicLinkInput,
+) =>
+  ApiClient.post<CollectionPublicLinkResponse>(
+    `${COLLECTION_LINKS_ROUTES.COLLECTION_LINKS}/${encodeURIComponent(input.collectionId)}`,
+  );
+
+export const deleteCollectionPublicLink = (input: CollectionPublicLinkInput) =>
+  ApiClient.delete<CollectionPublicLinkResponse>(
+    `${COLLECTION_LINKS_ROUTES.COLLECTION_LINKS}/${encodeURIComponent(input.collectionId)}`,
+  );
+
+export const fetchSharedCollectionByToken = (token: string) =>
+  ApiClient.get<SharedCollectionResponse>(
+    `${COLLECTION_LINKS_ROUTES.PUBLIC_COLLECTIONS}/${encodeURIComponent(token)}`,
   );
