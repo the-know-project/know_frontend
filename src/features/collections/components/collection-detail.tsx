@@ -18,12 +18,13 @@ import {
   Plus,
   X,
   SlidersHorizontal,
+  Share2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { toast } from "sonner";
 import { IconThumbUp, IconThumbUpFilled } from "@tabler/icons-react";
-import { useTokenStore } from "@/src/features/auth/state/store/token.store";
+import { useRoleStore, useTokenStore } from "@/src/features/auth/state/store";
 import ArtDetails from "@/src/shared/components/art-details";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
@@ -43,6 +44,7 @@ import UploadCanvas, {
   type UploadAssetForEdit,
 } from "@/src/features/upload/components/upload-canvas";
 import type { CollectionAsset } from "../types/collection.types";
+import CollectionPublicLinkDialog from "./collection-public-link-dialog";
 
 interface Props {
   collectionId: string;
@@ -240,7 +242,9 @@ function CollectionAssetActionsToggle({
 
 export default function CollectionDetail({ collectionId }: Props) {
   const router = useRouter();
-  const viewerId = useTokenStore((state) => state.user?.id);
+  const viewer = useTokenStore((state) => state.user);
+  const role = useRoleStore((state) => state.role);
+  const viewerId = viewer?.id;
   const [title, setTitle] = useState<string | null>(null);
   const [description, setDescription] = useState<string | null>(null);
   const [tags, setTags] = useState<string[] | null>(null);
@@ -268,6 +272,7 @@ export default function CollectionDetail({ collectionId }: Props) {
   const [priceTier, setPriceTier] = useState<
     "middle" | "high" | "premium" | null
   >(null);
+  const [publicLinkDialogOpen, setPublicLinkDialogOpen] = useState(false);
   const collectionQuery = useCollection(collectionId);
   const categoriesQuery = useGetCategories();
   const collection = collectionQuery.data?.data;
@@ -284,6 +289,7 @@ export default function CollectionDetail({ collectionId }: Props) {
   const owner = Boolean(
     collection && viewerId && collection.ownerId === viewerId,
   );
+  const canManagePublicLink = Boolean(owner && role === "ARTIST");
   const collectionTags = tags ?? collection?.tags ?? [];
   const displayedTags =
     collectionTags.length > 0 ? collectionTags : ["Know Creator"];
@@ -664,15 +670,27 @@ export default function CollectionDetail({ collectionId }: Props) {
             </button>
           </>
         )}
-        <button
-          type="button"
-          onClick={() => router.back()}
-          aria-label="Back to collections"
-          className="font-bebas absolute top-4 right-4 z-20 inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/55 px-4 text-sm font-medium tracking-wider text-white shadow-md backdrop-blur transition hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
-        >
-          <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-          Back
-        </button>
+        <div className="absolute top-4 right-4 z-20 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => router.back()}
+            aria-label="Back to collections"
+            className="font-bebas inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/55 px-4 text-sm font-medium tracking-wider text-white shadow-md backdrop-blur transition hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+          >
+            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            Back
+          </button>
+          {canManagePublicLink && (
+            <button
+              type="button"
+              onClick={() => setPublicLinkDialogOpen(true)}
+              className="font-bebas inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/55 px-4 text-sm font-medium tracking-wider text-white shadow-md backdrop-blur transition hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              <Share2 className="h-4 w-4" aria-hidden="true" />
+              Manage public link
+            </button>
+          )}
+        </div>
       </div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-12">
         <div className="relative -mt-12 flex items-end gap-4">
@@ -1277,6 +1295,11 @@ export default function CollectionDetail({ collectionId }: Props) {
           />
         </div>
       )}
+      <CollectionPublicLinkDialog
+        collectionId={collectionId}
+        open={canManagePublicLink && publicLinkDialogOpen}
+        onClose={() => setPublicLinkDialogOpen(false)}
+      />
       <ArtDetails />
     </main>
   );
