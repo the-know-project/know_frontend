@@ -9,3 +9,8 @@ export enum COLLECTIONS_ROUTES {
   LIKE_COLLECTION = "/api/collections/likeCollection",
   UNLIKE_COLLECTION = "/api/collections/unlikeCollection",
 }
+
+export enum COLLECTION_LINKS_ROUTES {
+  COLLECTION_LINKS = "/api/collection-links",
+  PUBLIC_COLLECTIONS = "/api/collection-links/public",
+}
