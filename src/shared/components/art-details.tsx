@@ -31,7 +31,11 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import ReactDOM from "react-dom";
 
-const ArtDetails = () => {
+interface ArtDetailsProps {
+  readOnly?: boolean;
+}
+
+const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
   const [mounted, setMounted] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
   const artistPortalId = useArtistPortalStore((state) => state.artistId);
@@ -196,26 +200,41 @@ const ArtDetails = () => {
                     {/* Header */}
                     <div className="flex items-center justify-between bg-transparent px-4 py-4">
                       <div className="flex min-w-0 flex-1 items-center gap-3">
-                        <button
-                          type="button"
-                          onClick={() =>
-                            exploreContent?.userId &&
-                            openArtistPortal(exploreContent.userId)
-                          }
-                          aria-label={`Open ${exploreContent?.creatorName || "artist"}'s profile`}
-                          className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 p-1 backdrop-blur-lg"
-                        >
-                          <Image
-                            src={
-                              exploreContent?.creatorProfileUrl ||
-                              BlankProfilePicture
+                        {readOnly ? (
+                          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 p-1 backdrop-blur-lg">
+                            <Image
+                              src={
+                                exploreContent?.creatorProfileUrl ||
+                                BlankProfilePicture
+                              }
+                              alt="creator_profile"
+                              width={32}
+                              height={32}
+                              className="rounded-full object-contain object-center select-none"
+                            />
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              exploreContent?.userId &&
+                              openArtistPortal(exploreContent.userId)
                             }
-                            alt="creator_profile"
-                            width={32}
-                            height={32}
-                            className="rounded-full object-contain object-center select-none"
-                          />
-                        </button>
+                            aria-label={`Open ${exploreContent?.creatorName || "artist"}'s profile`}
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/20 p-1 backdrop-blur-lg"
+                          >
+                            <Image
+                              src={
+                                exploreContent?.creatorProfileUrl ||
+                                BlankProfilePicture
+                              }
+                              alt="creator_profile"
+                              width={32}
+                              height={32}
+                              className="rounded-full object-contain object-center select-none"
+                            />
+                          </button>
+                        )}
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-3">
                             <h1 className="font-helvetica min-w-0 flex-1 text-lg font-bold text-white capitalize">
@@ -223,17 +242,23 @@ const ArtDetails = () => {
                             </h1>
                           </div>
                           <div className="font-grotesk flex gap-1 text-xs tracking-wide text-neutral-300 capitalize sm:text-sm">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                exploreContent?.userId &&
-                                openArtistPortal(exploreContent.userId)
-                              }
-                              className="font-grotesk text-sm capitalize hover:text-white"
-                            >
-                              {exploreContent?.creatorName}
-                            </button>
-                            {followerId !== exploreContent?.userId && (
+                            {readOnly ? (
+                              <span className="font-grotesk text-sm capitalize">
+                                {exploreContent?.creatorName}
+                              </span>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  exploreContent?.userId &&
+                                  openArtistPortal(exploreContent.userId)
+                                }
+                                className="font-grotesk text-sm capitalize hover:text-white"
+                              >
+                                {exploreContent?.creatorName}
+                              </button>
+                            )}
+                            {!readOnly && followerId !== exploreContent?.userId && (
                               <button
                                 type="button"
                                 onClick={() =>
@@ -266,7 +291,22 @@ const ArtDetails = () => {
                               {exploreContent?.artName}
                             </h2>
 
-                            {exploreContent && (
+                            {exploreContent && readOnly && (
+                              <div
+                                aria-label={`${formatViewCount(exploreContent.numOfLikes)} likes`}
+                                className="inline-flex shrink-0 items-center gap-1 text-neutral-300"
+                              >
+                                <IconThumbUp
+                                  width={22}
+                                  height={22}
+                                  aria-hidden="true"
+                                />
+                                <span className="font-grotesk text-xs font-semibold text-white">
+                                  {formatViewCount(exploreContent.numOfLikes)}
+                                </span>
+                              </div>
+                            )}
+                            {exploreContent && !readOnly && (
                               <button
                                 type="button"
                                 onClick={() => void toggleLike()}
@@ -362,24 +402,26 @@ const ArtDetails = () => {
                           )}
                         </div>
 
-                        <div className="grid w-full grid-cols-1 gap-8 bg-[#FAFAFA] lg:grid-cols-3">
-                          {/* Left side for comments */}
-                          <div className="lg:col-span-2">
-                            <ExploreCommentSection
-                              fileId={exploreContent?.id || ""}
-                            />
-                          </div>
-                          {/* Right side for artist info */}
-                          <div>
-                            {exploreContent?.userId && (
-                              <ExploreArtistInfo
-                                artistId={exploreContent.userId}
-                                userId={followerId}
-                                artwork={exploreContent}
+                        {!readOnly && (
+                          <div className="grid w-full grid-cols-1 gap-8 bg-[#FAFAFA] lg:grid-cols-3">
+                            {/* Left side for comments */}
+                            <div className="lg:col-span-2">
+                              <ExploreCommentSection
+                                fileId={exploreContent?.id || ""}
                               />
-                            )}
+                            </div>
+                            {/* Right side for artist info */}
+                            <div>
+                              {exploreContent?.userId && (
+                                <ExploreArtistInfo
+                                  artistId={exploreContent.userId}
+                                  userId={followerId}
+                                  artwork={exploreContent}
+                                />
+                              )}
+                            </div>
                           </div>
-                        </div>
+                        )}
                       </div>
                     </div>
 
@@ -407,7 +449,7 @@ const ArtDetails = () => {
         </div>,
         document.body,
       )}
-      {artistPortalId && (
+      {!readOnly && artistPortalId && (
         <ArtistPortal artistId={artistPortalId} onClose={closeArtistPortal} />
       )}
     </>
