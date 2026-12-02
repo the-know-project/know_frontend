@@ -12,6 +12,7 @@ import {
   MoreHorizontal,
   Plus,
   RefreshCw,
+  Share2,
   Trash2,
 } from "lucide-react";
 import Link from "next/link";
@@ -32,6 +33,9 @@ import { useArtistCollections } from "@/src/features/collections/hooks/use-artis
 import CollectionPickerDialog from "@/src/features/collections/components/collection-picker-dialog";
 import type { CollectionOverview } from "@/src/features/collections/types/collection.types";
 import { useDeleteCollection } from "@/src/features/collections/hooks/use-delete-collection";
+import { useRoleStore, useTokenStore } from "@/src/features/auth/state/store";
+import { selectUser } from "@/src/features/auth/state/selectors/token.selectors";
+import CollectionPublicLinkDialog from "@/src/features/collections/components/collection-public-link-dialog";
 
 interface ArtistProfileGridProps {
   user: IUser;
@@ -39,6 +43,11 @@ interface ArtistProfileGridProps {
 
 const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
   const canFetch = useCanFetchData();
+  const viewer = useTokenStore(selectUser);
+  const role = useRoleStore((state) => state.role);
+  const canManageCollectionLinks = Boolean(
+    viewer && viewer.id === user.id && role === "ARTIST",
+  );
   const [activeToggle, setActiveToggle] = useState<string>("posts");
   const [mounted, setMounted] = useState(false);
   const tabRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -51,6 +60,9 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
     null,
   );
   const [deleteErrorId, setDeleteErrorId] = useState<string | null>(null);
+  const [linkDialogCollectionId, setLinkDialogCollectionId] = useState<
+    string | null
+  >(null);
   const deleteCollection = useDeleteCollection();
 
   const toggleExploreContent = useToggleExploreContent();
@@ -454,6 +466,19 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 </button>
                 {openCollectionMenu === collection.id && (
                   <div className="absolute top-12 right-0 min-w-40 rounded-xl border border-neutral-200 bg-neutral-50 p-1.5 shadow-xl">
+                    {canManageCollectionLinks && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setOpenCollectionMenu(null);
+                          setLinkDialogCollectionId(collection.id);
+                        }}
+                        className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-neutral-700 transition hover:bg-neutral-100"
+                      >
+                        <Share2 className="h-4 w-4" />
+                        Manage link
+                      </button>
+                    )}
                     <button
                       type="button"
                       disabled={deleteCollection.isPending}
@@ -528,6 +553,13 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
           </Link>,
           document.body,
         )}
+      {linkDialogCollectionId && (
+        <CollectionPublicLinkDialog
+          collectionId={linkDialogCollectionId}
+          open={Boolean(linkDialogCollectionId)}
+          onClose={() => setLinkDialogCollectionId(null)}
+        />
+      )}
     </section>
   );
 };
