@@ -21,4 +21,5 @@ export const SKIP_AUTH = [
   "/api/auth/send-otp-to-existing-email",
   "/api/auth/validate-otp",
   "/api/auth/create-new-password",
+  "/api/collection-links/public/",
 ];
