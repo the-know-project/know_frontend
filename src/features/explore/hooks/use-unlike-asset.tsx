@@ -30,7 +30,6 @@ export const useUnlikeAsset = () => {
         return result.error;
       }
 
-      console.log(result);
       return result.value;
     },
   });

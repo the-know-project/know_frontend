@@ -165,9 +165,6 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
               }}
             >
               <ExploreForm
-                onSearch={(query) => {
-                  console.log(`Searching for ${query}`);
-                }}
                 placeholder="Explore"
                 debounceMs={1000}
               />
@@ -188,9 +185,6 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
 
         <div className="hidden w-full sm:flex sm:max-w-[300px] lg:max-w-[500px]">
           <ExploreForm
-            onSearch={(query) => {
-              console.log(`Searching for ${query}`);
-            }}
             placeholder="Explore"
             debounceMs={300}
           />

@@ -6,7 +6,6 @@ import { fetchUserLikes } from "../api/fetch-user-likes/route";
 import { ExploreError } from "../errors/explore.error";
 import { useLikedAssetsActions } from "../state/liked-assets-store";
 import { useLikedAssetsWithCounts } from "./use-fetch-liked-assets";
-import { showLog } from "@/src/utils/logger";
 import { selectUserId } from "../../auth/state/selectors/token.selectors";
 
 export const useSyncLikedAssets = () => {
@@ -62,10 +61,6 @@ export const usePeriodicSyncLikedAssets = (
         throw result.error;
       }
 
-      showLog({
-        context: "Like Sync logs",
-        data: result.value,
-      });
       return result.value;
     },
     enabled: !!userId,
@@ -75,7 +70,6 @@ export const usePeriodicSyncLikedAssets = (
 
   useEffect(() => {
     if (data && Array.isArray(data)) {
-      console.log("data", data);
       initializeLikedAssetsWithCounts(data);
     }
   }, [data, initializeLikedAssetsWithCounts]);

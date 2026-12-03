@@ -73,7 +73,6 @@ export const usePostComments = (params: IFetchPostComments) => {
         comment: content,
       });
     } catch (error) {
-      console.error("Failed to add comment:", error);
       throw error;
     }
   };
@@ -85,7 +84,6 @@ export const usePostComments = (params: IFetchPostComments) => {
         fileId,
       });
     } catch (error) {
-      console.error("Failed to delete comment:", error);
       throw error;
     }
   };
@@ -97,7 +95,6 @@ export const usePostComments = (params: IFetchPostComments) => {
         fileId,
       });
     } catch (error) {
-      console.error("Failed to hide comment:", error);
       throw error;
     }
   };

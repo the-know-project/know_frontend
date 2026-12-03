@@ -7,7 +7,6 @@ interface ExploreCheckoutButtonProps {
 
 const ExploreCheckoutButton = ({ artworkId }: ExploreCheckoutButtonProps) => {
   const handleCheckout = () => {
-    console.log("Adding artwork to checkout:", artworkId);
     // TODO: Add logic to handle checkout/add to cart
   };
 

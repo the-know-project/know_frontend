@@ -49,10 +49,6 @@ export const useInfiniteExploreAssets = ({
     if (filters.sortBy !== undefined) params.sortBy = filters.sortBy;
     if (filters.available !== undefined) params.available = filters.available;
 
-    console.log("🔍 Query Params:", params);
-    console.log("📂 Categories:", categories);
-    console.log("🎛️ Filters:", filters);
-
     return params;
   }, [userId, currentPage, limit, categories, filters]);
 
@@ -62,7 +58,6 @@ export const useInfiniteExploreAssets = ({
       categories: categories.length > 0 ? categories : undefined,
       ...filters,
     });
-    console.log("🔑 Filter Signature:", signature);
     return signature;
   }, [categories, filters]);
 
@@ -93,7 +88,6 @@ export const useInfiniteExploreAssets = ({
 
   // Reset everything when filters change
   useEffect(() => {
-    console.log("🔄 Filter changed, resetting state");
     setAllAssets([]);
     setCurrentPage(1);
     setHasNextPage(true);
@@ -110,18 +104,10 @@ export const useInfiniteExploreAssets = ({
     if (data?.data) {
       const { assets: newAssets, totalPages: newTotalPages } = data.data;
 
-      console.log("📊 API Response:", {
-        assetsCount: newAssets?.length || 0,
-        totalPages: newTotalPages,
-        currentPage,
-        assets: newAssets,
-      });
-
       setTotalPages(newTotalPages || 0);
       setHasNextPage(currentPage < (newTotalPages || 0));
 
       if (currentPage === 1) {
-        console.log("🔄 Setting new assets (page 1):", newAssets?.length || 0);
         setAllAssets(newAssets || []);
       } else {
         setAllAssets((prevAssets) => {
@@ -129,12 +115,9 @@ export const useInfiniteExploreAssets = ({
           const uniqueNewAssets = (newAssets || []).filter(
             (asset: TAsset) => !existingIds.has(asset.fileId),
           );
-          console.log("➕ Appending assets:", uniqueNewAssets.length);
           return [...prevAssets, ...uniqueNewAssets];
         });
       }
-    } else {
-      console.log("❌ No data received from API");
     }
   }, [data, currentPage]);
 

@@ -85,7 +85,6 @@ const ExploreCategories = ({
 
   const handlePreferencesChange = useCallback(
     (preferences: string[]) => {
-      console.log("User selected preferences:", preferences);
       if (preferences.length > 0) {
         onPreferencesChange?.(preferences);
       } else {

@@ -62,11 +62,10 @@ export const useHidePostComment = () => {
       return { hiddenComment, fileId };
     },
 
-    onError: (error, variables, context) => {
+    onError: (_error, variables, context) => {
       if (context?.hiddenComment) {
         addOptimisticComment(context.fileId as string, context.hiddenComment);
       }
-      console.error("Failed to hide comment:", error);
     },
 
     onSettled: (data, error, variables) => {

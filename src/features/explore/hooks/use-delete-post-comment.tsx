@@ -62,11 +62,10 @@ export const useDeletePostComment = () => {
       return { deletedComment, fileId };
     },
 
-    onError: (error, variables, context) => {
+    onError: (_error, variables, context) => {
       if (context?.deletedComment) {
         addOptimisticComment(context.fileId as string, context.deletedComment);
       }
-      console.error("Failed to delete comment:", error);
     },
 
     onSettled: (data, error, variables) => {

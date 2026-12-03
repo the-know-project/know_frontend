@@ -148,9 +148,7 @@ export const useLikedAssetsStore = create<LikedAssetsState>()(
           if (typeof window === "undefined") return;
           try {
             localStorage.setItem(name, JSON.stringify(value));
-          } catch (error) {
-            console.warn("Failed to save to localStorage:", error);
-          }
+          } catch {}
         },
         removeItem: (name) => {
           if (typeof window === "undefined") return;

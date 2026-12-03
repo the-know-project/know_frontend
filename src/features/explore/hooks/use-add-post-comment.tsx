@@ -132,7 +132,6 @@ export const useAddPostComment = () => {
       if (context) {
         removeComment(context.fileId, context.fingerPrint);
       }
-      console.error("Failed to add comment:", error);
     },
 
     onSettled: (data, error, variables) => {

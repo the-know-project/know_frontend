@@ -82,7 +82,6 @@ export const useAssetLike = ({
           : "Failed to update like status";
 
       setError(errorMessage);
-      console.error("Error toggling like:", apiError);
     }
   };
 

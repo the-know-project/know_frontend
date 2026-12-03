@@ -17,7 +17,6 @@ import { ExploreCardSkeletonGrid } from "./explore-card-skeleton";
 import InfiniteLoadingIndicator from "./infinite-loading-indicator";
 import { useCanFetchData } from "../../auth/hooks/use-optimized-auth";
 import { useFetchUserFollowing } from "../../metrics/hooks/use-fetch-user-following";
-import { showLog } from "@/src/utils/logger";
 import { useArtistPortalStore } from "../state/artist-portal.store";
 
 interface ExploreCanvasProps {
@@ -53,11 +52,6 @@ const ExploreCanvasContent = ({
     limit: 20,
   });
   const toggleExploreContent = useToggleExploreContent();
-
-  showLog({
-    context: "Explore Canvas",
-    data: `is content toggled: ${isExploreContentToggled} : ${toggledContentId}`,
-  });
 
   useEffect(() => {
     const handleEscKey = (event: KeyboardEvent) => {

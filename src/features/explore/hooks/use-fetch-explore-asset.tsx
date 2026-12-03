@@ -25,7 +25,6 @@ export const useFetchExploreAsset = (params: TFetchExploreAsset) => {
         throw result.error;
       }
 
-      console.log(result);
       return result.value;
     },
     staleTime: 5000,

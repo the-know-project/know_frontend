@@ -16,7 +16,6 @@ import { useToggleExploreContent } from "../state/explore-content.store";
 import { ShoppingCart } from "lucide-react";
 import { useTokenStore } from "../../auth/state/store";
 import { selectUserId } from "../../auth/state/selectors/token.selectors";
-import { logger } from "@/src/utils/logger";
 import { isImageKitUrl } from "@/src/utils/image-url";
 import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
@@ -83,7 +82,6 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
     likeCount: currentLikeCount,
     toggleLike,
     isLoading,
-    error,
   } = useAssetLike({
     assetId: id,
     initialLikeCount: likeCount,
@@ -158,10 +156,6 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
     e.preventDefault();
     return false;
   };
-
-  if (error) {
-    console.log(error);
-  }
 
   return (
     <section
