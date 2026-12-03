@@ -68,8 +68,7 @@ export class TokenUtils {
   static async logout(): Promise<void> {
     try {
       await httpClient.logout();
-    } catch (error) {
-      console.warn("Logout error:", error);
+    } catch {
       // Clear local state anyway
       this.clearAuthState();
     }

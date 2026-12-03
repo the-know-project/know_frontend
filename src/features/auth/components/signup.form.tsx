@@ -111,7 +111,6 @@ const SignupForm = () => {
 
       handleToast(data, ctx);
     } catch (error) {
-      console.error("Failed to send OTP:", error);
       handleToast(
         {
           status: 500,

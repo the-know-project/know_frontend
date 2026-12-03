@@ -99,15 +99,8 @@ export class EnhancedTokenUtils {
    */
   static async attemptRefresh(silent: boolean = false): Promise<RefreshResult> {
     try {
-      console.log(
-        `🔄 EnhancedTokenUtils: Delegating refresh to HTTP interceptors (silent: ${silent})`,
-      );
-
       // Check if user is active for silent refresh
       if (silent && !this.isUserActive()) {
-        console.log(
-          "⏸️ EnhancedTokenUtils: User inactive, skipping silent refresh",
-        );
         return {
           success: false,
           error: "User inactive",
@@ -137,8 +130,6 @@ export class EnhancedTokenUtils {
         errorType: "unknown",
       };
     } catch (error) {
-      console.error("🔄 EnhancedTokenUtils: Refresh attempt failed:", error);
-
       const isNetworkError =
         error instanceof Error &&
         (error.message.includes("Network") ||
@@ -160,11 +151,8 @@ export class EnhancedTokenUtils {
    */
   static async logout(): Promise<void> {
     try {
-      console.log("🚪 EnhancedTokenUtils: Initiating logout...");
       await httpClient.logout();
-      console.log("✅ EnhancedTokenUtils: Logout completed");
-    } catch (error) {
-      console.error("❌ EnhancedTokenUtils: Logout error:", error);
+    } catch {
       // Clear local state anyway
       this.getTokenStore().clearAuth();
     }
@@ -175,7 +163,6 @@ export class EnhancedTokenUtils {
    * Use this when you want to clear local state only
    */
   static clearLocalAuth(): void {
-    console.log("🧹 EnhancedTokenUtils: Clearing local auth state");
     this.getTokenStore().clearAuth();
   }
 

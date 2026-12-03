@@ -29,19 +29,14 @@ export function AuthInitializer({ children }: { children: React.ReactNode }) {
       try {
         // Attempt to validate token by making a protected request
         // Or attempt a silent refresh
-        console.log(" AuthInitializer: Validating persisted token...");
-
         const result = await httpClient.attemptPublicSilentRefresh();
 
         if (result.success && result.accessToken) {
-          console.log(" AuthInitializer: Token refreshed successfully");
           // Token is automatically updated by the refresh logic
         } else {
-          console.log(" AuthInitializer: Token validation failed, clearing auth");
           clearAuth();
         }
-      } catch (error) {
-        console.error(" AuthInitializer: Token validation error:", error);
+      } catch {
         // Don't clear auth on network errors - let the user try
         // clearAuth();
       } finally {

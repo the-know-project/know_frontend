@@ -98,14 +98,11 @@ const OtpForm = () => {
 
       const signUpData = await handleSignUp(sanitizedCtx as ISignUpForm);
 
-      console.log("Registration successful");
       handleToast(true, signUpData.message || "Registration successful!");
 
       sessionStorage.removeItem("sign-up");
       setTimeout(() => router.push("/login"), 1500);
     } catch (signUpError: any) {
-      console.error("Registration error:", signUpError);
-
       const errorData = signUpError?.response?.data;
       const errorMessage =
         errorData?.message || signUpError?.message || "Registration failed";
@@ -118,7 +115,6 @@ const OtpForm = () => {
         errorData?.statusCode === 409;
 
       if (isDuplicateError) {
-        console.log("⚠️ Duplicate email detected - treating as success");
         handleToast(
           true,
           "Your account has been created! Redirecting to login...",
@@ -146,7 +142,6 @@ const OtpForm = () => {
       const data = await handleSendOtp(ctx);
       handleToast(true, data.message || "OTP sent successfully!");
     } catch (error: any) {
-      console.error("Resend OTP error:", error);
       const errorMessage =
         error?.response?.data?.message ||
         error?.message ||

@@ -38,18 +38,6 @@ export const OptimizedAuthGuard: React.FC<OptimizedAuthGuardProps> = ({
     gracePeriod: 1000, // 1 second grace period
   });
 
-  if (typeof window !== "undefined" && process.env.NODE_ENV === "development") {
-    console.log("🔍 OptimizedAuthGuard Debug:", {
-      requiresAuth,
-      isLoading: authState.isLoading,
-      isAuthenticated: authState.isAuthenticated,
-      canRender: authState.canRender,
-      hasHydrated: authState.hasHydrated,
-      user: !!authState.user,
-      role: authState.role,
-    });
-  }
-
   if (authState.isLoading) {
     if (loadingFallback) {
       return typeof loadingFallback === "function"

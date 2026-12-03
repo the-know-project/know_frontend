@@ -39,8 +39,7 @@ export const useAuth = () => {
 
         try {
           await httpClient.logout();
-        } catch (error) {
-          console.warn("Logout error:", error);
+        } catch {
           roleStore.clearRole();
         }
       },

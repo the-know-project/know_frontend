@@ -29,8 +29,8 @@ export const useAuthStatus = () => {
         if (auth.isAuthenticated && needsRefresh()) {
           await refreshToken();
         }
-      } catch (error) {
-        console.error("Auth status check failed:", error);
+      } catch {
+        // Keep auth checks quiet; request details may include sensitive state.
       } finally {
         setIsLoading(false);
       }

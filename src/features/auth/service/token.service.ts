@@ -40,8 +40,7 @@ export class TokenService {
         isExpired,
         payload,
       };
-    } catch (error) {
-      console.error("Token validation error:", error);
+    } catch {
       return { isValid: false, isExpired: true };
     }
   }
@@ -69,8 +68,7 @@ export class TokenService {
 
       const requestData: IRefreshTokenRequest = { refreshToken };
       return await ApiClient.post<RefreshTokenResponse>(url, requestData);
-    } catch (error) {
-      console.error("Token refresh error:", error);
+    } catch {
       throw new Error("Failed to refresh access token");
     }
   }
@@ -84,7 +82,6 @@ export class TokenService {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         const result = await this.refreshAccessToken(refreshToken);
-        console.log(`Refresh result`);
         return result;
       } catch (error: any) {
         lastError = error;
@@ -97,9 +94,6 @@ export class TokenService {
         // Wait before retrying (exponential backoff)
         if (attempt < maxRetries) {
           const delay = Math.min(Math.pow(2, attempt) * 1000, 10000); // Cap at 10 seconds
-          console.log(
-            `🔄 Retrying token refresh in ${delay}ms (attempt ${attempt}/${maxRetries})`,
-          );
           await this.delay(delay);
         }
       }
@@ -112,9 +106,8 @@ export class TokenService {
     try {
       const url = this.buildLogoutUrl();
       await ApiClient.post(url, { refreshToken });
-      console.log(" Token revocation successful");
-    } catch (error) {
-      console.error("Token revocation error:", error);
+    } catch {
+      return;
     }
   }
 
@@ -129,8 +122,7 @@ export class TokenService {
         firstName: validation.payload.firstName,
         imageUrl: validation.payload.imageUrl,
       };
-    } catch (error) {
-      console.error("User extraction error:", error);
+    } catch {
       return null;
     }
   }

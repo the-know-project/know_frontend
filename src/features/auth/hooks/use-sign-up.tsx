@@ -24,11 +24,5 @@ export const useSignUp = () => {
         );
       }
     },
-    onSuccess: (data) => {
-      console.log(data);
-    },
-    onError: (error) => {
-      console.log(`Failed to sign up ${error.message}`);
-    },
   });
 };

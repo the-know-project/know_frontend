@@ -22,8 +22,7 @@ export const useLogout = () => {
       });
       router.push("/");
     },
-    onError: (error) => {
-      console.error("Logout error:", error);
+    onError: () => {
       auth.logout();
       router.push("/");
     },

@@ -25,11 +25,5 @@ export const useSendOtp = () => {
         );
       }
     },
-    onSuccess: (data) => {
-      console.log(data);
-    },
-    onError: (error) => {
-      console.log(`Failed to send otp ${error.message}`);
-    },
   });
 };

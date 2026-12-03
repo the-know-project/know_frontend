@@ -77,9 +77,6 @@ export const AuthErrorBoundary: React.FC<AuthErrorBoundaryProps> = ({
 
       // If user was authenticated but now isn't, and it's not initial load
       if (previousAuthenticated && !currentAuthenticated && !isCheckingAuth) {
-        console.warn(
-          "Auth state changed unexpectedly - token may have expired",
-        );
         setErrorState({
           hasError: true,
           errorType: "token_expired",
@@ -99,7 +96,6 @@ export const AuthErrorBoundary: React.FC<AuthErrorBoundaryProps> = ({
 
     const checkTokenExpiration = () => {
       if (!tokenStore.accessToken && tokenStore.isAuthenticated) {
-        console.warn("Token missing detected");
         setErrorState({
           hasError: true,
           errorType: "token_expired",
@@ -143,9 +139,7 @@ export const AuthErrorBoundary: React.FC<AuthErrorBoundaryProps> = ({
         errorType: "unknown",
         retryCount: 0,
       });
-    } catch (error) {
-      console.error("Retry failed:", error);
-
+    } catch {
       if (errorState.retryCount + 1 >= maxRetries) {
         // Final attempt failed, redirect to login
         tokenStore.clearAuth();

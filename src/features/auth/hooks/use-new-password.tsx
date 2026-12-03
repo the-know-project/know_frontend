@@ -20,11 +20,5 @@ export const useCreateNewPassword = () => {
         );
       }
     },
-    onSuccess: (data) => {
-      console.log(data);
-    },
-    onError: (error) => {
-      console.log(`Failed to reset password ${error.message}`);
-    },
   });
 };

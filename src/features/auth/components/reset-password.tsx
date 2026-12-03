@@ -41,7 +41,6 @@ const VerifyCode = () => {
 
   const onSubmit = async (data: any) => {
     const code: IOtpForm = { otp: Object.values(data).join("") };
-    console.log("Verification code:", code);
     try {
       const result = await handleValidateOtp(code)
 

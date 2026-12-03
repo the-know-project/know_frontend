@@ -12,7 +12,6 @@ export const useLogin = () => {
     mutationFn: async (ctx: ILogin): Promise<ILoginSuccess> => {
       try {
         const data = await login(ctx);
-        console.log(data);
         const validatedData = LoginResponseDto.parse(data);
         if (validatedData.status !== 200 || !validatedData.data) {
           throw new Error(validatedData.message || "Login Failed");
@@ -47,9 +46,8 @@ export const useLogin = () => {
     onSuccess: (data) => {
       auth.login(data.accessToken, data.user, data.role as IRole);
     },
-    onError: (error) => {
+    onError: () => {
       auth.logout();
-      console.error(`Login failed ${error}`);
     },
   });
 };

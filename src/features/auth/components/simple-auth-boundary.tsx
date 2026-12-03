@@ -52,7 +52,6 @@ export const SimpleAuthBoundary: React.FC<SimpleAuthBoundaryProps> = ({
 
   useEffect(() => {
     if (!tokenStore.isAuthenticated || !tokenStore.accessToken) {
-      console.warn("Authentication required, redirecting");
       setIsRedirecting(true);
 
       tokenStore.clearAuth();
@@ -67,7 +66,6 @@ export const SimpleAuthBoundary: React.FC<SimpleAuthBoundaryProps> = ({
 
     const interval = setInterval(() => {
       if (!tokenStore.isAuthenticated || !tokenStore.accessToken) {
-        console.warn("Auth state lost during session, redirecting");
         setIsRedirecting(true);
 
         tokenStore.clearAuth();
@@ -81,7 +79,6 @@ export const SimpleAuthBoundary: React.FC<SimpleAuthBoundaryProps> = ({
 
     const unsubscribe = useTokenStore.subscribe((state) => {
       if (!state.isAuthenticated && !isRedirecting) {
-        console.warn("Auth state lost, redirecting");
         setIsRedirecting(true);
 
         tokenStore.clearAuth();

@@ -20,11 +20,5 @@ export const useValidateOtp = () => {
         );
       }
     },
-    onSuccess: (data) => {
-      console.log(data);
-    },
-    onError: (error) => {
-      console.log(`Failed to validate otp ${error.message}`);
-    },
   });
 };

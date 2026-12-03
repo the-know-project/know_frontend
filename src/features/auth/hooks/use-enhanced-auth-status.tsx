@@ -157,8 +157,6 @@ export const useEnhancedAuthStatus = (
         return;
       }
 
-      console.warn("🚨 Authentication failure:", error);
-
       if (onAuthError) {
         onAuthError(error);
       }
@@ -226,8 +224,6 @@ export const useEnhancedAuthStatus = (
       const refreshResult = await EnhancedTokenUtils.smartRefresh();
 
       if (refreshResult.success) {
-        console.log("✅ Token refresh successful");
-
         if (onTokenRefreshed) {
           onTokenRefreshed();
         }
@@ -252,10 +248,6 @@ export const useEnhancedAuthStatus = (
       } else {
         // Handle different types of refresh failures
         if (refreshResult.shouldLogout) {
-          console.error(
-            "❌ Token refresh failed - authentication required:",
-            refreshResult.error,
-          );
           if (handleAuthFailureRef.current) {
             await handleAuthFailureRef.current(
               "Your session has expired and could not be renewed",
@@ -265,14 +257,9 @@ export const useEnhancedAuthStatus = (
         } else if (refreshResult.retryable) {
           // For retryable failures, log silently and don't update UI state
           // The enhanced token utils will retry automatically in the background
-          console.log(
-            "🔄 Token refresh failed but will retry silently:",
-            refreshResult.error,
-          );
           // Don't update error state for retryable failures to avoid user confusion
         } else {
           // Non-retryable but also not requiring logout (rare case)
-          console.warn("⚠️ Token refresh failed:", refreshResult.error);
           const errorMessage = refreshResult.error || "Token refresh failed";
           setAuthState((prevState) => {
             if (prevState.error === errorMessage) {
@@ -285,17 +272,8 @@ export const useEnhancedAuthStatus = (
           });
         }
       }
-    } catch (error) {
-      console.warn(
-        "⚠️ Unexpected error during token refresh (will retry silently):",
-        error,
-      );
-
+    } catch {
       // For unexpected errors, don't update UI state as the system will retry
-      // Only log for debugging purposes
-      const errorMessage =
-        error instanceof Error ? error.message : "Unexpected refresh error";
-
       // Don't show errors to user for unexpected failures
       // The retry mechanism will handle this automatically
     } finally {
@@ -337,7 +315,6 @@ export const useEnhancedAuthStatus = (
 
       // If token is expired, attempt refresh
       if (tokenInfo.isExpired) {
-        console.log("🔄 Token expired, attempting refresh...");
         if (attemptTokenRefreshRef.current) {
           await attemptTokenRefreshRef.current();
         }
@@ -350,9 +327,6 @@ export const useEnhancedAuthStatus = (
         tokenInfo.willExpireSoon &&
         tokenInfo.timeUntilExpiryMinutes < refreshThresholdMinutes
       ) {
-        console.log(
-          `🔄 Token expiring in ${tokenInfo.timeUntilExpiryMinutes} minutes, refreshing proactively...`,
-        );
         if (attemptTokenRefreshRef.current) {
           await attemptTokenRefreshRef.current();
         }
@@ -364,8 +338,6 @@ export const useEnhancedAuthStatus = (
         updateAuthStateRef.current();
       }
     } catch (error) {
-      console.error("❌ Auth status check failed:", error);
-
       const errorMessage =
         error instanceof Error ? error.message : "Auth check failed";
 
@@ -399,7 +371,6 @@ export const useEnhancedAuthStatus = (
   useEffect(() => {
     const timeout = setTimeout(() => {
       if (!isRehydrated) {
-        console.warn("⚠️ Store rehydration timeout reached, proceeding anyway");
         setRehydrationTimeout(true);
       }
     }, 5000); // 5 second timeout for rehydration
@@ -450,11 +421,6 @@ export const useEnhancedAuthStatus = (
 
       // Only react to significant changes
       if (previousAuth !== currentAuth) {
-        console.log("📱 Token store auth state changed:", {
-          previousAuth,
-          currentAuth,
-        });
-
         // Update state immediately for auth changes
         if (updateAuthStateRef.current) {
           updateAuthStateRef.current();
@@ -483,11 +449,6 @@ export const useEnhancedAuthStatus = (
       const currentRole = state.role;
 
       if (previousRole !== currentRole) {
-        console.log("👤 Role store state changed:", {
-          previousRole,
-          currentRole,
-        });
-
         setAuthState((prevState) => {
           if (
             prevState.role === currentRole &&
