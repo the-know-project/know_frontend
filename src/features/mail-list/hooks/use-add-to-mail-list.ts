@@ -22,11 +22,5 @@ export const useAddToMailList = () => {
         );
       }
     },
-    onError: (error) => {
-      console.error("Failed to add to mail list:", error);
-    },
-    onSuccess: (data) => {
-      console.log("Successfully added to mail list:", data);
-    },
   });
 };
