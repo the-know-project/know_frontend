@@ -56,7 +56,6 @@ export const useCart = ({ ctx, enabled = true }: IUseCartProps) => {
           : "Failed to perform cart operation";
 
       setError(errorMessage);
-      console.error("Error updating cart:", apiError);
     }
   };
 

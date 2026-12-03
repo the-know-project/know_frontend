@@ -86,13 +86,10 @@ export const useRemoveFromCart = ({
         return { previousCart };
       },
 
-      onError: (error, ctx, context) => {
-        console.error(" Failed to remove from cart:", error);
-
+      onError: (_error, ctx, context) => {
         addToLocalCart(ctx);
 
         if (context?.previousCart && user?.id) {
-          console.log(" Rolling back optimistic update");
           queryClient.setQueryData(
             [`fetch-user-cart-${user.id}`],
             context.previousCart,
@@ -100,9 +97,7 @@ export const useRemoveFromCart = ({
         }
       },
 
-      onSuccess: (data, ctx) => {
-        console.log(" Successfully removed from cart");
-
+      onSuccess: (_data, ctx) => {
         if (user?.id) {
           removeFromLocalCart(ctx.fileId);
 
@@ -118,7 +113,6 @@ export const useRemoveFromCart = ({
 
       onSettled: () => {
         if (user?.id) {
-          console.log(" Invalidating cart queries");
           queryClient.invalidateQueries({
             queryKey: [`fetch-user-cart-${user.id}`],
           });
@@ -130,9 +124,6 @@ export const useRemoveFromCart = ({
     mutate,
     mutateAsync: async (ctx: IAddToLocalCart) => {
       if (!enabled || !user?.id) {
-        console.warn(
-          " Cannot remove from cart: Not enabled or user not authenticated",
-        );
         return null;
       }
       return mutateAsync(ctx);

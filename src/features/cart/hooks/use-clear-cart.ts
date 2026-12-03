@@ -35,12 +35,10 @@ export const useClearCart = () => {
     },
 
     onSuccess: () => {
-      console.log("Successfully cleared cart, emptying local cart");
       clearCartItems();
     },
 
     onSettled: () => {
-      console.log(" Invalidating cart queries");
       queryClient.invalidateQueries({
         queryKey: [`fetch-user-cart-${userId}`],
       });

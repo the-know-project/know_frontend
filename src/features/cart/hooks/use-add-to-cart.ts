@@ -42,7 +42,6 @@ export const useAddToCart = ({ enabled }: { enabled: boolean }) => {
         throw result.error;
       }
 
-      console.log(" Item added to cart:", result.value);
       return result.value;
     },
 
@@ -107,9 +106,7 @@ export const useAddToCart = ({ enabled }: { enabled: boolean }) => {
       return { previousCart };
     },
 
-    onError: (error, ctx, context) => {
-      console.error(" Failed to add to cart:", error);
-
+    onError: (_error, ctx, context) => {
       removeFromLocalCart(ctx.fileId);
 
       if (context?.previousCart) {
@@ -120,13 +117,11 @@ export const useAddToCart = ({ enabled }: { enabled: boolean }) => {
       }
     },
 
-    onSuccess: (data, params) => {
-      console.log(" Successfully added to cart, syncing stores");
+    onSuccess: (_data, params) => {
       addToLocalCart(params);
     },
 
     onSettled: () => {
-      console.log(" Invalidating cart queries");
       queryClient.invalidateQueries({
         queryKey: [`fetch-user-cart-${userId}`],
       });
