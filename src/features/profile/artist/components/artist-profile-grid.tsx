@@ -464,50 +464,59 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 >
                   <MoreHorizontal className="h-5 w-5" />
                 </button>
-                {openCollectionMenu === collection.id && (
-                  <div className="absolute top-12 right-0 min-w-40 rounded-xl border border-neutral-200 bg-neutral-50 p-1.5 shadow-xl">
-                    {canManageCollectionLinks && (
+                <AnimatePresence>
+                  {openCollectionMenu === collection.id && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.98 }}
+                      transition={{ duration: 0.16, ease: "easeOut" }}
+                      className="absolute top-12 right-0 min-w-40 rounded-xl border border-neutral-200 bg-neutral-50 p-1.5 shadow-xl"
+                    >
+                      {canManageCollectionLinks && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setOpenCollectionMenu(null);
+                            setLinkDialogCollectionId(collection.id);
+                          }}
+                          className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm font-medium text-neutral-500 transition hover:bg-neutral-100"
+                        >
+                          <Share2 className="h-4 w-4" />
+                          <span className="text-black">Manage link</span>
+                        </button>
+                      )}
                       <button
                         type="button"
+                        disabled={deleteCollection.isPending}
                         onClick={() => {
-                          setOpenCollectionMenu(null);
-                          setLinkDialogCollectionId(collection.id);
-                        }}
-                        className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-neutral-700 transition hover:bg-neutral-100"
-                      >
-                        <Share2 className="h-4 w-4" />
-                        Manage link
-                      </button>
-                    )}
-                    <button
-                      type="button"
-                      disabled={deleteCollection.isPending}
-                      onClick={() => {
-                        if (
-                          !window.confirm(
-                            `Delete “${collection.title}”? This cannot be undone.`,
+                          if (
+                            !window.confirm(
+                              `Delete “${collection.title}”? This cannot be undone.`,
+                            )
                           )
-                        )
-                          return;
-                        setDeleteErrorId(null);
-                        deleteCollection.mutate(
-                          { collectionId: collection.id },
-                          {
-                            onSuccess: () => setOpenCollectionMenu(null),
-                            onError: () => setDeleteErrorId(collection.id),
-                          },
-                        );
-                      }}
-                      className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-60"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                      {deleteCollection.isPending &&
-                      deleteCollection.variables?.collectionId === collection.id
-                        ? "Deleting…"
-                        : "Delete"}
-                    </button>
-                  </div>
-                )}
+                            return;
+                          setDeleteErrorId(null);
+                          deleteCollection.mutate(
+                            { collectionId: collection.id },
+                            {
+                              onSuccess: () => setOpenCollectionMenu(null),
+                              onError: () => setDeleteErrorId(collection.id),
+                            },
+                          );
+                        }}
+                        className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                      >
+                        <Trash2 className="h-4 w-4" />
+                        {deleteCollection.isPending &&
+                        deleteCollection.variables?.collectionId ===
+                          collection.id
+                          ? "Deleting…"
+                          : "Delete"}
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
               {deleteErrorId === collection.id && (
                 <p role="alert" className="mt-2 text-sm text-red-600">
