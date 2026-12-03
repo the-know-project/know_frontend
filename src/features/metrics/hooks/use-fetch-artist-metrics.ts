@@ -33,8 +33,6 @@ export const useFetchArtistMetrics = () => {
         return result.error;
       }
 
-      console.log(result.value);
-
       return result.value as IArtistMetricsDto;
     },
     enabled: !!userId && canFetch,

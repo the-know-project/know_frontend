@@ -4,7 +4,6 @@ import { IIncrementViewCount } from "../types/metrics.types";
 import { err, ok, ResultAsync } from "neverthrow";
 import { incrementViewCount } from "../api/incr-view-count/route";
 import { MetricsError } from "../error/metrics.error";
-import { showLog } from "@/src/utils/logger";
 import { selectUserId } from "../../auth/state/selectors/token.selectors";
 
 export const useIncrementPostViews = () => {
@@ -31,11 +30,6 @@ export const useIncrementPostViews = () => {
       if (result.isErr()) {
         return result.error;
       }
-
-      showLog({
-        context: "useIncrementViewCount",
-        data: result.value,
-      });
 
       return result.value;
     },
