@@ -18,7 +18,7 @@ interface LoggerConfig {
 
 class Logger {
   private config: LoggerConfig = {
-    enabledInProduction: true,
+    enabledInProduction: false,
     enabledLevels: ["debug", "info", "warn", "error", "success"],
     formatJson: true,
     showTimestamp: true,
@@ -26,8 +26,7 @@ class Logger {
 
   private shouldLog(level: LogLevel): boolean {
     if (isProduction() && !this.config.enabledInProduction) {
-      // In production, only log errors and warnings
-      return level === "error" || level === "warn";
+      return false;
     }
     return this.config.enabledLevels.includes(level);
   }
@@ -160,13 +159,6 @@ class Logger {
     console.timeEnd(label);
   }
 
-  // Table display for arrays/objects
-  public table(data: any): void {
-    if (!isDevelopment()) return;
-    console.table(data);
-  }
-
-  // Configure logger
   public configure(config: Partial<LoggerConfig>): void {
     this.config = { ...this.config, ...config };
   }

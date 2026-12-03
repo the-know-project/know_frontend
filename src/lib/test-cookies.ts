@@ -13,35 +13,23 @@ interface LoginTestCredentials {
 }
 
 class CookieTestUtils {
-  private baseURL: string;
-
-  constructor() {
-    this.baseURL = httpClient.getBaseURL();
-  }
 
   /**
    * Test the debug endpoint to verify cookie and CORS setup
    */
   async testDebugEndpoint(): Promise<CookieTestResult> {
     try {
-      console.log('🧪 Testing debug endpoint for cookie and CORS setup...');
-
-      const response = await httpClient.get('/api/auth/debug/cookies');
-
-      console.log('✅ Debug endpoint response:', response.data);
+      await httpClient.get('/api/auth/debug/cookies');
 
       return {
         success: true,
         message: 'Debug endpoint working correctly',
-        data: response.data
       };
-    } catch (error: any) {
-      console.error('❌ Debug endpoint failed:', error);
-
+    } catch {
       return {
         success: false,
         message: 'Debug endpoint failed',
-        error: error.response?.data?.message || error.message
+        error: 'Request failed'
       };
     }
   }
@@ -51,14 +39,9 @@ class CookieTestUtils {
    */
   async testLogin(credentials: LoginTestCredentials): Promise<CookieTestResult> {
     try {
-      console.log('🔐 Testing login with cookie handling...');
-
       const response = await httpClient.post('/api/auth/login', credentials);
 
       if (response.data.data?.accessToken) {
-        console.log('✅ Login successful with access token');
-        console.log('🍪 Checking if refresh token cookie was set...');
-
         // Check if cookies were set by trying to access them
         const cookieCheck = this.checkCookies();
 
@@ -66,8 +49,6 @@ class CookieTestUtils {
           success: true,
           message: 'Login successful',
           data: {
-            accessToken: response.data.data.accessToken,
-            user: response.data.data.user,
             cookiesAvailable: cookieCheck.available,
             cookieCount: cookieCheck.count
           }
@@ -79,13 +60,11 @@ class CookieTestUtils {
           error: 'No access token in response'
         };
       }
-    } catch (error: any) {
-      console.error('❌ Login test failed:', error);
-
+    } catch {
       return {
         success: false,
         message: 'Login test failed',
-        error: error.response?.data?.message || error.message
+        error: 'Request failed'
       };
     }
   }
@@ -95,20 +74,12 @@ class CookieTestUtils {
    */
   async testRefreshToken(): Promise<CookieTestResult> {
     try {
-      console.log('🔄 Testing refresh token functionality...');
-
       const response = await httpClient.post('/api/auth/refreshToken', {});
 
       if (response.data.data?.accessToken) {
-        console.log('✅ Refresh token successful');
-
         return {
           success: true,
-          message: 'Refresh token successful',
-          data: {
-            accessToken: response.data.data.accessToken,
-            user: response.data.data.user
-          }
+          message: 'Refresh token successful'
         };
       } else {
         return {
@@ -117,15 +88,11 @@ class CookieTestUtils {
           error: 'No access token in refresh response'
         };
       }
-    } catch (error: any) {
-      console.error('❌ Refresh token test failed:', error);
-
-      const is401 = error.response?.status === 401;
-
+    } catch {
       return {
         success: false,
-        message: is401 ? 'Refresh token failed - likely no valid refresh token cookie' : 'Refresh token test failed',
-        error: error.response?.data?.message || error.message
+        message: 'Refresh token test failed',
+        error: 'Request failed'
       };
     }
   }
@@ -133,7 +100,7 @@ class CookieTestUtils {
   /**
    * Check browser cookies (limited by same-origin policy)
    */
-  private checkCookies(): { available: boolean; count: number; cookies?: string } {
+  private checkCookies(): { available: boolean; count: number } {
     if (typeof document === 'undefined') {
       return { available: false, count: 0 };
     }
@@ -143,8 +110,7 @@ class CookieTestUtils {
 
     return {
       available: cookies.length > 0,
-      count: cookieArray.length,
-      cookies: cookies || 'No cookies available'
+      count: cookieArray.length
     };
   }
 
@@ -162,8 +128,6 @@ class CookieTestUtils {
       onLine: navigator.onLine,
       language: navigator.language,
       platform: navigator.platform,
-      url: window.location.href,
-      origin: window.location.origin,
       protocol: window.location.protocol
     };
   }
@@ -223,19 +187,11 @@ class CookieTestUtils {
       recommendations: string[];
     };
   }> {
-    console.log('🚀 Starting comprehensive cookie and CORS test suite...');
-    console.log('='.repeat(60));
-
     const browserInfo = this.getBrowserInfo();
     const supportsPartitioned = this.supportsPartitionedCookies();
 
-    console.log('🌐 Browser Info:', browserInfo);
-    console.log('🍪 Partitioned Cookie Support:', supportsPartitioned);
-    console.log('');
-
     // Test debug endpoint
     const debugResult = await this.testDebugEndpoint();
-    console.log('');
 
     let loginResult: CookieTestResult | undefined;
     let refreshResult: CookieTestResult | undefined;
@@ -243,17 +199,11 @@ class CookieTestUtils {
     // Test login if credentials provided
     if (credentials) {
       loginResult = await this.testLogin(credentials);
-      console.log('');
 
       // Test refresh token if login was successful
       if (loginResult.success) {
         refreshResult = await this.testRefreshToken();
-        console.log('');
       }
-    } else {
-      console.log('⏭️ Skipping login test - no credentials provided');
-      console.log('ℹ️ To test login, provide credentials: { email: "test@example.com", password: "password" }');
-      console.log('');
     }
 
     // Generate recommendations
@@ -275,7 +225,11 @@ class CookieTestUtils {
       recommendations.push('Verify refresh token cookie is being set correctly during login');
     }
 
-    if (browserInfo.protocol === 'http:' && browserInfo.origin?.includes('localhost')) {
+    if (
+      browserInfo.protocol === 'http:' &&
+      typeof window !== 'undefined' &&
+      window.location.hostname === 'localhost'
+    ) {
       recommendations.push('Consider testing with HTTPS for production-like cookie behavior');
     }
 
@@ -291,20 +245,6 @@ class CookieTestUtils {
       browserSupport: supportsPartitioned
     };
 
-    console.log('📋 Test Summary');
-    console.log('='.repeat(30));
-    console.log(`Debug Endpoint: ${summary.debugEndpoint ? '✅' : '❌'}`);
-    console.log(`Browser Support: ${summary.browserSupport ? '✅' : '⚠️'}`);
-    if (credentials) {
-      console.log(`Login: ${summary.login ? '✅' : '❌'}`);
-      console.log(`Refresh Token: ${summary.refreshToken ? '✅' : '❌'}`);
-    }
-    console.log('');
-
-    console.log('💡 Recommendations:');
-    recommendations.forEach((rec, index) => {
-      console.log(`${index + 1}. ${rec}`);
-    });
 
     return {
       summary,

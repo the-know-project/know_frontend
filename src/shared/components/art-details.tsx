@@ -17,7 +17,6 @@ import { useFollowUser } from "@/src/features/metrics/hooks/use-follow-user";
 import { useUnfollowUser } from "@/src/features/metrics/hooks/use-unfollow-user";
 import { useFollowActions } from "@/src/features/metrics/state/store/metrics.store";
 import { useAssetLike } from "@/src/features/explore/hooks/use-asset-like";
-import { showLog } from "@/src/utils/logger";
 import { isImageKitUrl } from "@/src/utils/image-url";
 import { formatViewCount } from "@/src/utils/number-format";
 import {
@@ -103,16 +102,6 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
       document.body.style.overflow = "unset";
     };
   }, [isExploreContentToggled]);
-
-  showLog({
-    context: "Art-Details",
-    data: exploreContent,
-  });
-
-  showLog({
-    context: "From Art Details: Validating follow",
-    data: isFollowing,
-  });
 
   const backdropVariants = {
     hidden: { opacity: 0 },

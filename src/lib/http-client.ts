@@ -42,20 +42,15 @@ class HttpClient {
       (config: InternalAxiosRequestConfig) => {
         if (typeof window !== "undefined") {
           const token = useTokenStore.getState().accessToken;
-          const isAuthenticated = useTokenStore.getState().isAuthenticated;
 
           if (token && this.requiresAuth(config)) {
             config.headers.Authorization = `Bearer ${token}`;
-          } else if (this.requiresAuth(config) && !token) {
-            // The upstream server will decide whether the request is allowed.
-            // Do not log request details or token state in the browser.
           }
         }
 
         return config;
       },
       (error) => {
-        console.error("❌ HTTP Client: Request interceptor error:", error);
         return Promise.reject(error);
       },
     );
@@ -92,9 +87,6 @@ class HttpClient {
           originalRequest._retry = true;
 
           if (this.isRefreshing) {
-            console.log(
-              " HTTP Client: Token refresh already in progress, queuing request",
-            );
             return new Promise((resolve, reject) => {
               this.requestQueue.push({
                 resolve,
@@ -107,18 +99,9 @@ class HttpClient {
           this.isRefreshing = true;
 
           try {
-            console.log(
-              "HTTP Client: Access token expired, attempting silent refresh...",
-            );
-            console.log(
-              ` HTTP Client: Current queue size: ${this.requestQueue.length}`,
-            );
-
             const refreshResponse = await this.attemptSilentRefresh();
 
             if (refreshResponse.success && refreshResponse.accessToken) {
-              console.log("HTTP Client: Token refresh successful");
-
               const userToStore =
                 refreshResponse.user ||
                 (typeof window !== "undefined"
@@ -130,9 +113,6 @@ class HttpClient {
                   .getState()
                   .setAccessToken(refreshResponse.accessToken, userToStore);
               } else {
-                console.log(
-                  "HTTP Client: Using refreshAccessToken to maintain existing user state",
-                );
                 if (typeof window !== "undefined") {
                   useTokenStore
                     .getState()
@@ -144,38 +124,20 @@ class HttpClient {
 
               if (originalRequest.headers) {
                 originalRequest.headers.Authorization = `Bearer ${refreshResponse.accessToken}`;
-                console.log(
-                  "HTTP Client: Authorization header updated for retry",
-                );
               } else {
-                console.warn(
-                  "HTTP Client: No headers object found on originalRequest",
-                );
                 originalRequest.headers = originalRequest.headers || {};
                 originalRequest.headers.Authorization = `Bearer ${refreshResponse.accessToken}`;
               }
-
-              console.log(
-                ` HTTP Client: Retrying original request to ${originalRequest.url} with new token`,
-              );
 
               await new Promise((resolve) => setTimeout(resolve, 50));
 
               return this.axiosInstance(originalRequest);
             } else {
-              console.warn("❌ HTTP Client: Token refresh failed");
-              console.warn(
-                "❌ HTTP Client: Refresh response:",
-                refreshResponse,
-              );
-
               this.processQueue(new Error("Token refresh failed"));
 
               return Promise.reject(error);
             }
           } catch (refreshError) {
-            console.error("❌ HTTP Client: Token refresh error:", refreshError);
-
             this.processQueue(refreshError);
 
             const isAuthError =
@@ -183,7 +145,6 @@ class HttpClient {
               (refreshError as any)?.response?.status === 403;
 
             if (isAuthError) {
-              console.warn(" HTTP Client: Refresh token invalid, logging out");
               this.handleAuthFailure();
             }
 
@@ -228,23 +189,13 @@ class HttpClient {
     // Exponential backoff: 1s, 2s, 4s
     const delay = Math.pow(2, retryCount - 1) * 1000;
 
-    console.log(
-      ` HTTP Client: Network error detected, retrying request (attempt ${retryCount}/3) after ${delay}ms delay...`,
-    );
-
     await new Promise((resolve) => setTimeout(resolve, delay));
 
     try {
       const response = await this.axiosInstance(config);
-      console.log(
-        `HTTP Client: Network retry successful on attempt ${retryCount}`,
-      );
       return response;
     } catch (retryError) {
       if (retryCount >= 3) {
-        console.error(
-          `❌ HTTP Client: Network retry failed after ${retryCount} attempts`,
-        );
         return Promise.reject(retryError);
       }
       throw retryError;
@@ -265,15 +216,11 @@ class HttpClient {
     error?: string;
   }> {
     try {
-      console.log("HTTP Client: Starting refresh token request...");
-
       const response = await this.axiosInstance.post(
         "/api/auth/refreshToken",
         {},
         { withCredentials: true, timeout: 10000 },
       );
-
-      console.log("HTTP Client: Refresh response status:", response.status);
 
       if (response.status >= 200 && response.status < 300) {
         let accessToken =
@@ -295,9 +242,6 @@ class HttpClient {
           typeof response.data === "string" &&
           response.data.length > 100
         ) {
-          console.log(
-            "HTTP Client: Response data appears to be a token directly",
-          );
           accessToken = response.data;
         }
 
@@ -310,9 +254,6 @@ class HttpClient {
             ) {
               const parts = obj.split(".");
               if (parts.length === 3) {
-                console.log(
-                  ` HTTP Client: Found potential JWT at ${path || "root"}`,
-                );
                 return obj;
               }
             }
@@ -328,9 +269,6 @@ class HttpClient {
           accessToken = scanForJWT(response.data) || undefined;
         }
 
-        console.log(" HTTP Client: Extracted access token:", !!accessToken);
-        console.log(" HTTP Client: Extracted user data:", !!user);
-
         if (accessToken) {
           return {
             success: true,
@@ -338,47 +276,18 @@ class HttpClient {
             user: user,
           };
         } else {
-          console.warn(" HTTP Client: No access token found in response");
-          console.warn(
-            " HTTP Client: Available response keys:",
-            Object.keys(response.data || {}),
-          );
-          if (response.data?.data) {
-            console.warn(
-              "HTTP Client: Available nested data keys:",
-              Object.keys(response.data.data || {}),
-            );
-          }
-          console.warn(
-            "HTTP Client: Response data type:",
-            typeof response.data,
-          );
-          console.warn(" HTTP Client: Full response data:", response.data);
           return {
             success: false,
             error: "No access token in refresh response",
           };
         }
       } else {
-        console.warn(" HTTP Client: Non-success status code:", response.status);
         return {
           success: false,
           error: `Refresh failed with status: ${response.status}`,
         };
       }
     } catch (error) {
-      console.error(" Refresh request failed:", error);
-
-      if (axios.isAxiosError(error)) {
-        console.error("Axios error details:", {
-          status: error.response?.status,
-          data: error.response?.data,
-          headers: error.response?.headers,
-          message: error.message,
-          code: error.code,
-        });
-      }
-
       return {
         success: false,
         error:
@@ -388,31 +297,17 @@ class HttpClient {
   }
 
   private processQueue(error: any, newToken?: string): void {
-    console.log(
-      ` HTTP Client: Processing ${this.requestQueue.length} queued requests`,
-    );
-
-    this.requestQueue.forEach(({ resolve, reject, config }, index) => {
+    this.requestQueue.forEach(({ resolve, reject, config }) => {
       if (error) {
-        console.log(`❌ HTTP Client: Rejecting queued request ${index + 1}`);
         reject(error);
       } else {
-        console.log(
-          ` HTTP Client: Processing queued request ${index + 1}: ${config.url}`,
-        );
         if (newToken) {
           const headers = config.headers || {};
 
           if (typeof headers === "object" && headers !== null) {
             (headers as any).Authorization = `Bearer ${newToken}`;
             config.headers = headers;
-            console.log(
-              `HTTP Client: Updated Authorization header for queued request ${index + 1}`,
-            );
           } else {
-            console.warn(
-              `HTTP Client: Invalid headers on queued request ${index + 1}, creating new headers object`,
-            );
             config.headers = { Authorization: `Bearer ${newToken}` } as any;
           }
         }
@@ -422,14 +317,9 @@ class HttpClient {
     });
 
     this.requestQueue = [];
-    console.log("✅ HTTP Client: Request queue cleared");
   }
 
   private handleAuthFailure(): void {
-    console.warn(
-      " HTTP Client: Authentication failure - clearing local auth state",
-    );
-
     if (typeof window !== "undefined") {
       useTokenStore.getState().clearAuth();
     }
@@ -520,12 +410,8 @@ class HttpClient {
         },
       );
 
-      console.log("HTTP Client: Server logout successful");
-    } catch (error) {
-      console.warn(
-        "⚠️ HTTP Client: Server logout failed, but local state is already cleared:",
-        error,
-      );
+    } catch {
+      // Local authentication state is already cleared.
     }
   }
 }
