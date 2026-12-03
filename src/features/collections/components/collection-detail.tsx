@@ -687,7 +687,7 @@ export default function CollectionDetail({ collectionId }: Props) {
               className="font-bebas inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/55 px-4 text-sm font-medium tracking-wider text-white shadow-md backdrop-blur transition hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
-              Manage public link
+              Manage link
             </button>
           )}
         </div>
