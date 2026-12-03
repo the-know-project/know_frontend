@@ -44,11 +44,5 @@ export const usePersonalizeExp = () => {
 
       return result.value;
     },
-    onSuccess: () => {
-      console.log("Personalization successful");
-    },
-    onError: (error) => {
-      console.error("Personalization failed:", error);
-    },
   });
 };

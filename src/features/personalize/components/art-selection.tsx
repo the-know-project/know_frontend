@@ -12,7 +12,6 @@ import { toast } from "sonner";
 import { DummyArtPreferences } from "../data/personalize.data";
 import { useGetCategories, usePersonalizeExp } from "../hooks";
 import ArtSelectionSkeleton from "./art-selection-skeleton";
-import { logger } from "@/src/utils/logger";
 
 interface IPersonalizeExp {
   status: number;
@@ -24,8 +23,6 @@ const ArtSelection = () => {
   const { mutateAsync: personalizeExp, isPending } = usePersonalizeExp();
   const [selectedArt, setSelectedArt] = useState<string[]>([]);
   const router = useRouter();
-
-  logger.info("ArtSelection component rendered. Data:", data);
 
   const handleSelection = (pref: string) => {
     setSelectedArt((prev) => {
