@@ -8,6 +8,7 @@ import {
   Eye,
   EyeOff,
   FolderPlus,
+  MoreHorizontal,
   Pencil,
   Store,
   Trash2,
@@ -233,9 +234,9 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
           }
           aria-expanded={editToggled}
           aria-controls={`artwork-actions-${id}`}
-          className="group flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border border-white/70 bg-neutral-950/75 text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-neutral-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/20 focus-visible:outline-none active:scale-95"
+          className="group flex h-7 w-7 touch-manipulation items-center justify-center rounded-full border border-white/70 bg-neutral-950/75 text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-neutral-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/20 focus-visible:outline-none active:scale-95"
         >
-          <Ellipsis className="h-5 w-5 transition-transform group-hover:rotate-90" />
+          <MoreHorizontal className="h-5 w-5" />
         </button>
         <AnimatePresence>
           {editToggled && (
