@@ -68,11 +68,10 @@ export const useDeleteUserNotifications = () => {
       return { previousNotifications, userId: user.id };
     },
 
-    onError: (error, variables, context) => {
+    onError: (_error, variables, context) => {
       if (context) {
         setNotifications(context.userId, context.previousNotifications);
       }
-      console.error("Failed to delete notifications:", error);
     },
 
     onSettled: () => {

@@ -17,16 +17,16 @@ const NotificationCard = () => {
   const handleDeleteSingle = async (notificationId: string) => {
     try {
       await deleteNotification(notificationId);
-    } catch (error) {
-      console.error("Failed to delete notification:", error);
+    } catch {
+      // Avoid exposing notification request details in the browser console.
     }
   };
 
   const handleDeleteAll = async () => {
     try {
       await deleteAllNotifications();
-    } catch (error) {
-      console.error("Failed to delete notifications:", error);
+    } catch {
+      // Avoid exposing notification request details in the browser console.
     }
   };
 
