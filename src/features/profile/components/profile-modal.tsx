@@ -14,7 +14,6 @@ import {
 } from "@/src/features/profile/artist/store/artist-profile.store";
 import EditProfileModal from "./edit-profile-modal";
 import React, { useEffect } from "react";
-import { showLog } from "@/src/utils/logger";
 import { useUpdateProfile } from "../hooks/use-update-profile";
 
 interface ProfileModalProps {
@@ -82,10 +81,6 @@ const ProfileModal: React.FC<ProfileModalProps> = ({
           break;
         }
       default:
-        showLog({
-          context: "Profile Modal Navigation",
-          data: `Unhandled action: ${action}`,
-        });
         break;
     }
   };

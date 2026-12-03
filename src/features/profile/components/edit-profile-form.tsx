@@ -157,8 +157,8 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
 
       await updateProfile(updatePayload);
       onClose();
-    } catch (error) {
-      console.error("Error updating profile:", error);
+    } catch {
+      // Avoid exposing profile update details in the browser console.
     }
   };
 

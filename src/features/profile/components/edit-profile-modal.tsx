@@ -10,7 +10,6 @@ import {
 import EditProfileForm from "./edit-profile-form";
 import ReactDOM from "react-dom";
 import { useFetchProfileDetails } from "../hooks/use-fetch-profile-details";
-import { logger } from "@/src/utils/logger";
 
 interface IEditProfileModal {
   userId: string;
@@ -23,10 +22,6 @@ const EditProfileModal: React.FC<IEditProfileModal> = ({ userId }) => {
   });
   const isOpen = useIsEditProfileToggled(userId);
   const toggleEditProfile = useToggleEditProfile();
-
-  logger.debug("profile data", {
-    userResponse,
-  });
 
   useEffect(() => {
     setMounted(true);

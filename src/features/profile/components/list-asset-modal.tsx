@@ -1,6 +1,5 @@
 import ReactDOM from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
-import { logger } from "@/src/utils/logger";
 import Image from "next/image";
 import { IListAssetFormValues, ListAssetForm } from "./list-asset-form";
 import { toast } from "sonner";
@@ -22,9 +21,6 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
   onClose,
 }) => {
   const { mutateAsync: listAsset } = useListAsset();
-  logger.debug("ListAssetModal", {
-    isOpen,
-  });
 
   if (!isOpen) return null;
 
@@ -124,7 +120,6 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
 
               <ListAssetForm
                 onSubmit={(values) => {
-                  logger.debug("Asset listed successfully", values);
                   handleListAsset(values);
                   handleClose();
                 }}
