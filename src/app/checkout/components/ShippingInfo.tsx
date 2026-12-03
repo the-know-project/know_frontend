@@ -19,7 +19,6 @@ import { useCreateShippingInfo } from "@/src/features/shipping/hooks/use-create-
 import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
-import { logger } from "@/src/utils/logger";
 
 const DeliveryMethodSchema = z.enum(["delivery", "pickup"]);
 type DeliveryType = z.infer<typeof DeliveryMethodSchema>;
@@ -43,7 +42,6 @@ export function ShippingInfo() {
   const router = useRouter();
 
   const shippingInfoData = shippingInfo?.data;
-  logger.debug("Shipping Info Data:", shippingInfoData);
 
   const form = useForm<ShippingFormValues>({
     resolver: zodResolver(ShippingSchema),
@@ -63,7 +61,6 @@ export function ShippingInfo() {
   const deliveryMethod = form.watch("deliveryMethod");
 
   const onSubmit = async (values: ShippingFormValues) => {
-    console.log("Shipping Info Submitted:", values);
     const shippingToastId = toast.loading(`Saving shipping information`, {
       style: {
         backgroundColor: "oklch(62.7% 0.194 149.214)",

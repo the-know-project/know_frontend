@@ -85,8 +85,7 @@ async function proxy(
       statusText: response.statusText,
       headers: responseHeaders,
     });
-  } catch (error) {
-    console.error("Backend proxy request failed:", error);
+  } catch {
     return NextResponse.json(
       { message: "Unable to reach the API" },
       { status: 502 },

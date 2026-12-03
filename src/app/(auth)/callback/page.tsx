@@ -55,8 +55,7 @@ export default function CallbackPage() {
         setTimeout(() => {
           router.push("/login");
         }, 100);
-      } catch (error) {
-        console.error("OAuth callback error:", error);
+      } catch {
         auth.logout();
         setTimeout(() => {
           router.push("/login");

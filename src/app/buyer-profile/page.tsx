@@ -15,7 +15,6 @@ import ArtDetails from "@/src/shared/components/art-details";
 import { IExploreContent } from "@/src/shared/hooks/interface/shared.interface";
 import { Button } from "@/src/shared/ui/button";
 import { formatDate } from "@/src/utils/date";
-import { logger } from "@/src/utils/logger";
 import { IconCaretLeftFilled, IconCaretRightFilled } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ShoppingCart, Trash2 } from "lucide-react";
@@ -123,18 +122,11 @@ const Page = () => {
 
   const toggleExploreContent = useToggleExploreContent();
 
-  logger.debug("Cart data,", {
-    cartOrdersData: cartOrdersData,
-  });
-
   const openArtDetails = (id: string, content: IExploreContent) => {
     const viewportPosition = {
       scrollY: window.scrollY,
       viewportHeight: window.innerHeight,
     };
-    logger.debug("Opening art details for ID:", {
-      content: content,
-    });
     toggleExploreContent(id, content, viewportPosition);
   };
 
@@ -167,9 +159,6 @@ const Page = () => {
       isListed: true,
       createdAt: new Date(item.createdAt),
     };
-    logger.debug("Opening art details for ID:", {
-      content: content,
-    });
     toggleExploreContent(item.fileId, content);
   };
 

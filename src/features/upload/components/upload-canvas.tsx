@@ -57,8 +57,6 @@ const UploadCanvasContent = ({
   };
 
   const handleOnSave = () => {
-    const formData = getAllFormData();
-    console.log("Saving draft:", formData);
     // Implement save logic here
   };
 

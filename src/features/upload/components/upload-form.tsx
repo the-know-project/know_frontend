@@ -142,10 +142,6 @@ const UploadForm = ({
     form.setValue("files", combined);
     form.trigger("files");
     updateBasicInfo({ files: combined });
-    console.log(
-      "Files updated:",
-      combined.map((f) => f.name),
-    );
   };
 
   const handleDrop = (e: DragEvent<HTMLDivElement | HTMLLabelElement>) => {
@@ -180,7 +176,6 @@ const UploadForm = ({
 
   const onSubmit = (data: IUploadFormState) => {
     if (hasOversizedFiles) return;
-    console.log("Form submitted with data:", data);
     updateBasicInfo(data);
     if (onContinue) {
       onContinue(data);
@@ -270,7 +265,6 @@ const UploadForm = ({
                     onChange={(e) => {
                       field.onChange(e);
                       updateBasicInfo({ title: e.target.value });
-                      console.log("Title updated:", e.target.value);
                     }}
                   />
                 </FormControl>
