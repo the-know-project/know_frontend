@@ -1,8 +1,8 @@
 const ExploreCardSkeleton: React.FC = () => {
   return (
-    <div className="flex h-[300px] w-full max-w-[500px] flex-col gap-2 rounded-[15px] px-6 py-3">
-      <div className="flex w-full flex-col rounded-[15px] shadow-sm">
-        <div className="h-[220px] w-full animate-pulse rounded-[15px] bg-gray-200" />
+    <div className="explore_card_wrapper">
+      <div className="artwork-oak-frame relative flex w-full flex-col shadow-lg">
+        <div className="artwork-oak-mat aspect-[3/4] w-full animate-pulse bg-gray-200" />
       </div>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">

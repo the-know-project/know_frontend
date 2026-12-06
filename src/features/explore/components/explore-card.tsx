@@ -163,7 +163,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
       onContextMenu={handleContextMenu}
     >
       <div className="artwork-oak-frame group relative flex w-full flex-col shadow-lg transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
-        <div className="artwork-oak-mat relative aspect-[4/3] w-full overflow-hidden">
+        <div className="artwork-oak-mat relative aspect-[3/4] w-full overflow-hidden">
           <Image
             src={highResUrl || artWork}
             unoptimized={isImageKitUrl(highResUrl || artWork)}
@@ -171,7 +171,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
             quality={100}
             fill
             sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-            className="cursor-pointer object-contain transition-transform duration-300 select-none group-hover:scale-[1.02]"
+            className="cursor-pointer object-contain transition-transform duration-300 select-none"
             onClick={() => {
               const viewportPosition = {
                 scrollY: window.scrollY,
@@ -206,8 +206,9 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
             priority
           />
         </div>
+
         {highResExtraUrls && highResExtraUrls.length > 0 && (
-          <div className="font-grotesk absolute top-3 right-3 z-10 flex items-center justify-center rounded-full border border-neutral-500 bg-neutral-700 px-2 py-1 text-xs font-bold tracking-wider text-neutral-50 shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95">
+          <div className="font-helvetica absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 bg-[#1E3A8A]/30 text-xs font-black tracking-wider text-neutral-50 shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95">
             <p>{highResExtraUrls.length}</p>
           </div>
         )}

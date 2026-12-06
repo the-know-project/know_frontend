@@ -257,7 +257,7 @@ export default function ArtistPortal({ artistId, onClose }: Props) {
                         createdAt={new Date(
                           item.createdAt,
                         ).toLocaleDateString()}
-                        image={item.url}
+                        image={item.highResUrl || item.url}
                         isListed={Boolean(item.isListed)}
                         showEditControls={false}
                         showLikeControl
