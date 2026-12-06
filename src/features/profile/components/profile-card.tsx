@@ -114,7 +114,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
       </div>
       <div className="flex min-w-0 flex-col">
         <div className="artwork-oak-frame group relative w-full shadow-lg transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
-          <div className="artwork-oak-mat aspect-[4/3] w-full overflow-hidden">
+          <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
             {onClick ? (
               <button
                 type="button"
@@ -129,7 +129,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
                   quality={90}
                   fill
                   sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-                  className={`object-contain transition-transform duration-300 select-none group-hover:scale-[1.02] ${
+                  className={`object-contain transition-transform duration-300 select-none ${
                     showEditControls && isEditProfileToggled ? "blur-xs" : ""
                   }`}
                 />
@@ -145,7 +145,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
                 quality={90}
                 fill
                 sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-                className={`object-contain transition-transform duration-300 select-none group-hover:scale-[1.02] ${
+                className={`object-contain transition-transform duration-300 select-none ${
                   showEditControls && isEditProfileToggled ? "blur-xs" : ""
                 }`}
               />

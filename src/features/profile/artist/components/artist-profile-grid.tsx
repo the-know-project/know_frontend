@@ -374,9 +374,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
         )}
         {activeToggle === "collections" &&
           (!canFetch || collectionsHookResult.isLoading) && (
-            <div className="col-span-full">
-              <ProfileCardSkeletonGrid />
-            </div>
+            <ProfileCardSkeletonGrid aspectRatio="landscape" />
           )}
         {activeToggle === "collections" && collectionsHookResult.isError && (
           <div className="col-span-full flex flex-col items-center justify-center py-20">

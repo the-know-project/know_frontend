@@ -1,11 +1,19 @@
-const ProfileCardSkeletonGrid = () => (
+interface ProfileCardSkeletonGridProps {
+  aspectRatio?: "portrait" | "landscape";
+}
+
+const ProfileCardSkeletonGrid = ({
+  aspectRatio = "portrait",
+}: ProfileCardSkeletonGridProps) => (
   <>
     {Array.from({ length: 8 }).map((_, index) => (
       <div key={index} className="w-full min-w-0">
         <div className="flex w-full animate-pulse flex-col">
           <div className="flex flex-col">
             {/* Image skeleton */}
-            <div className="aspect-[4/3] w-full rounded-2xl bg-neutral-200"></div>
+            <div
+              className={`${aspectRatio === "portrait" ? "aspect-[3/4]" : "aspect-[4/3]"} w-full rounded-2xl bg-neutral-200`}
+            ></div>
 
             {/* Content skeleton */}
             <div className="mt-3 flex w-full justify-between">
