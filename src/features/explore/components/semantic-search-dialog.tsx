@@ -192,7 +192,7 @@ const SemanticSearchDialog = ({
                     aria-label={`Search ${label.toLowerCase()}`}
                     aria-pressed={mode === id}
                     onClick={() => onModeChange(id)}
-                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:outline-none ${
+                    className={`font-bebas inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm tracking-wider transition-colors focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:outline-none ${
                       mode === id
                         ? "border-neutral-50 bg-[#1E3A8A] text-white shadow-sm"
                         : "border-neutral-200 text-neutral-600 hover:border-neutral-400 hover:bg-neutral-50"
