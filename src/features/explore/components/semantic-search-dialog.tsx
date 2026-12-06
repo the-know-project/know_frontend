@@ -194,7 +194,7 @@ const SemanticSearchDialog = ({
                     onClick={() => onModeChange(id)}
                     className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:outline-none ${
                       mode === id
-                        ? "border-neutral-900 bg-neutral-900 text-white"
+                        ? "border-neutral-50 bg-[#1E3A8A] text-white shadow-sm"
                         : "border-neutral-200 text-neutral-600 hover:border-neutral-400 hover:bg-neutral-50"
                     }`}
                   >
@@ -227,7 +227,7 @@ const SemanticSearchDialog = ({
                 </div>
               ) : mode === "semantic" || mode === "asset" ? (
                 activeAssetResults.length === 0 ? (
-                  <p className="py-12 text-center text-sm text-neutral-500">
+                  <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
                     {emptyMessage}
                   </p>
                 ) : (
@@ -275,7 +275,7 @@ const SemanticSearchDialog = ({
                 )
               ) : mode === "people" ? (
                 artistResults.length === 0 ? (
-                  <p className="py-12 text-center text-sm text-neutral-500">
+                  <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
                     {emptyMessage}
                   </p>
                 ) : (
@@ -317,7 +317,7 @@ const SemanticSearchDialog = ({
                   </ul>
                 )
               ) : collectionResults.length === 0 ? (
-                <p className="py-12 text-center text-sm text-neutral-500">
+                <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
                   {emptyMessage}
                 </p>
               ) : (
