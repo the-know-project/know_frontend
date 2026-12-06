@@ -331,14 +331,14 @@ export default function SharedCollectionView({
                     aria-label={`View details for ${asset.artTitle}`}
                     className="artwork-oak-frame group relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none active:scale-[0.99]"
                   >
-                    <div className="artwork-oak-mat aspect-[4/3] w-full overflow-hidden">
+                    <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
                       {asset.assetUrl && (
                         <Image
                           src={asset.assetUrl}
                           alt={asset.artTitle}
                           fill
                           sizes="(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 33vw"
-                          className="object-contain transition-transform duration-300 select-none group-hover:scale-[1.02]"
+                          className="object-contain transition-transform duration-300 select-none"
                         />
                       )}
                     </div>
