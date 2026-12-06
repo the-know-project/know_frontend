@@ -15,6 +15,12 @@ import { Input } from "@/src/shared/ui/input";
 import { z } from "zod";
 import { useCallback } from "react";
 import { useSemanticSearch } from "../hooks/use-semantic-search";
+import {
+  useKeywordArtistSearch,
+  useKeywordAssetSearch,
+  useKeywordCollectionSearch,
+} from "../hooks/use-keyword-search";
+import type { ExploreSearchMode } from "../types/keyword-search.types";
 import SemanticSearchDialog from "./semantic-search-dialog";
 
 const SearchSchema = z.object({
@@ -61,7 +67,24 @@ const ExploreForm = ({
   const watchedQuery = form.watch("query");
   const debouncedQuery = useDebounce(watchedQuery, debounceMs);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-  const semanticSearch = useSemanticSearch(debouncedQuery);
+  const [searchMode, setSearchMode] = useState<ExploreSearchMode>("semantic");
+  const semanticSearch = useSemanticSearch(
+    debouncedQuery,
+    {},
+    searchMode === "semantic",
+  );
+  const assetSearch = useKeywordAssetSearch(
+    debouncedQuery,
+    searchMode === "asset",
+  );
+  const artistSearch = useKeywordArtistSearch(
+    debouncedQuery,
+    searchMode === "people",
+  );
+  const collectionSearch = useKeywordCollectionSearch(
+    debouncedQuery,
+    searchMode === "collection",
+  );
   const closeSearch = useCallback(() => setIsSearchOpen(false), []);
 
   useEffect(() => {
@@ -130,9 +153,30 @@ const ExploreForm = ({
         query={debouncedQuery.trim()}
         open={isSearchOpen && Boolean(debouncedQuery.trim())}
         onClose={closeSearch}
-        results={semanticSearch.data?.data?.assets || []}
-        isLoading={semanticSearch.isLoading}
-        error={semanticSearch.error}
+        mode={searchMode}
+        onModeChange={setSearchMode}
+        semanticResults={semanticSearch.data?.data?.assets || []}
+        assetResults={assetSearch.data?.data?.assets || []}
+        artistResults={artistSearch.data?.data || []}
+        collectionResults={collectionSearch.data?.data?.collections || []}
+        isLoading={
+          searchMode === "semantic"
+            ? semanticSearch.isLoading
+            : searchMode === "asset"
+              ? assetSearch.isLoading
+              : searchMode === "people"
+                ? artistSearch.isLoading
+                : collectionSearch.isLoading
+        }
+        error={
+          searchMode === "semantic"
+            ? semanticSearch.error
+            : searchMode === "asset"
+              ? assetSearch.error
+              : searchMode === "people"
+                ? artistSearch.error
+                : collectionSearch.error
+        }
       />
     </section>
   );
