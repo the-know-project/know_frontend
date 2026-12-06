@@ -2,18 +2,30 @@
 
 import { BlankProfilePicture } from "@/src/constants/constants";
 import { useToggleExploreContent } from "../state/explore-content.store";
-import { IExploreContent } from "@/src/shared/hooks/interface/shared.interface";
+import type { IExploreContent } from "@/src/shared/hooks/interface/shared.interface";
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { SemanticSearchAsset } from "../types/semantic-search.types";
-import { X } from "lucide-react";
+import type { SemanticSearchAsset } from "../types/semantic-search.types";
+import type {
+  ArtistSearchResult,
+  CollectionSearchResult,
+  ExploreSearchMode,
+} from "../types/keyword-search.types";
+import { useOpenArtistPortal } from "../hooks/use-open-artist-portal";
+import { ImageIcon, Layers, Sparkles, Users, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 
 interface SemanticSearchDialogProps {
   query: string;
   open: boolean;
   onClose: () => void;
-  results: SemanticSearchAsset[];
+  mode: ExploreSearchMode;
+  onModeChange: (mode: ExploreSearchMode) => void;
+  semanticResults: SemanticSearchAsset[];
+  assetResults: SemanticSearchAsset[];
+  artistResults: ArtistSearchResult[];
+  collectionResults: CollectionSearchResult[];
   isLoading: boolean;
   error: Error | null;
 }
@@ -46,11 +58,18 @@ const SemanticSearchDialog = ({
   query,
   open,
   onClose,
-  results,
+  mode,
+  onModeChange,
+  semanticResults,
+  assetResults,
+  artistResults,
+  collectionResults,
   isLoading,
   error,
 }: SemanticSearchDialogProps) => {
   const toggleExploreContent = useToggleExploreContent();
+  const openArtistPortal = useOpenArtistPortal();
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => setMounted(true), []);
@@ -74,6 +93,50 @@ const SemanticSearchDialog = ({
     onClose();
   };
 
+  const openArtist = (artist: ArtistSearchResult) => {
+    openArtistPortal(artist.id);
+    onClose();
+  };
+
+  const openCollection = (collection: CollectionSearchResult) => {
+    router.push(`/collections/${encodeURIComponent(collection.id)}`);
+    onClose();
+  };
+
+  const activeAssetResults =
+    mode === "semantic" ? semanticResults : assetResults;
+  const modeName = {
+    semantic: "Artwork",
+    asset: "Asset",
+    people: "People",
+    collection: "Collection",
+  }[mode];
+  const loadingMessage = {
+    semantic: "Finding artwork…",
+    asset: "Searching artwork…",
+    people: "Finding artists…",
+    collection: "Finding collections…",
+  }[mode];
+  const errorMessage = {
+    semantic: "Artwork search couldn’t be completed.",
+    asset: "Asset search couldn’t be completed.",
+    people: "Artist search couldn’t be completed.",
+    collection: "Collection search couldn’t be completed.",
+  }[mode];
+  const emptyMessage = {
+    semantic: "No artwork matched this search.",
+    asset: "No artwork matched this search.",
+    people: "No artists matched this search.",
+    collection: "No collections matched this search.",
+  }[mode];
+
+  const searchModes = [
+    { id: "semantic", label: "Semantic", Icon: Sparkles },
+    { id: "asset", label: "Asset", Icon: ImageIcon },
+    { id: "people", label: "People", Icon: Users },
+    { id: "collection", label: "Collection", Icon: Layers },
+  ] as const;
+
   if (!mounted) return null;
 
   return createPortal(
@@ -91,30 +154,55 @@ const SemanticSearchDialog = ({
           <motion.section
             role="dialog"
             aria-modal="true"
-            aria-label={`Search results for ${query}`}
+            aria-label={`${mode} search results for ${query}`}
             className="max-h-[84vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_100px_rgba(0,0,0,0.35)] ring-1 ring-black/10"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
-            <header className="flex items-center justify-between border-b px-5 py-4">
-              <div className="min-w-0">
-                <p className="font-bebas text-xs tracking-widest text-neutral-500 uppercase">
-                  Artwork search
-                </p>
-                <h2 className="font-grotesk max-w-full truncate text-lg font-semibold text-neutral-900 capitalize">
-                  “{query}”
-                </h2>
+            <header className="border-b px-5 py-4">
+              <div className="flex items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <p className="font-bebas text-xs tracking-widest text-neutral-500 uppercase">
+                    {modeName} search
+                  </p>
+                  <h2 className="font-grotesk max-w-full truncate text-lg font-semibold text-neutral-900 capitalize">
+                    “{query}”
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="rounded-full px-3 py-1 text-sm text-neutral-600 hover:bg-neutral-100"
+                  aria-label="Close search results"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={onClose}
-                className="rounded-full px-3 py-1 text-sm text-neutral-600 hover:bg-neutral-100"
-                aria-label="Close search results"
+              <div
+                role="group"
+                aria-label="Search mode"
+                className="mt-4 flex flex-wrap gap-2"
               >
-                <X className="h-4 w-4" />
-              </button>
+                {searchModes.map(({ id, label, Icon }) => (
+                  <button
+                    key={id}
+                    type="button"
+                    aria-label={`Search ${label.toLowerCase()}`}
+                    aria-pressed={mode === id}
+                    onClick={() => onModeChange(id)}
+                    className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:outline-none ${
+                      mode === id
+                        ? "border-neutral-900 bg-neutral-900 text-white"
+                        : "border-neutral-200 text-neutral-600 hover:border-neutral-400 hover:bg-neutral-50"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                    {label}
+                  </button>
+                ))}
+              </div>
             </header>
             <div className="max-h-[calc(84vh-76px)] overflow-x-hidden overflow-y-auto p-4 sm:p-5">
               {isLoading ? (
@@ -122,12 +210,12 @@ const SemanticSearchDialog = ({
                   className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500"
                   role="status"
                 >
-                  Finding artwork…
+                  {loadingMessage}
                 </p>
               ) : error ? (
                 <div className="py-12 text-center">
                   <p className="font-bebas text-sm tracking-wider text-red-600">
-                    Search couldn’t be completed.
+                    {errorMessage}
                   </p>
                   <button
                     type="button"
@@ -137,40 +225,134 @@ const SemanticSearchDialog = ({
                     Close
                   </button>
                 </div>
-              ) : results.length === 0 ? (
+              ) : mode === "semantic" || mode === "asset" ? (
+                activeAssetResults.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-neutral-500">
+                    {emptyMessage}
+                  </p>
+                ) : (
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {activeAssetResults.map((asset) => (
+                      <li
+                        key={asset.fileId}
+                        className="min-w-0 overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => openDetails(asset)}
+                          className="flex w-full min-w-0 gap-3 overflow-hidden rounded-xl border border-neutral-200 p-2 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                          <img
+                            src={asset.highResUrl || asset.url}
+                            alt=""
+                            className="h-24 w-24 shrink-0 rounded-lg bg-neutral-100 object-cover"
+                          />
+                          <span className="min-w-0 flex-1 overflow-hidden py-1">
+                            <span className="font-helvetica block truncate text-neutral-900 capitalize">
+                              {asset.fileName}
+                            </span>
+                            <span className="font-grotesk mt-1 block text-sm text-neutral-700 uppercase">
+                              {asset.formattedPrice ?? "Price unavailable"}
+                            </span>
+                            <span className="font-bebas mt-1 block max-w-full truncate text-xs tracking-wider text-neutral-500">
+                              {[
+                                ...(asset.categories || []),
+                                ...(asset.tags || []),
+                              ].join(" · ") || "Artwork"}
+                            </span>
+                            {mode === "semantic" &&
+                              asset.similarity != null && (
+                                <span className="font-grotesk mt-1 block text-xs text-neutral-400 uppercase">
+                                  {Math.round(asset.similarity * 100)}%
+                                  relevance
+                                </span>
+                              )}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )
+              ) : mode === "people" ? (
+                artistResults.length === 0 ? (
+                  <p className="py-12 text-center text-sm text-neutral-500">
+                    {emptyMessage}
+                  </p>
+                ) : (
+                  <ul className="grid gap-3 sm:grid-cols-2">
+                    {artistResults.map((artist) => (
+                      <li key={artist.id} className="min-w-0">
+                        <button
+                          type="button"
+                          onClick={() => openArtist(artist)}
+                          className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-neutral-200 p-3 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        >
+                          <img
+                            src={artist.imageUrl || BlankProfilePicture}
+                            alt=""
+                            className="h-14 w-14 shrink-0 rounded-full bg-neutral-100 object-cover"
+                          />
+                          <span className="min-w-0">
+                            <span className="font-helvetica block truncate text-neutral-900">
+                              {[artist.firstName, artist.lastName]
+                                .filter(Boolean)
+                                .join(" ") ||
+                                artist.username ||
+                                "Artist"}
+                            </span>
+                            {artist.username && (
+                              <span className="font-grotesk mt-1 block truncate text-sm text-neutral-500">
+                                @{artist.username}
+                              </span>
+                            )}
+                            {artist.description && (
+                              <span className="font-grotesk mt-1 line-clamp-2 block text-xs text-neutral-600">
+                                {artist.description}
+                              </span>
+                            )}
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )
+              ) : collectionResults.length === 0 ? (
                 <p className="py-12 text-center text-sm text-neutral-500">
-                  No artwork matched this search.
+                  {emptyMessage}
                 </p>
               ) : (
                 <ul className="grid gap-3 sm:grid-cols-2">
-                  {results.map((asset) => (
-                    <li key={asset.fileId} className="min-w-0 overflow-hidden">
+                  {collectionResults.map((collection) => (
+                    <li key={collection.id} className="min-w-0 overflow-hidden">
                       <button
                         type="button"
-                        onClick={() => openDetails(asset)}
+                        onClick={() => openCollection(collection)}
                         className="flex w-full min-w-0 gap-3 overflow-hidden rounded-xl border border-neutral-200 p-2 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
                       >
                         <img
-                          src={asset.url}
+                          src={
+                            collection.bannerUrl ||
+                            collection.imageUrl ||
+                            BlankProfilePicture
+                          }
                           alt=""
                           className="h-24 w-24 shrink-0 rounded-lg bg-neutral-100 object-cover"
                         />
                         <span className="min-w-0 flex-1 overflow-hidden py-1">
-                          <span className="font-helvetica block truncate text-neutral-900 capitalize">
-                            {asset.fileName}
+                          <span className="font-helvetica block truncate text-neutral-900">
+                            {collection.title}
                           </span>
-                          <span className="font-grotesk mt-1 block text-sm text-neutral-700 uppercase">
-                            {asset.formattedPrice ?? "Price unavailable"}
+                          <span className="font-grotesk mt-1 block truncate text-sm text-neutral-700">
+                            {[collection.firstName, collection.lastName]
+                              .filter(Boolean)
+                              .join(" ") ||
+                              (collection.username
+                                ? `@${collection.username}`
+                                : "Collection")}
                           </span>
-                          <span className="font-bebas mt-1 block max-w-full truncate text-xs tracking-wider text-neutral-500">
-                            {[
-                              ...(asset.categories || []),
-                              ...(asset.tags || []),
-                            ].join(" · ") || "Artwork"}
-                          </span>
-                          {asset.similarity != null && (
-                            <span className="font-grotesk mt-1 block text-xs text-neutral-400 uppercase">
-                              {Math.round(asset.similarity * 100)}% relevance
+                          {collection.description && (
+                            <span className="font-bebas mt-1 line-clamp-2 block text-xs tracking-wider text-neutral-500">
+                              {collection.description}
                             </span>
                           )}
                         </span>
