@@ -358,16 +358,16 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                 key={index}
                                 className="relative w-full flex-shrink-0 snap-center"
                               >
-                                <div className="flex h-[42vh] max-h-[680px] min-h-[240px] w-full items-center justify-center overflow-hidden bg-neutral-900 md:h-[58vh]">
+                                <div className="relative flex h-[42vh] max-h-[680px] min-h-[240px] w-full items-center justify-center overflow-hidden bg-neutral-900 md:h-[58vh]">
                                   <Image
                                     src={url}
                                     unoptimized={isImageKitUrl(url)}
                                     alt={`art_work_${index + 1}`}
                                     quality={100}
                                     priority={index === 0}
-                                    width={1920}
-                                    height={1080}
-                                    className="h-full w-full object-contain object-center"
+                                    fill
+                                    sizes="(max-width: 767px) 95vw, 80vw"
+                                    className="object-contain object-center"
                                   />
                                 </div>
                               </div>
