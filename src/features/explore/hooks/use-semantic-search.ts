@@ -10,11 +10,12 @@ import { ExploreError } from "../errors/explore.error";
 export function useSemanticSearch(
   query: string,
   filters: SemanticSearchFilters = {},
+  enabled = true,
 ) {
   const normalizedQuery = query.trim();
   return useQuery({
     queryKey: ["semantic-search", normalizedQuery, filters],
-    enabled: normalizedQuery.length > 0,
+    enabled: enabled && normalizedQuery.length > 0,
     queryFn: async () => {
       const result = await ResultAsync.fromPromise(
         fetchSemanticSearch(normalizedQuery, filters),
