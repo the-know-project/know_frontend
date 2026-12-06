@@ -358,7 +358,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                 key={index}
                                 className="relative w-full flex-shrink-0 snap-center"
                               >
-                                <div className="relative flex h-[42vh] max-h-[680px] min-h-[240px] w-full items-center justify-center overflow-hidden bg-neutral-900 md:h-[58vh]">
+                                <div className="relative flex h-[60vh] max-h-[900px] min-h-[320px] w-full items-center justify-center overflow-hidden bg-neutral-900 md:h-[72vh]">
                                   <Image
                                     src={url}
                                     unoptimized={isImageKitUrl(url)}
