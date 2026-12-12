@@ -16,6 +16,7 @@ export interface UpdateCollectionInput {
   title: string;
   description: string;
   tags?: string[];
+  currency?: string;
   bannerImage?: File | null;
   profileImage?: File | null;
   bannerPositionX?: number;

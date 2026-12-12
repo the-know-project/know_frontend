@@ -18,6 +18,7 @@ export interface SharedCollectionAsset {
   assetUrl: string;
   artTitle: string;
   artPrice: string | null;
+  artCurrency: string | null;
   numOfLikes: number;
   artViewCount: number;
   artDescription: string | null;

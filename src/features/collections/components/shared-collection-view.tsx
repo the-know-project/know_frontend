@@ -20,6 +20,12 @@ import { useToggleExploreContent } from "@/src/features/explore/state/explore-co
 import { useSharedCollection } from "../hooks/use-shared-collection";
 import type { SharedCollectionAsset } from "../dto/collection-link.dto";
 import TextEffectWithExit from "@/src/shared/components/animate-text";
+import { useEffect, useState } from "react";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
+import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
+import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
+import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -40,6 +46,12 @@ function formatMoney(value: string | number | null, currency: string | null) {
   return `${currency || "USD"} ${formattedAmount}`;
 }
 
+function isFiatCurrency(
+  value: string | null | undefined,
+): value is FiatCurrency {
+  return value === "USD" || value === "NGN" || value === "EUR";
+}
+
 function formatMetricCount(value: number | undefined, singular: string) {
   const count = Number(value ?? 0);
   return `${count.toLocaleString()} ${count === 1 ? singular : `${singular}s`}`;
@@ -52,6 +64,24 @@ export default function SharedCollectionView({
   const toggleExploreContent = useToggleExploreContent();
   const collectionQuery = useSharedCollection(token);
   const collection = collectionQuery.data?.data;
+  const currencyRatesQuery = useCurrencyRates();
+  const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>("USD");
+  const displayAssetPriceTotal =
+    collection && isFiatCurrency(collection.currency)
+      ? sumConvertedCurrencyAmounts(
+          collection.assets.map((asset) => ({
+            amount: asset.artPrice ?? 0,
+            currency: asset.artCurrency ?? "NGN",
+          })),
+          displayCurrency,
+          currencyRatesQuery.data?.rates,
+        )
+      : null;
+  useEffect(() => {
+    if (isFiatCurrency(collection?.currency)) {
+      setDisplayCurrency(collection.currency);
+    }
+  }, [collection?.currency]);
   const isNotFound =
     (collectionQuery.error as { response?: { status?: number } } | null)
       ?.response?.status === 404;
@@ -127,6 +157,10 @@ export default function SharedCollectionView({
       categories: asset.artCategories ?? [],
       tags: asset.artTags ?? [],
       price: asset.artPrice ?? 0,
+      currency: asset.artCurrency ?? "NGN",
+      displayCurrency: isFiatCurrency(collection.currency)
+        ? collection.currency
+        : (asset.artCurrency ?? "NGN"),
       size: (asset.artSize as IExploreContent["size"] | null) ?? {},
       numOfLikes: asset.numOfLikes,
       numOfViews: asset.artViewCount ?? 0,
@@ -232,7 +266,7 @@ export default function SharedCollectionView({
             <h1 className="font-helvetica text-3xl font-bold">
               {collection.title}
             </h1>
-            <p className="font-grotesk mt-3 text-sm font-light whitespace-pre-wrap text-neutral-600">
+            <p className="font-grotesk mt-3 text-xs font-light whitespace-pre-wrap text-neutral-600 sm:text-sm">
               {collection.description}
             </p>
             {collection.tags?.length ? (
@@ -279,16 +313,34 @@ export default function SharedCollectionView({
                 aria-hidden="true"
                 className="h-4 w-4 text-emerald-600"
               />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
                 Collection price:{" "}
-                {formatMoney(collection.price, collection.currency)}
+                <CurrencyPrice
+                  amount={collection.price ?? 0}
+                  sourceCurrency={collection.currency ?? "USD"}
+                  targetCurrency={displayCurrency}
+                  rates={currencyRatesQuery.data?.rates}
+                  className="inline-flex font-medium"
+                />
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
               <Images aria-hidden="true" className="h-4 w-4 text-violet-600" />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
                 Asset price total:{" "}
-                {formatMoney(collection.assetPriceTotal, collection.currency)}
+                {displayAssetPriceTotal === null ? (
+                  <span className="font-medium normal-case">
+                    Unavailable for mixed or unsupported currencies
+                  </span>
+                ) : (
+                  <CurrencyPrice
+                    amount={displayAssetPriceTotal}
+                    sourceCurrency={displayCurrency}
+                    targetCurrency={displayCurrency}
+                    rates={currencyRatesQuery.data?.rates}
+                    className="inline-flex font-medium"
+                  />
+                )}
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
@@ -296,7 +348,7 @@ export default function SharedCollectionView({
                 aria-hidden="true"
                 className="h-4 w-4 text-amber-600"
               />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
                 Completed sales:{" "}
                 {formatMoney(
                   collection.completedSalesVolume,
@@ -318,6 +370,27 @@ export default function SharedCollectionView({
           className="relative mt-10 flex w-full flex-col gap-2 lg:mt-20"
           aria-label="Collection artwork"
         >
+          {isFiatCurrency(collection.currency) && (
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3">
+              <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+                Choose how prices appear across this collection.
+              </p>
+              <CurrencySelector
+                value={displayCurrency}
+                onChange={setDisplayCurrency}
+                className="font-helvetica text-sm text-neutral-800"
+              />
+              {currencyRatesQuery.isError && (
+                <p
+                  role="status"
+                  className="font-grotesk w-full text-xs text-amber-700"
+                >
+                  Exchange rates are unavailable; prices remain in their listed
+                  currencies.
+                </p>
+              )}
+            </div>
+          )}
           {collection.assets.length ? (
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {collection.assets.map((asset) => (
@@ -349,7 +422,18 @@ export default function SharedCollectionView({
                         {asset.artTitle}
                       </h2>
                       <p className="font-grotesk text-xs font-light text-neutral-500 uppercase">
-                        {formatMoney(asset.artPrice, collection.currency)}
+                        <CurrencyPrice
+                          amount={asset.artPrice ?? 0}
+                          sourceCurrency={asset.artCurrency ?? "NGN"}
+                          targetCurrency={
+                            isFiatCurrency(collection.currency)
+                              ? displayCurrency
+                              : isFiatCurrency(asset.artCurrency)
+                                ? asset.artCurrency
+                                : "USD"
+                          }
+                          rates={currencyRatesQuery.data?.rates}
+                        />
                       </p>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">

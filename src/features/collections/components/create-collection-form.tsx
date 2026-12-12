@@ -9,15 +9,22 @@ import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useCreateCollection } from "../hooks/use-create-collection";
+import { useTokenStore } from "@/src/features/auth/state/store";
+import { selectUser } from "@/src/features/auth/state/selectors/token.selectors";
+
+type FiatCurrency = "USD" | "NGN" | "EUR";
 
 export default function CreateCollectionForm() {
   const router = useRouter();
+  const user = useTokenStore(selectUser);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [tags, setTags] = useState<string[]>([]);
   const [tagInput, setTagInput] = useState("");
   const [price, setPrice] = useState("0");
-  const [currency, setCurrency] = useState("NGN");
+  const [currency, setCurrency] = useState<FiatCurrency>(
+    user?.defaultCurrency ?? "NGN",
+  );
   const [bannerPositionX, setBannerPositionX] = useState(50);
   const [bannerPositionY, setBannerPositionY] = useState(50);
   const [bannerImage, setBannerImage] = useState<File | null>(null);
@@ -27,6 +34,10 @@ export default function CreateCollectionForm() {
   const bannerInput = useRef<HTMLInputElement>(null);
   const profileInput = useRef<HTMLInputElement>(null);
   const createCollection = useCreateCollection();
+
+  useEffect(() => {
+    if (user?.defaultCurrency) setCurrency(user.defaultCurrency);
+  }, [user?.defaultCurrency]);
 
   useEffect(() => {
     if (!bannerImage) {
@@ -341,13 +352,14 @@ export default function CreateCollectionForm() {
                 Currency
                 <select
                   value={currency}
-                  onChange={(event) => setCurrency(event.target.value)}
+                  onChange={(event) =>
+                    setCurrency(event.target.value as FiatCurrency)
+                  }
                   className="font-grotesk mt-1 w-full rounded-lg border p-3 font-light text-neutral-600"
                 >
                   <option value="NGN">NGN</option>
                   <option value="USD">USD</option>
                   <option value="EUR">EUR</option>
-                  <option value="GBP">GBP</option>
                 </select>
               </label>
             </div>

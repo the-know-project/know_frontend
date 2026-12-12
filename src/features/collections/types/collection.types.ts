@@ -3,6 +3,7 @@ export interface CollectionAsset {
   assetUrl: string;
   artTitle: string;
   artPrice: string | number;
+  artCurrency?: string | null;
   numOfLikes: number;
   artDescription?: string | null;
   artCategories?: string[] | null;

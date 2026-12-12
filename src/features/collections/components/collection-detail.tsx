@@ -45,10 +45,21 @@ import UploadCanvas, {
 } from "@/src/features/upload/components/upload-canvas";
 import type { CollectionAsset } from "../types/collection.types";
 import CollectionPublicLinkDialog from "./collection-public-link-dialog";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
+import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
+import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
 
 interface Props {
   collectionId: string;
 }
+
+type FiatCurrency = "USD" | "NGN" | "EUR";
+
+const isFiatCurrency = (
+  value: string | null | undefined,
+): value is FiatCurrency =>
+  value === "USD" || value === "NGN" || value === "EUR";
 
 interface CollectionAssetLikeButtonProps {
   assetId: string;
@@ -248,6 +259,9 @@ export default function CollectionDetail({ collectionId }: Props) {
   const [title, setTitle] = useState<string | null>(null);
   const [description, setDescription] = useState<string | null>(null);
   const [tags, setTags] = useState<string[] | null>(null);
+  const [collectionCurrency, setCollectionCurrency] =
+    useState<FiatCurrency>("USD");
+  const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>("USD");
   const [tagInput, setTagInput] = useState("");
   const [tagInputOpen, setTagInputOpen] = useState(false);
   const [bannerImage, setBannerImage] = useState<File | null>(null);
@@ -274,8 +288,20 @@ export default function CollectionDetail({ collectionId }: Props) {
   >(null);
   const [publicLinkDialogOpen, setPublicLinkDialogOpen] = useState(false);
   const collectionQuery = useCollection(collectionId);
+  const currencyRatesQuery = useCurrencyRates();
   const categoriesQuery = useGetCategories();
   const collection = collectionQuery.data?.data;
+  const displayAssetPriceTotal =
+    collection && isFiatCurrency(collection.currency)
+      ? sumConvertedCurrencyAmounts(
+          (collection.assetData ?? []).map((asset) => ({
+            amount: asset.artPrice,
+            currency: asset.artCurrency ?? "NGN",
+          })),
+          displayCurrency,
+          currencyRatesQuery.data?.rates,
+        )
+      : null;
   const collectionLike = useToggleCollectionLike();
   const trackView = useTrackCollectionView();
   useEffect(() => {
@@ -286,6 +312,12 @@ export default function CollectionDetail({ collectionId }: Props) {
   useEffect(() => {
     if (collection) setTags(collection.tags ?? []);
   }, [collection?.id, collection?.tags]);
+  useEffect(() => {
+    if (isFiatCurrency(collection?.currency)) {
+      setCollectionCurrency(collection.currency);
+      setDisplayCurrency(collection.currency);
+    }
+  }, [collection?.currency]);
   const owner = Boolean(
     collection && viewerId && collection.ownerId === viewerId,
   );
@@ -382,8 +414,6 @@ export default function CollectionDetail({ collectionId }: Props) {
       </main>
     );
 
-  const money = (value: string | number) =>
-    `${collection.currency || "USD"} ${Number(value || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   const formatMetricCount = (value: number | undefined, singular: string) => {
     const count = Number(value ?? 0);
     return `${count.toLocaleString()} ${count === 1 ? singular : `${singular}s`}`;
@@ -486,6 +516,10 @@ export default function CollectionDetail({ collectionId }: Props) {
       categories: asset.artCategories || [],
       tags: asset.artTags || [],
       price: asset.artPrice,
+      currency: asset.artCurrency ?? "NGN",
+      displayCurrency: isFiatCurrency(collection.currency)
+        ? collection.currency
+        : (asset.artCurrency ?? "NGN"),
       size: asset.artSize || {},
       numOfLikes: asset.numOfLikes,
       numOfViews: asset.artViewCount || 0,
@@ -514,6 +548,11 @@ export default function CollectionDetail({ collectionId }: Props) {
         profileImage,
         bannerPositionX: bannerPositionX ?? collection.bannerPositionX ?? 50,
         bannerPositionY: bannerPositionY ?? collection.bannerPositionY ?? 50,
+        currency:
+          isFiatCurrency(collection.currency) &&
+          collectionCurrency !== collection.currency
+            ? collectionCurrency
+            : undefined,
       },
       {
         onSuccess: () => {
@@ -780,12 +819,34 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
                 <textarea
                   aria-label="Collection description"
-                  className="font-grotesk w-full rounded-lg border p-3 text-sm font-light"
+                  className="font-grotesk w-full rounded-lg border p-3 text-xs font-light sm:text-sm"
                   rows={3}
                   value={description ?? collection.description ?? ""}
                   onChange={(event) => setDescription(event.target.value)}
                 />
                 {tagsContent}
+                {isFiatCurrency(collection.currency) && (
+                  <label className="font-helvetica block items-center gap-2 rounded-lg border border-neutral-200 p-3 text-sm text-neutral-800">
+                    Collection currency
+                    <select
+                      value={collectionCurrency}
+                      onChange={(event) =>
+                        setCollectionCurrency(
+                          event.target.value as FiatCurrency,
+                        )
+                      }
+                      className="font-grotesk mt-2 min-h-10 w-full rounded-lg border border-neutral-200 bg-white px-3 text-sm focus:border-neutral-500 focus:outline-none"
+                    >
+                      <option value="USD">USD</option>
+                      <option value="NGN">NGN</option>
+                      <option value="EUR">EUR</option>
+                    </select>
+                    <span className="font-grotesk mt-1 block text-xs text-neutral-500">
+                      Sets the default display currency for this collection and
+                      its assets.
+                    </span>
+                  </label>
+                )}
                 <div className="grid gap-3 rounded-lg bg-neutral-50 p-3 sm:grid-cols-2">
                   <label className="font-grotesk text-xs text-neutral-700 uppercase">
                     Horizontal banner position:{" "}
@@ -862,7 +923,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 <h1 className="font-helvetica text-3xl font-bold">
                   {collection.title}
                 </h1>
-                <p className="font-grotesk mt-3 text-sm font-light whitespace-pre-wrap text-neutral-600">
+                <p className="font-grotesk mt-3 text-xs font-light whitespace-pre-wrap text-neutral-600 sm:text-sm">
                   {collection.description}
                 </p>
                 {tagsContent}
@@ -941,14 +1002,34 @@ export default function CollectionDetail({ collectionId }: Props) {
                 aria-hidden="true"
                 className="h-4 w-4 text-emerald-600"
               />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
-                Collection price: {money(collection.price)}
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+                Collection price:{" "}
+                <CurrencyPrice
+                  amount={collection.price}
+                  sourceCurrency={collection.currency}
+                  targetCurrency={displayCurrency}
+                  rates={currencyRatesQuery.data?.rates}
+                  className="inline-flex font-medium"
+                />
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
               <Images aria-hidden="true" className="h-4 w-4 text-violet-600" />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
-                Asset price total: {money(collection.assetPriceTotal)}
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+                Asset price total:{" "}
+                {displayAssetPriceTotal === null ? (
+                  <span className="font-medium normal-case">
+                    Unavailable for mixed or unsupported currencies
+                  </span>
+                ) : (
+                  <CurrencyPrice
+                    amount={displayAssetPriceTotal}
+                    sourceCurrency={displayCurrency}
+                    targetCurrency={displayCurrency}
+                    rates={currencyRatesQuery.data?.rates}
+                    className="inline-flex font-medium"
+                  />
+                )}
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
@@ -956,8 +1037,15 @@ export default function CollectionDetail({ collectionId }: Props) {
                 aria-hidden="true"
                 className="h-4 w-4 text-amber-600"
               />
-              <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
-                Completed sales: {money(collection.completedSalesVolume)}
+              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+                Completed sales:{" "}
+                <CurrencyPrice
+                  amount={collection.completedSalesVolume}
+                  sourceCurrency={collection.currency}
+                  targetCurrency={displayCurrency}
+                  rates={currencyRatesQuery.data?.rates}
+                  className="inline-flex font-medium"
+                />
               </span>
             </p>
           </aside>
@@ -1200,6 +1288,28 @@ export default function CollectionDetail({ collectionId }: Props) {
           </AnimatePresence>
         </section>
 
+        {isFiatCurrency(collection.currency) && (
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3">
+            <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+              Choose how prices appear across this collection.
+            </p>
+            <CurrencySelector
+              value={displayCurrency}
+              onChange={setDisplayCurrency}
+              className="font-helvetica text-sm text-neutral-800"
+            />
+            {currencyRatesQuery.isError && (
+              <p
+                role="status"
+                className="font-grotesk w-full text-xs text-amber-700"
+              >
+                Exchange rates are unavailable; prices remain in their listed
+                currencies.
+              </p>
+            )}
+          </div>
+        )}
+
         {removeAsset.isError && (
           <p
             role="alert"
@@ -1251,7 +1361,18 @@ export default function CollectionDetail({ collectionId }: Props) {
                       {asset.artTitle}
                     </h2>
                     <p className="font-grotesk text-xs font-light text-neutral-500 uppercase">
-                      {money(asset.artPrice)}
+                      <CurrencyPrice
+                        amount={asset.artPrice}
+                        sourceCurrency={asset.artCurrency ?? "NGN"}
+                        targetCurrency={
+                          isFiatCurrency(collection.currency)
+                            ? displayCurrency
+                            : isFiatCurrency(asset.artCurrency)
+                              ? asset.artCurrency
+                              : "USD"
+                        }
+                        rates={currencyRatesQuery.data?.rates}
+                      />
                     </p>
                   </div>
                   <CollectionAssetLikeButton
