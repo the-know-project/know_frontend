@@ -13,6 +13,7 @@ export interface IUser {
   firstName: string;
   imageUrl: string;
   role?: string;
+  defaultCurrency?: "USD" | "NGN" | "EUR" | null;
 }
 
 export interface ITokenState {
