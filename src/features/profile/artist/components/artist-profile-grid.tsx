@@ -85,6 +85,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
       categories: post.categories,
       tags: post.tags,
       price: post.price,
+      currency: post.currency,
       quantity: post.quantity,
       size: {
         width: post.size.width,
@@ -256,6 +257,8 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 views={post.numOfViews}
                 createdAt={formatDateToReadable(post.createdAt.toString())}
                 image={post.highResUrl || post.url}
+                currency={post.currency}
+                price={post.price}
                 role={user.role as string}
                 isListed={post.isListed}
                 isPrivacyToggled={post.isPrivacyToggled}
