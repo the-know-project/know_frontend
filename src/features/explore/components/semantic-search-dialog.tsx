@@ -45,6 +45,7 @@ const toExploreContent = (asset: SemanticSearchAsset): IExploreContent => ({
   categories: asset.categories || [],
   tags: asset.tags,
   price: asset.price ?? 0,
+  currency: asset.currency,
   quantity: asset.quantity,
   size: asset.size || {},
   numOfLikes: asset.numOfLikes || 0,

@@ -4,6 +4,11 @@ import { CalendarDays, Eye, Heart, Ruler } from "lucide-react";
 import { IExploreContent } from "@/src/shared/hooks/interface/shared.interface";
 import { useOptimizedAuth } from "../../auth/hooks/use-optimized-auth";
 import ExploreCheckoutButton from "./explore-checkout-button";
+import { useEffect, useState } from "react";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
+import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
+import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
 
 interface ArtInfoCardProps {
   artwork: IExploreContent;
@@ -12,6 +17,23 @@ interface ArtInfoCardProps {
 const ArtInfoCard = ({ artwork }: ArtInfoCardProps) => {
   const { user } = useOptimizedAuth();
   const canCheckout = user?.id !== artwork.userId;
+  const sourceCurrency = artwork.currency ?? "NGN";
+  const isFiatCurrency =
+    sourceCurrency === "USD" ||
+    sourceCurrency === "NGN" ||
+    sourceCurrency === "EUR";
+  const initialDisplayCurrency: FiatCurrency =
+    artwork.displayCurrency === "USD" ||
+    artwork.displayCurrency === "NGN" ||
+    artwork.displayCurrency === "EUR"
+      ? artwork.displayCurrency
+      : isFiatCurrency
+        ? (sourceCurrency as FiatCurrency)
+        : "USD";
+  const ratesQuery = useCurrencyRates();
+  const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>(
+    initialDisplayCurrency,
+  );
   const size = artwork.size;
   const dimensions: { label: string; value: string }[] = [];
   if (size.width)
@@ -45,6 +67,12 @@ const ArtInfoCard = ({ artwork }: ArtInfoCardProps) => {
       value: `${size.weight}${size.weightUnit || ""}`,
     });
   const publishedDate = new Date(artwork.createdAt);
+  const originalPrice =
+    typeof artwork.price === "number"
+      ? new Intl.NumberFormat("en", { maximumFractionDigits: 2 }).format(
+          artwork.price,
+        )
+      : artwork.price;
   const formattedDate = Number.isNaN(publishedDate.getTime())
     ? "Date unavailable"
     : new Intl.DateTimeFormat("en", {
@@ -52,12 +80,9 @@ const ArtInfoCard = ({ artwork }: ArtInfoCardProps) => {
         month: "short",
         day: "numeric",
       }).format(publishedDate);
-  const price =
-    typeof artwork.price === "number"
-      ? new Intl.NumberFormat("en", { maximumFractionDigits: 2 }).format(
-          artwork.price,
-        )
-      : artwork.price;
+  useEffect(() => {
+    setDisplayCurrency(initialDisplayCurrency);
+  }, [initialDisplayCurrency]);
 
   return (
     <section className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
@@ -119,14 +144,31 @@ const ArtInfoCard = ({ artwork }: ArtInfoCardProps) => {
 
       {artwork.isListed && (
         <div className="mt-4 border-t border-neutral-100 pt-4">
-          <div className="mb-3 flex items-baseline justify-between gap-3">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-3">
             <span className="font-grotesk text-xs font-medium text-neutral-500">
               Listed price
             </span>
-            <span className="font-helvetica text-xl font-bold text-neutral-900 tabular-nums">
-              {price}
-            </span>
+            {artwork.priceIsFormatted ? (
+              <span className="font-helvetica text-xl font-bold text-neutral-900 tabular-nums">
+                {originalPrice}
+              </span>
+            ) : (
+              <CurrencyPrice
+                amount={artwork.price}
+                sourceCurrency={sourceCurrency}
+                targetCurrency={displayCurrency}
+                rates={ratesQuery.data?.rates}
+                className="font-helvetica text-xl font-bold text-neutral-900 tabular-nums"
+              />
+            )}
           </div>
+          {!artwork.priceIsFormatted && isFiatCurrency && (
+            <CurrencySelector
+              value={displayCurrency}
+              onChange={setDisplayCurrency}
+              className="font-grotesk mb-3 text-xs font-medium text-neutral-500"
+            />
+          )}
           {canCheckout && <ExploreCheckoutButton artworkId={artwork.id} />}
         </div>
       )}

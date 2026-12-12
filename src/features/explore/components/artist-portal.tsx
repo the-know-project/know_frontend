@@ -258,6 +258,8 @@ export default function ArtistPortal({ artistId, onClose }: Props) {
                           item.createdAt,
                         ).toLocaleDateString()}
                         image={item.highResUrl || item.url}
+                        price={item.price}
+                        currency={item.currency}
                         isListed={Boolean(item.isListed)}
                         showEditControls={false}
                         showLikeControl
@@ -280,6 +282,7 @@ export default function ArtistPortal({ artistId, onClose }: Props) {
                             categories: item.categories || [],
                             tags: item.tags || [],
                             price: Number(item.price) || 0,
+                            currency: item.currency,
                             size: item.size || {},
                             numOfLikes: item.numOfLikes || 0,
                             numOfViews: item.numOfViews || 0,

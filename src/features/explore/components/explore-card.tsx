@@ -31,6 +31,7 @@ interface ExploreCardProps {
   extraUrls?: string[];
   highResExtraUrls?: string[];
   price: number;
+  currency?: string;
   size: {
     width?: number;
     height?: number;
@@ -58,6 +59,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
   userId,
   artistName,
   price,
+  currency,
   size,
   numOfViews,
   createdAt,
@@ -193,6 +195,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
                   categories,
                   tags,
                   price: price,
+                  currency,
                   size: size,
                   numOfLikes: likeCount,
                   numOfViews: numOfViews,

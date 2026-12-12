@@ -186,6 +186,7 @@ const ExploreCanvasContent = ({
                 categories={item.categories}
                 tags={item.tags}
                 price={item.price}
+                currency={item.currency}
                 size={item.size}
                 numOfViews={item.numOfViews}
                 createdAt={item.createdAt}
