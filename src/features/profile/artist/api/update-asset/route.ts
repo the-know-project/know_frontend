@@ -19,6 +19,7 @@ export interface IUpdateAssetRequest {
   categories?: string[];
   tags?: string[];
   isPrivacyToggled?: boolean;
+  currency?: "USD" | "NGN" | "EUR" | "XLM";
 }
 
 export function updateAsset(data: IUpdateAssetRequest) {
