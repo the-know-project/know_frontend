@@ -7,6 +7,15 @@ import type {
 const isFiatCurrency = (currency: string): currency is FiatCurrency =>
   currency === "USD" || currency === "NGN" || currency === "EUR";
 
+const parseCurrencyAmount = (amount: number | string): number => {
+  if (typeof amount === "number") {
+    return amount;
+  }
+
+  const normalizedAmount = amount.trim().replace(/[^\d.-]/g, "");
+  return normalizedAmount ? Number(normalizedAmount) : Number.NaN;
+};
+
 export function convertCurrencyAmount(
   amount: number | string,
   sourceCurrency: string,
@@ -27,7 +36,7 @@ export function convertCurrencyAmount(
     return unchanged;
   }
 
-  const numericAmount = Number(amount);
+  const numericAmount = parseCurrencyAmount(amount);
   if (numericAmount === 0) {
     return {
       amount: 0,
@@ -62,7 +71,7 @@ export function formatCurrencyAmount(
   amount: number | string,
   currency: string,
 ): string {
-  const numericAmount = Number(amount);
+  const numericAmount = parseCurrencyAmount(amount);
   if (!Number.isFinite(numericAmount) || !isFiatCurrency(currency)) {
     return `${currency} ${amount}`;
   }
@@ -88,7 +97,7 @@ export function sumConvertedCurrencyAmounts(
       targetCurrency,
       rates,
     );
-    const convertedAmount = Number(conversion.amount);
+    const convertedAmount = parseCurrencyAmount(conversion.amount);
 
     if (
       conversion.currency !== targetCurrency ||
