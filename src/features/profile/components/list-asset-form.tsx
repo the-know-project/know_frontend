@@ -15,7 +15,7 @@ import {
 } from "@/src/shared/ui/form";
 
 export const ListAssetSchema = z.object({
-  currency: z.enum(["NGN", "USD"], {
+  currency: z.enum(["NGN", "USD", "EUR", "XLM"], {
     required_error: "Please select a currency",
   }),
   quantity: z.number().min(1, "Quantity must be at least 1"),
@@ -38,16 +38,18 @@ export type IListAssetFormValues = z.infer<typeof ListAssetSchema>;
 interface ListAssetFormProps {
   onSubmit: (values: IListAssetFormValues) => void;
   isSubmitting?: boolean;
+  defaultCurrency?: "USD" | "NGN" | "EUR" | "XLM" | null;
 }
 
 export const ListAssetForm: React.FC<ListAssetFormProps> = ({
   onSubmit,
   isSubmitting = false,
+  defaultCurrency,
 }) => {
   const form = useForm<IListAssetFormValues>({
     resolver: zodResolver(ListAssetSchema),
     defaultValues: {
-      currency: "NGN",
+      currency: defaultCurrency ?? "NGN",
       price: "",
       quantity: 1, // Set default quantity
     },
@@ -120,6 +122,8 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                         >
                           <option value="NGN">NGN</option>
                           <option value="USD">USD</option>
+                          <option value="EUR">EUR</option>
+                          <option value="XLM">XLM</option>
                         </select>
                       )}
                     />

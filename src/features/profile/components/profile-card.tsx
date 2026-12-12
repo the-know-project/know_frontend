@@ -13,6 +13,12 @@ import ProfileEditToggle from "./profile-edit-toggle";
 import { useIsEditProfileToggled } from "../artist/store/artist-profile.store";
 import { BlankProfilePicture } from "@/src/constants/constants";
 import { isImageKitUrl } from "@/src/utils/image-url";
+import { useState, useEffect } from "react";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
+import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
+import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
+import { logger } from "@/src/utils/logger";
 
 interface IProfileCard {
   id: number | string;
@@ -21,6 +27,8 @@ interface IProfileCard {
   createdAt: string;
   image: string;
   role?: string;
+  currency?: string;
+  price?: number | string;
 
   isListed: boolean;
   isPrivacyToggled?: boolean;
@@ -86,6 +94,8 @@ const ProfileCard: React.FC<IProfileCard> = ({
   views,
   createdAt,
   image,
+  currency,
+  price,
   isListed,
   isPrivacyToggled = false,
   onClick,
@@ -97,6 +107,18 @@ const ProfileCard: React.FC<IProfileCard> = ({
 }) => {
   const role = useRoleStore((state) => state.role);
   const isEditProfileToggled = useIsEditProfileToggled(id as string);
+  const ratesQuery = useCurrencyRates();
+  const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>(
+    currency === "USD" || currency === "NGN" || currency === "EUR"
+      ? currency
+      : "NGN",
+  );
+
+  useEffect(() => {
+    if (currency === "USD" || currency === "NGN" || currency === "EUR") {
+      +setDisplayCurrency(currency);
+    }
+  }, [currency]);
 
   return (
     <article className="relative mt-3 flex w-full min-w-0 flex-col sm:mt-4">
@@ -105,6 +127,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
           <ProfileEditToggle
             image={image}
             id={id as string}
+            currency={currency}
             isListed={isListed}
             isPrivacyToggled={isPrivacyToggled}
             onEditPost={onEditPost}
@@ -112,6 +135,18 @@ const ProfileCard: React.FC<IProfileCard> = ({
           />
         )}
       </div>
+      {isListed &&
+        price !== undefined &&
+        (currency === "USD" || currency === "NGN" || currency === "EUR") && (
+          <div className="absolute top-3 right-3 z-20">
+            <CurrencySelector
+              value={displayCurrency}
+              onChange={setDisplayCurrency}
+              className="font-bold text-white"
+              selectClassName="font-grotesk min-h-9 rounded-lg border border-white/70 bg-neutral-950/75 px-2 text-xs text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:bg-neutral-900 focus:border-white focus:outline-none"
+            />
+          </div>
+        )}
       <div className="flex min-w-0 flex-col">
         <div className="artwork-oak-frame group relative w-full shadow-lg transition-transform duration-300 hover:-translate-y-0.5 active:scale-[0.99]">
           <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
@@ -160,6 +195,17 @@ const ProfileCard: React.FC<IProfileCard> = ({
             <p className="font-grotesk mt-0.5 text-xs font-light text-neutral-500">
               {createdAt}
             </p>
+            {isListed && price !== undefined && (
+              <div className="mt-2">
+                <CurrencyPrice
+                  amount={price}
+                  sourceCurrency={currency ?? "NGN"}
+                  targetCurrency={displayCurrency}
+                  rates={ratesQuery.data?.rates}
+                  className="font-grotesk text-sm font-medium text-neutral-800"
+                />
+              </div>
+            )}
           </div>
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1">

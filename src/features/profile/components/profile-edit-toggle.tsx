@@ -21,11 +21,16 @@ import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useDeleteAsset } from "../artist/hooks/use-delete-asset";
 import { useUpdateAsset } from "../artist/hooks/use-update-asset";
+import { useTokenStore } from "@/src/features/auth/state/store";
+import { selectUser } from "@/src/features/auth/state/selectors/token.selectors";
+
+type FiatCurrency = "USD" | "NGN" | "EUR";
 
 interface IProfileEditToggle {
   id: string;
 
   image: string;
+  currency?: string;
   isListed: boolean;
   isPrivacyToggled: boolean;
   onEditPost?: () => void;
@@ -34,6 +39,7 @@ interface IProfileEditToggle {
 
 const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   image,
+  currency,
   id,
   isListed,
   isPrivacyToggled,
@@ -42,12 +48,27 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
 }) => {
   const { mutateAsync: unlistAsset } = useUnlistAsset();
   const { mutateAsync: deleteAsset } = useDeleteAsset();
-  const { mutateAsync: updateAsset, isPending: isPrivacyUpdating } =
+  const { mutateAsync: updateAsset, isPending: isAssetUpdating } =
     useUpdateAsset();
+  const user = useTokenStore(selectUser);
   const [editToggled, setEditToggled] = useState(false);
   const [isListModalToggled, setIsListModalToggled] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
+  const [currencyEditorOpen, setCurrencyEditorOpen] = useState(false);
+  const [selectedCurrency, setSelectedCurrency] = useState<FiatCurrency>(
+    currency === "USD" || currency === "NGN" || currency === "EUR"
+      ? currency
+      : (user?.defaultCurrency ?? "NGN"),
+  );
   const toggleRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    setSelectedCurrency(
+      currency === "USD" || currency === "NGN" || currency === "EUR"
+        ? currency
+        : (user?.defaultCurrency ?? "NGN"),
+    );
+  }, [currency, user?.defaultCurrency]);
 
   const toggleEdit = () => {
     if (editToggled) setConfirmDelete(false);
@@ -196,6 +217,19 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   const closeMenu = () => {
     setEditToggled(false);
     setConfirmDelete(false);
+    setCurrencyEditorOpen(false);
+  };
+
+  const handleSaveCurrency = async () => {
+    try {
+      await updateAsset({ fileId: id, currency: selectedCurrency });
+      toast.success("Listing currency updated");
+      closeMenu();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "Could not update currency",
+      );
+    }
   };
 
   useEffect(() => {
@@ -272,7 +306,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
               <div className="space-y-0.5">
                 <button
                   type="button"
-                  disabled={isPrivacyUpdating}
+                  disabled={isAssetUpdating}
                   aria-pressed={isPrivacyToggled}
                   onClick={() => void handlePrivacyToggle()}
                   className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
@@ -283,7 +317,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     <EyeOff className="h-4 w-4 text-neutral-500" />
                   )}
                   <span>
-                    {isPrivacyUpdating
+                    {isAssetUpdating
                       ? "Updating privacy…"
                       : isPrivacyToggled
                         ? "Make public"
@@ -312,6 +346,56 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                   <FolderPlus className="h-4 w-4 text-neutral-500" />
                   <span>Add to collection</span>
                 </button>
+                {isListed &&
+                  currency !== "XLM" &&
+                  (currencyEditorOpen ? (
+                    <div className="space-y-2 rounded-xl bg-neutral-50 p-3">
+                      <label
+                        htmlFor={`listing-currency-${id}`}
+                        className="font-grotesk block text-xs font-medium text-neutral-800"
+                      >
+                        Listing currency
+                      </label>
+                      <select
+                        id={`listing-currency-${id}`}
+                        value={selectedCurrency}
+                        onChange={(event) =>
+                          setSelectedCurrency(
+                            event.target.value as FiatCurrency,
+                          )
+                        }
+                        className="font-grotesk min-h-10 w-full rounded-lg border border-neutral-200 bg-white px-2 text-sm focus:border-neutral-500 focus:outline-none"
+                      >
+                        <option value="USD">USD</option>
+                        <option value="NGN">NGN</option>
+                        <option value="EUR">EUR</option>
+                      </select>
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => setCurrencyEditorOpen(false)}
+                          className="font-bebas min-h-9 flex-1 rounded-lg border border-neutral-200 bg-white text-xs font-medium tracking-wider text-neutral-700 hover:bg-neutral-100"
+                        >
+                          Cancel
+                        </button>
+                        <button
+                          type="button"
+                          disabled={isAssetUpdating}
+                          onClick={() => void handleSaveCurrency()}
+                          className="font-bebas min-h-9 flex-1 rounded-lg bg-[#1E3A8A] text-xs font-medium tracking-wider text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                        ></button>
+                      </div>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setCurrencyEditorOpen(true)}
+                      className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+                    >
+                      <Store className="h-4 w-4 text-neutral-500" />
+                      <span>Change listing currency</span>
+                    </button>
+                  ))}
                 <button
                   type="button"
                   onClick={async () => {
@@ -378,6 +462,13 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
             fileId={id}
             image={image}
             isOpen={isListModalToggled}
+            defaultCurrency={
+              currency === "XLM"
+                ? "XLM"
+                : currency === "USD" || currency === "NGN" || currency === "EUR"
+                  ? currency
+                  : user?.defaultCurrency
+            }
             onClose={handleListToggle}
           />
         )}

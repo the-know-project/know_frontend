@@ -11,6 +11,7 @@ export const UserProfileDataSchema = z.object({
   imageUrl: z.string().url(),
   username: z.string(),
   role: z.string(),
+  defaultCurrency: z.enum(["USD", "NGN", "EUR"]).nullable().optional(),
 });
 
 export const UserProfileSchema = z.object({
@@ -35,6 +36,7 @@ export const UpdateProfileSchema = z.object({
   city: z.string(),
   state: z.string(),
   postalCode: z.string(),
+  defaultCurrency: z.enum(["USD", "NGN", "EUR"]).optional(),
 });
 
 export const UpdateProfileResponseData = z.object({
@@ -44,6 +46,7 @@ export const UpdateProfileResponseData = z.object({
   lastName: z.string(),
   imageUrl: z.string(),
   role: z.string().optional(),
+  defaultCurrency: z.enum(["USD", "NGN", "EUR"]).nullable().optional(),
 });
 
 export const UpdateProfileResponseDto = z.object({
@@ -65,6 +68,10 @@ export const ProfileFormSchema = z
     country: z.string().optional().or(z.literal("")),
     phoneNumber: z.string().optional().or(z.literal("")),
     description: z.string().optional().or(z.literal("")),
+    defaultCurrency: z
+      .enum(["USD", "NGN", "EUR"])
+      .optional()
+      .or(z.literal("")),
     oldPassword: z.string().optional().or(z.literal("")),
     newPassword: z.string().optional().or(z.literal("")),
     confirmPassword: z.string().optional().or(z.literal("")),

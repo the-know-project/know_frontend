@@ -6,11 +6,14 @@ import { toast } from "sonner";
 import { useListAsset } from "../artist/hooks/use-list-asset";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
+import { useTokenStore } from "@/src/features/auth/state/store";
+import { selectUser } from "@/src/features/auth/state/selectors/token.selectors";
 
 export interface IListAssetModalProps {
   fileId: string;
   image: string;
   isOpen: boolean;
+  defaultCurrency?: "USD" | "NGN" | "EUR" | "XLM" | null;
   onClose: () => void;
 }
 
@@ -18,9 +21,11 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
   fileId,
   image,
   isOpen,
+  defaultCurrency,
   onClose,
 }) => {
   const { mutateAsync: listAsset } = useListAsset();
+  const user = useTokenStore(selectUser);
 
   if (!isOpen) return null;
 
@@ -119,6 +124,7 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
               </div>
 
               <ListAssetForm
+                defaultCurrency={defaultCurrency ?? user?.defaultCurrency}
                 onSubmit={(values) => {
                   handleListAsset(values);
                   handleClose();

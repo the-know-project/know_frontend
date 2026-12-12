@@ -12,6 +12,9 @@ export interface IExploreContent {
   categories: string[];
   tags: string[] | undefined;
   price: number | string;
+  currency?: string;
+  displayCurrency?: string;
+  priceIsFormatted?: boolean;
   quantity?: number;
   size: {
     width?: number;

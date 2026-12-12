@@ -56,6 +56,7 @@ export const UpdateProfileRequestSchema = z.object({
   newPassword: z.string().optional(),
   profilePicture: z.instanceof(File).optional(),
   role: z.string().optional(),
+  defaultCurrency: z.enum(["USD", "NGN", "EUR"]).optional(),
 });
 
 export type IUpdateProfileRequest = z.infer<typeof UpdateProfileRequestSchema>;

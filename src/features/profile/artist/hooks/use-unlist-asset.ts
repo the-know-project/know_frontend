@@ -30,10 +30,10 @@ export const useUnlistAsset = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: [
-          `user-${userId}-posts`,
-          `fetch-user-notifications-${userId}`,
-        ],
+        queryKey: [`user-${userId}-posts`],
+      });
+      queryClient.invalidateQueries({
+        queryKey: [`fetch-user-notifications-${userId}`],
       });
     },
   });

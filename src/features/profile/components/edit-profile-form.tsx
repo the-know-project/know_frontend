@@ -31,6 +31,7 @@ interface IEditProfileForm {
   description?: string | null;
   country?: string | null;
   phoneNumber?: string | null;
+  defaultCurrency?: "USD" | "NGN" | "EUR" | null;
 
   role?: string | null;
   onClose: () => void;
@@ -45,9 +46,11 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
   description,
   country,
   phoneNumber,
+  defaultCurrency,
   role,
 }) => {
   const user = useTokenStore(selectUser);
+  const isArtistOwner = user?.role === "ARTIST" || role === "ARTIST";
   const { mutateAsync: updateProfile, isPending: isUpdating } =
     useUpdateProfile();
 
@@ -72,6 +75,7 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
       country: country ?? "",
       phoneNumber: phoneNumber ?? "",
       description: description ?? "",
+      defaultCurrency: defaultCurrency ?? user?.defaultCurrency ?? "",
     },
   });
   // Subscribe to dirty fields so async profile resets preserve edits in progress.
@@ -94,6 +98,7 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
         country: country ?? "",
         phoneNumber: phoneNumber ?? "",
         description: description ?? "",
+        defaultCurrency: defaultCurrency ?? user?.defaultCurrency ?? "",
       },
       { keepDirtyValues: true },
     );
@@ -106,9 +111,11 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
     country,
     phoneNumber,
     description,
+    defaultCurrency,
     user?.firstName,
     user?.email,
     user?.role,
+    user?.defaultCurrency,
   ]);
 
   useEffect(() => {
@@ -150,6 +157,10 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
         country: data.country || undefined,
         phoneNumber: data.phoneNumber || undefined,
         description: data.description || undefined,
+        defaultCurrency:
+          isArtistOwner && dirtyFields.defaultCurrency && data.defaultCurrency
+            ? data.defaultCurrency
+            : undefined,
         oldPassword: data.oldPassword || undefined,
         newPassword: data.newPassword || undefined,
         profileImage: currentFile || undefined,
@@ -387,6 +398,32 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
                   </p>
                 )}
               </div>
+              {isArtistOwner && (
+                <div>
+                  <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                    Default Listing Currency
+                  </label>
+                  <select
+                    {...register("defaultCurrency")}
+                    className="font-grotesk w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-neutral-800 transition-all focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base"
+                  >
+                    <option value="" disabled>
+                      Choose a default currency
+                    </option>
+                    <option value="USD">USD</option>
+                    <option value="NGN">NGN</option>
+                    <option value="EUR">EUR</option>
+                  </select>
+                  <p className="font-grotesk mt-1 text-xs text-neutral-500">
+                    Applies to new assets and collections only.
+                  </p>
+                  {errors.defaultCurrency && (
+                    <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                      {errors.defaultCurrency.message}
+                    </p>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 

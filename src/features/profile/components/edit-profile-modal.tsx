@@ -88,6 +88,7 @@ const EditProfileModal: React.FC<IEditProfileModal> = ({ userId }) => {
                   description={userResponse?.data.description}
                   country={userResponse?.data.country}
                   phoneNumber={userResponse?.data.phoneNumber}
+                  defaultCurrency={userResponse?.data.defaultCurrency}
                   role={userResponse?.data.role}
                   userId={userId}
                   onClose={handleClose}

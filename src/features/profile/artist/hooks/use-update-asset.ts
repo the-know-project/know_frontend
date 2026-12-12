@@ -6,7 +6,11 @@ import type { IUpdateAssetRequest } from "../api/update-asset/route";
 
 type UserPostsCache = {
   data?: {
-    assets?: Array<{ fileId: string; isPrivacyToggled?: boolean }>;
+    assets?: Array<{
+      fileId: string;
+      isPrivacyToggled?: boolean;
+      currency?: string;
+    }>;
   };
 };
 
@@ -27,7 +31,10 @@ export const useUpdateAsset = () => {
         );
       };
 
-      if (variables.isPrivacyToggled !== undefined) {
+      if (
+        variables.isPrivacyToggled !== undefined ||
+        variables.currency !== undefined
+      ) {
         queryClient.setQueriesData<UserPostsCache>(
           {
             predicate: (query) => isUserPostsQuery(query.queryKey),
@@ -43,7 +50,12 @@ export const useUpdateAsset = () => {
                   asset.fileId === variables.fileId
                     ? {
                         ...asset,
-                        isPrivacyToggled: variables.isPrivacyToggled,
+                        ...(variables.isPrivacyToggled !== undefined && {
+                          isPrivacyToggled: variables.isPrivacyToggled,
+                        }),
+                        ...(variables.currency !== undefined && {
+                          currency: variables.currency,
+                        }),
                       }
                     : asset,
                 ),
