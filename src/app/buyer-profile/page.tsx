@@ -144,6 +144,7 @@ const Page = () => {
       highResExtraUrls: [],
       categories: [],
       price: item.price,
+      priceIsFormatted: true,
       size: {
         width: item.size?.width || 0,
         height: item.size?.height || 0,
@@ -176,6 +177,7 @@ const Page = () => {
       highResExtraUrls: [],
       categories: [],
       price: item.price,
+      priceIsFormatted: true,
       size: {
         width: item.size?.width || 0,
         height: item.size?.height || 0,
