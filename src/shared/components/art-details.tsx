@@ -332,11 +332,11 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                           </p>
 
                           {/*Tags*/}
-                          <div className="mt-2 flex items-center gap-2">
+                          <div className="scrollbar-hide mt-2 flex gap-2 overflow-x-auto">
                             {exploreContent?.tags?.map((tag, index) => (
                               <span
                                 key={index}
-                                className="font-bebas motion-duration-500 motion-preset-expand flex items-center gap-1 rounded-full bg-neutral-600/50 px-2 py-1 text-xs font-medium tracking-wider text-white lowercase shadow-sm"
+                                className="font-bebas motion-duration-500 motion-preset-expand flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-neutral-600/50 px-2 py-1 text-xs font-medium tracking-wider text-white lowercase shadow-sm"
                                 style={{
                                   animationDelay: `${index * 150}ms`,
                                 }}
@@ -415,12 +415,12 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                     </div>
 
                     {/* Categories */}
-                    <div className="lg-mt-[50px] mt-0 border-t border-neutral-700 bg-[#141414] px-4 py-3">
-                      <div className="flex flex-wrap">
+                    <div className="max-h-[15%] shrink-0 overflow-y-auto border-t border-neutral-700 bg-[#141414] px-4 py-3">
+                      <div className="flex flex-wrap gap-2">
                         {exploreContent?.categories?.map((category, index) => (
                           <span
                             key={index}
-                            className="font-bebas motion-duration-500 motion-preset-expand mt-2 mr-2 rounded-md bg-neutral-600/50 px-3 py-1 text-xs font-medium tracking-wider text-white lowercase"
+                            className="font-bebas motion-duration-500 motion-preset-expand whitespace-nowrap rounded-md bg-neutral-600/50 px-3 py-1 text-xs font-medium tracking-wider text-white lowercase"
                             style={{
                               animationDelay: `${index * 150}ms`,
                             }}
