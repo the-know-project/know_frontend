@@ -63,6 +63,7 @@ export const updateCollection = (input: UpdateCollectionInput) => {
   if (input.profileImage) body.append("profileImage", input.profileImage);
   body.append("bannerPositionX", String(input.bannerPositionX ?? 50));
   body.append("bannerPositionY", String(input.bannerPositionY ?? 50));
+  if (input.currency !== undefined) body.append("currency", input.currency);
   if (input.isPrivacyToggled !== undefined) {
     body.append("isPrivacyToggled", String(input.isPrivacyToggled));
   }
