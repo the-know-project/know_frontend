@@ -341,7 +341,7 @@ export default function SharedCollectionView({
                 Completed sales:{" "}
                 <CurrencyPrice
                   amount={collection.completedSalesVolume}
-                  sourceCurrency={collection.currency}
+                  sourceCurrency={collection.currency ?? "USD"}
                   targetCurrency={displayCurrency}
                   rates={currencyRatesQuery.data?.rates}
                   className="inline-flex font-medium"
