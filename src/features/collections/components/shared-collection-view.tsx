@@ -35,17 +35,6 @@ function formatCount(value: number) {
   return new Intl.NumberFormat().format(value);
 }
 
-function formatMoney(value: string | number | null, currency: string | null) {
-  const amount = Number(value ?? 0);
-  const formattedAmount = Number.isFinite(amount)
-    ? amount.toLocaleString(undefined, {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2,
-      })
-    : String(value ?? "0");
-  return `${currency || "USD"} ${formattedAmount}`;
-}
-
 function isFiatCurrency(
   value: string | null | undefined,
 ): value is FiatCurrency {
@@ -350,10 +339,13 @@ export default function SharedCollectionView({
               />
               <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
                 Completed sales:{" "}
-                {formatMoney(
-                  collection.completedSalesVolume,
-                  collection.currency,
-                )}
+                <CurrencyPrice
+                  amount={collection.completedSalesVolume}
+                  sourceCurrency={collection.currency}
+                  targetCurrency={displayCurrency}
+                  rates={currencyRatesQuery.data?.rates}
+                  className="inline-flex font-medium"
+                />
               </span>
             </p>
             <button
