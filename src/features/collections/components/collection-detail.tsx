@@ -819,8 +819,9 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
                 <textarea
                   aria-label="Collection description"
+                  maxLength={1500}
                   className="font-grotesk w-full rounded-lg border p-3 text-xs font-light sm:text-sm"
-                  rows={3}
+                  rows={4}
                   value={description ?? collection.description ?? ""}
                   onChange={(event) => setDescription(event.target.value)}
                 />

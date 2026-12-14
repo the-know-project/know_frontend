@@ -109,9 +109,7 @@ export default function CreateCollectionForm() {
         description: (
           <ToastDescription
             description={
-              error instanceof Error
-                ? error.message
-                : "Please try again."
+              error instanceof Error ? error.message : "Please try again."
             }
           />
         ),
@@ -267,7 +265,7 @@ export default function CreateCollectionForm() {
             <label className="font-grotesk block text-sm font-medium text-neutral-600">
               Description
               <textarea
-                maxLength={1000}
+                maxLength={1500}
                 rows={4}
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
