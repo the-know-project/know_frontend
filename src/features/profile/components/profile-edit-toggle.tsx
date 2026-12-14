@@ -309,7 +309,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                   disabled={isAssetUpdating}
                   aria-pressed={isPrivacyToggled}
                   onClick={() => void handlePrivacyToggle()}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
                 >
                   {isPrivacyToggled ? (
                     <Eye className="h-4 w-4 text-neutral-500" />
@@ -330,7 +330,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     onEditPost?.();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
                 >
                   <Pencil className="h-4 w-4 text-neutral-500" />
                   <span>Edit artwork</span>
@@ -341,7 +341,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     onAddToCollection?.();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
                 >
                   <FolderPlus className="h-4 w-4 text-neutral-500" />
                   <span>Add to collection</span>
@@ -390,7 +390,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     <button
                       type="button"
                       onClick={() => setCurrencyEditorOpen(true)}
-                      className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+                      className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
                     >
                       <Store className="h-4 w-4 text-neutral-500" />
                       <span>Change listing currency</span>
@@ -403,7 +403,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     else handleListToggle();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none"
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
                 >
                   <Store className="h-4 w-4 text-neutral-500" />
                   <span>{isListed ? "Unlist from sale" : "List for sale"}</span>
@@ -447,7 +447,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:bg-red-50 focus-visible:outline-none"
+                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:bg-red-50 focus-visible:outline-none sm:text-sm"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Delete artwork</span>

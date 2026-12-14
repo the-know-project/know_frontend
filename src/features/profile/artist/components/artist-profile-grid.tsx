@@ -481,7 +481,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                             setOpenCollectionMenu(null);
                             setLinkDialogCollectionId(collection.id);
                           }}
-                          className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm font-medium text-neutral-500 transition hover:bg-neutral-100"
+                          className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-xs font-medium text-neutral-500 transition hover:bg-neutral-100 sm:text-sm"
                         >
                           <Share2 className="h-4 w-4" />
                           <span className="text-black">Manage link</span>
@@ -506,7 +506,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                             },
                           );
                         }}
-                        className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-sm text-red-600 transition hover:bg-red-50 disabled:opacity-60"
+                        className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-xs text-red-600 transition hover:bg-red-50 disabled:opacity-60 sm:text-sm"
                       >
                         <Trash2 className="h-4 w-4" />
                         {deleteCollection.isPending &&
