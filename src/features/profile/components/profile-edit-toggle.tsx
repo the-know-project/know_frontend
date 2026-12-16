@@ -383,7 +383,9 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                           disabled={isAssetUpdating}
                           onClick={() => void handleSaveCurrency()}
                           className="font-bebas min-h-9 flex-1 rounded-lg bg-[#1E3A8A] text-xs font-medium tracking-wider text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
-                        ></button>
+                        >
+                          Update
+                        </button>
                       </div>
                     </div>
                   ) : (
