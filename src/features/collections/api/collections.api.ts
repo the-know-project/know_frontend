@@ -8,6 +8,11 @@ import type {
   UpdateCollectionInput,
   CollectionMetricInput,
   CollectionViewResponse,
+  CollectionNotificationPreferences,
+  CollectionNotificationPreferencesResponse,
+  CollectionNotificationCountResponse,
+  CollectionNotificationActionResponse,
+  CollectionNotificationTarget,
 } from "../dto/collection.dto";
 import type { ArtistCollectionsPage } from "../types/collection.types";
 import {
@@ -32,6 +37,87 @@ export const fetchArtistCollections = (
 export const fetchCollection = (collectionId: string) =>
   ApiClient.get<FetchCollectionResponse>(
     `${COLLECTIONS_ROUTES.FETCH_COLLECTIONS}?collectionId=${encodeURIComponent(collectionId)}`,
+  );
+
+const collectionResourcePath = (target: CollectionNotificationTarget) => {
+  if (target.collectionId) {
+    return `/api/collections/${encodeURIComponent(target.collectionId)}`;
+  }
+  if (target.publicLinkToken) {
+    return `/api/collection-links/public/${encodeURIComponent(target.publicLinkToken)}`;
+  }
+  throw new Error("A collection ID or public link token is required");
+};
+
+const collectionNotificationPath = (target: CollectionNotificationTarget) =>
+  `${collectionResourcePath(target)}/notifications`;
+
+export const fetchCollectionNotificationPreferences = (
+  target: CollectionNotificationTarget,
+) =>
+  ApiClient.get<CollectionNotificationPreferencesResponse>(
+    collectionNotificationPath(target),
+  );
+
+export const setCollectionNotificationPreferences = (
+  target: CollectionNotificationTarget,
+  preferences: CollectionNotificationPreferences,
+) =>
+  ApiClient.put<CollectionNotificationActionResponse>(
+    collectionNotificationPath(target),
+    preferences,
+  );
+
+export const setGuestCollectionNotificationPreferences = (
+  target: CollectionNotificationTarget,
+  input: CollectionNotificationPreferences & { email: string },
+) =>
+  ApiClient.put<CollectionNotificationActionResponse>(
+    `${collectionNotificationPath(target)}/guest`,
+    input,
+  );
+
+export const deleteCollectionNotificationPreferences = (
+  target: CollectionNotificationTarget,
+) =>
+  ApiClient.delete<CollectionNotificationActionResponse>(
+    collectionNotificationPath(target),
+  );
+
+export const deleteGuestCollectionNotificationPreferences = (
+  target: CollectionNotificationTarget,
+  email: string,
+) =>
+  ApiClient.delete<CollectionNotificationActionResponse>(
+    `${collectionNotificationPath(target)}/guest`,
+    { email },
+  );
+
+export const fetchCollectionNotificationCount = (
+  target: CollectionNotificationTarget,
+) =>
+  ApiClient.get<CollectionNotificationCountResponse>(
+    `${collectionNotificationPath(target)}/count`,
+  );
+
+export const expressCollectionInterest = (
+  target: CollectionNotificationTarget,
+) =>
+  ApiClient.post<CollectionNotificationActionResponse>(
+    target.publicLinkToken
+      ? `${collectionNotificationPath(target)}/interest`
+      : `${collectionResourcePath(target)}/interest`,
+  );
+
+export const expressGuestCollectionInterest = (
+  target: CollectionNotificationTarget,
+  email: string,
+) =>
+  ApiClient.post<CollectionNotificationActionResponse>(
+    target.publicLinkToken
+      ? `${collectionNotificationPath(target)}/interest/guest`
+      : `${collectionResourcePath(target)}/interest/guest`,
+    { email },
   );
 
 export const createCollection = (input: CreateCollectionInput) => {
