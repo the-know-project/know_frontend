@@ -38,6 +38,30 @@ export interface CollectionViewResponse {
   data?: { counted: boolean };
 }
 
+export interface CollectionNotificationPreferences {
+  notifyOnListing: boolean;
+  notifyOnSale: boolean;
+}
+
+export interface CollectionNotificationPreferencesResponse {
+  status: number;
+  data: CollectionNotificationPreferences;
+}
+
+export interface CollectionNotificationCountResponse {
+  status: number;
+  data: { count: number };
+}
+
+export interface CollectionNotificationActionResponse {
+  status: number;
+  message: string;
+}
+
+export type CollectionNotificationTarget =
+  | { collectionId: string; publicLinkToken?: never }
+  | { publicLinkToken: string; collectionId?: never };
+
 export interface ToggleCollectionLikeInput extends CollectionMetricInput {
   isLiked: boolean;
 }
