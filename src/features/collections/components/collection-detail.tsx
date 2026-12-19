@@ -734,7 +734,9 @@ export default function CollectionDetail({ collectionId }: Props) {
         </div>
       </div>
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-12">
-        <div className="relative -mt-12 flex items-end gap-4">
+        <div
+          className={`relative -mt-12 ${owner ? "flex items-end gap-4" : ""}`}
+        >
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-neutral-300 shadow-sm">
             {(profilePreview || collection.imageUrl) && (
               <Image
@@ -767,53 +769,73 @@ export default function CollectionDetail({ collectionId }: Props) {
               </>
             )}
           </div>
-          <div className="pb-2">
-            <p className="font-grotesk text-sm text-neutral-500 capitalize">
-              By {collection.firstName} {collection.lastName}
-              {collection.username ? ` · @${collection.username}` : ""}
-            </p>
-            <p className="font-grotesk text-xs text-neutral-500 uppercase">
-              Published {new Date(collection.createdAt).toLocaleDateString()}
-            </p>
-          </div>
-          {!owner && (
-            <motion.button
-              type="button"
-              disabled={collectionLike.isPending}
-              variants={{
-                hidden: { opacity: 0, y: 10 },
-                visible: { opacity: 1, y: 0 },
-              }}
-              transition={{ duration: 0.35, ease: "easeOut" }}
-              onClick={() =>
-                collectionLike.mutate({
-                  collectionId,
-                  isLiked: Boolean(collection.isLikedByUser),
-                })
-              }
-              aria-pressed={Boolean(collection.isLikedByUser)}
-              aria-label={
-                collection.isLikedByUser
-                  ? "Unlike collection"
-                  : "Like collection"
-              }
-              className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-rose-600 transition hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none disabled:opacity-60"
-            >
-              <Heart
-                aria-hidden="true"
-                className={`h-5 w-5 ${collection.isLikedByUser ? "fill-rose-500 text-rose-500" : "text-rose-500"}`}
+          {owner ? (
+            <>
+              <div className="pb-2">
+                <p className="font-grotesk text-sm text-neutral-500 capitalize">
+                  By {collection.firstName} {collection.lastName}
+                  {collection.username ? ` · @${collection.username}` : ""}
+                </p>
+                <p className="font-grotesk text-xs text-neutral-500 uppercase">
+                  Published {new Date(collection.createdAt).toLocaleDateString()}
+                </p>
+              </div>
+              <CollectionNotificationPortal
+                target={{ collectionId: collection.id }}
+                isAuthenticated={isAuthenticated}
+                isOwner={owner}
+                viewerId={viewerId}
               />
-              <span className="font-grotesk text-xs font-bold uppercase lg:text-sm">
-                {formatMetricCount(collection.numOfLikes, "like")}
-              </span>
-            </motion.button>
+            </>
+          ) : (
+            <div className="mt-3 flex min-h-11 items-center gap-2">
+              <div className="min-w-0 flex-1">
+                <p className="font-grotesk text-sm text-neutral-500 capitalize">
+                  By {collection.firstName} {collection.lastName}
+                  {collection.username ? ` · @${collection.username}` : ""}
+                </p>
+                <p className="font-grotesk text-xs text-neutral-500 uppercase">
+                  Published {new Date(collection.createdAt).toLocaleDateString()}
+                </p>
+              </div>
+              <motion.button
+                type="button"
+                disabled={collectionLike.isPending}
+                variants={{
+                  hidden: { opacity: 0, y: 10 },
+                  visible: { opacity: 1, y: 0 },
+                }}
+                transition={{ duration: 0.35, ease: "easeOut" }}
+                onClick={() =>
+                  collectionLike.mutate({
+                    collectionId,
+                    isLiked: Boolean(collection.isLikedByUser),
+                  })
+                }
+                aria-pressed={Boolean(collection.isLikedByUser)}
+                aria-label={
+                  collection.isLikedByUser
+                    ? "Unlike collection"
+                    : "Like collection"
+                }
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-rose-600 transition hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none disabled:opacity-60"
+              >
+                <Heart
+                  aria-hidden="true"
+                  className={`h-5 w-5 ${collection.isLikedByUser ? "fill-rose-500 text-rose-500" : "text-rose-500"}`}
+                />
+                <span className="font-grotesk text-xs font-bold uppercase lg:text-sm">
+                  {formatMetricCount(collection.numOfLikes, "like")}
+                </span>
+              </motion.button>
+              <CollectionNotificationPortal
+                target={{ collectionId: collection.id }}
+                isAuthenticated={isAuthenticated}
+                isOwner={owner}
+                viewerId={viewerId}
+              />
+            </div>
           )}
-          <CollectionNotificationPortal
-            target={{ collectionId: collection.id }}
-            isAuthenticated={isAuthenticated}
-            isOwner={owner}
-            viewerId={viewerId}
-          />
         </div>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_280px]">
           <div>

@@ -2,7 +2,7 @@
 
 import { Bell, LoaderCircle, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import {
   useCollectionNotificationActions,
@@ -29,6 +29,8 @@ export default function CollectionNotificationPortal({
   const [notifyOnListing, setNotifyOnListing] = useState(false);
   const [notifyOnSale, setNotifyOnSale] = useState(false);
   const [interestSent, setInterestSent] = useState(false);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const [panelPosition, setPanelPosition] = useState({ top: 0, left: 0 });
   const targetKey = target.collectionId ?? target.publicLinkToken ?? "";
   const preferencesQuery = useCollectionNotificationPreferences(
     target,
@@ -52,6 +54,29 @@ export default function CollectionNotificationPortal({
     savePreferences.isPending ||
     deletePreferences.isPending ||
     expressInterest.isPending;
+
+  const updatePanelPosition = useCallback(() => {
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const rect = trigger.getBoundingClientRect();
+    const panelWidth = Math.min(352, window.innerWidth - 24);
+    const left = Math.min(
+      Math.max(12, rect.left + rect.width / 2 - panelWidth / 2),
+      window.innerWidth - panelWidth - 12,
+    );
+    setPanelPosition({ top: rect.bottom + 8, left });
+  }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    updatePanelPosition();
+    window.addEventListener("resize", updatePanelPosition);
+    window.addEventListener("scroll", updatePanelPosition, true);
+    return () => {
+      window.removeEventListener("resize", updatePanelPosition);
+      window.removeEventListener("scroll", updatePanelPosition, true);
+    };
+  }, [isOpen, updatePanelPosition]);
 
   useEffect(() => {
     setNotifyOnListing(false);
@@ -141,11 +166,15 @@ export default function CollectionNotificationPortal({
     return (
       <div className="relative inline-flex shrink-0">
         <button
+          ref={triggerRef}
           type="button"
           aria-label="Collection alert subscribers"
           aria-expanded={isOpen}
           aria-controls={`collection-notification-portal-${targetKey}`}
-          onClick={() => setIsOpen((open) => !open)}
+          onClick={() => {
+            updatePanelPosition();
+            setIsOpen((open) => !open);
+          }}
           className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none"
         >
           <Bell className="h-4 w-4" aria-hidden="true" />
@@ -161,7 +190,8 @@ export default function CollectionNotificationPortal({
             id={`collection-notification-portal-${targetKey}`}
             role="status"
             aria-label="Collection alert subscribers"
-            className="absolute top-full left-1/2 z-50 mt-2 w-[calc(100vw-1.5rem)] max-w-[22rem] -translate-x-1/2 rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl sm:left-auto sm:right-0 sm:w-[min(90vw,22rem)] sm:translate-x-0"
+            style={panelPosition}
+            className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl"
             initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -185,11 +215,15 @@ export default function CollectionNotificationPortal({
   return (
     <div className="relative inline-flex shrink-0">
       <button
+        ref={triggerRef}
         type="button"
         aria-label="Collection notifications"
         aria-expanded={isOpen}
         aria-controls={`collection-notification-portal-${targetKey}`}
-        onClick={() => setIsOpen((open) => !open)}
+        onClick={() => {
+          updatePanelPosition();
+          setIsOpen((open) => !open);
+        }}
         className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none"
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
@@ -206,7 +240,8 @@ export default function CollectionNotificationPortal({
           id={`collection-notification-portal-${targetKey}`}
           role="dialog"
           aria-label="Collection notification preferences"
-          className="absolute top-full left-1/2 z-50 mt-2 w-[calc(100vw-1.5rem)] max-w-[22rem] -translate-x-1/2 rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl sm:left-auto sm:right-0 sm:w-[min(90vw,22rem)] sm:translate-x-0"
+          style={panelPosition}
+          className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl"
           initial={{ opacity: 0, y: 8, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 6, scale: 0.98 }}
