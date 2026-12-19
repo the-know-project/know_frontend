@@ -45,6 +45,7 @@ import UploadCanvas, {
 } from "@/src/features/upload/components/upload-canvas";
 import type { CollectionAsset } from "../types/collection.types";
 import CollectionPublicLinkDialog from "./collection-public-link-dialog";
+import CollectionNotificationPortal from "./collection-notification-portal";
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
@@ -254,6 +255,7 @@ function CollectionAssetActionsToggle({
 export default function CollectionDetail({ collectionId }: Props) {
   const router = useRouter();
   const viewer = useTokenStore((state) => state.user);
+  const isAuthenticated = useTokenStore((state) => state.isAuthenticated);
   const role = useRoleStore((state) => state.role);
   const viewerId = viewer?.id;
   const [title, setTitle] = useState<string | null>(null);
@@ -806,6 +808,12 @@ export default function CollectionDetail({ collectionId }: Props) {
               </span>
             </motion.button>
           )}
+          <CollectionNotificationPortal
+            target={{ collectionId: collection.id }}
+            isAuthenticated={isAuthenticated}
+            isOwner={owner}
+            viewerId={viewerId}
+          />
         </div>
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_280px]">
           <div>
