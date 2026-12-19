@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useTokenStore } from "@/src/features/auth/state/store";
 import {
   ArrowLeft,
   DollarSign,
@@ -26,6 +27,7 @@ import { CurrencyPrice } from "@/src/features/currency/components/currency-price
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
 import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
 import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
+import CollectionNotificationPortal from "./collection-notification-portal";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -50,6 +52,8 @@ export default function SharedCollectionView({
   token,
 }: SharedCollectionViewProps) {
   const router = useRouter();
+  const viewer = useTokenStore((state) => state.user);
+  const isAuthenticated = useTokenStore((state) => state.isAuthenticated);
   const toggleExploreContent = useToggleExploreContent();
   const collectionQuery = useSharedCollection(token);
   const collection = collectionQuery.data?.data;
@@ -182,13 +186,15 @@ export default function SharedCollectionView({
             className="object-contain object-center"
           />
         </Link>
-        <button
-          type="button"
-          onClick={requireLogin}
-          className="font-bebas min-h-10 rounded-lg border border-neutral-300 px-4 text-sm tracking-wider hover:bg-neutral-50"
-        >
-          Sign in to interact
-        </button>
+        {!isAuthenticated && (
+          <button
+            type="button"
+            onClick={requireLogin}
+            className="font-bebas min-h-10 rounded-lg border border-neutral-300 px-4 text-sm tracking-wider hover:bg-neutral-50"
+          >
+            Sign in to interact
+          </button>
+        )}
       </header>
 
       <div className="group relative h-56 bg-neutral-200 sm:h-72">
@@ -216,7 +222,7 @@ export default function SharedCollectionView({
       </div>
 
       <section className="relative z-10 mx-auto max-w-6xl px-5 pb-12">
-        <div className="relative -mt-12 flex items-end gap-4">
+        <div className="relative -mt-12">
           <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-neutral-300 shadow-sm">
             {collection.imageUrl && (
               <Image
@@ -228,26 +234,34 @@ export default function SharedCollectionView({
               />
             )}
           </div>
-          <div className="min-w-0 pb-2">
-            <p className="font-grotesk text-sm text-neutral-500 capitalize">
-              By {creatorName}
-              {collection.username ? ` · @${collection.username}` : ""}
-            </p>
-            <p className="font-grotesk text-xs text-neutral-500 uppercase">
-              Published {new Date(collection.createdAt).toLocaleDateString()}
-            </p>
+          <div className="mt-3 flex min-h-11 flex-wrap items-center gap-2">
+            <div className="min-w-0 flex-1">
+              <p className="font-grotesk text-sm text-neutral-500 capitalize">
+                By {creatorName}
+                {collection.username ? ` · @${collection.username}` : ""}
+              </p>
+              <p className="font-grotesk text-xs text-neutral-500 uppercase">
+                Published {new Date(collection.createdAt).toLocaleDateString()}
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={requireLogin}
+              aria-label="Sign in to like collection"
+              className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-rose-600 transition hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+            >
+              <Heart aria-hidden="true" className="h-5 w-5 text-rose-500" />
+              <span className="font-grotesk text-xs font-bold uppercase lg:text-sm">
+                {formatMetricCount(collection.numOfLikes, "like")}
+              </span>
+            </button>
+            <CollectionNotificationPortal
+              target={{ publicLinkToken: token }}
+              isAuthenticated={isAuthenticated}
+              isOwner={false}
+              viewerId={viewer?.id}
+            />
           </div>
-          <button
-            type="button"
-            onClick={requireLogin}
-            aria-label="Sign in to like collection"
-            className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-rose-600 transition hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
-          >
-            <Heart aria-hidden="true" className="h-5 w-5 text-rose-500" />
-            <span className="font-grotesk text-xs font-bold uppercase lg:text-sm">
-              {formatMetricCount(collection.numOfLikes, "like")}
-            </span>
-          </button>
         </div>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_280px]">
