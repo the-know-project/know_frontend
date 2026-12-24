@@ -111,12 +111,31 @@ const ExploreCanvasContent = ({
       "data" in cartDataResult &&
       cartDataResult.data
     ) {
-      const transformedCartData = cartDataResult.data.map((item: TCart) => ({
-        fileId: item.fileId,
-        quantity: item.quantity,
-        price: Number(item.price.replace(/[^\d.-]/g, "")) || 0,
-        url: item.url,
-      }));
+      const transformedCartData = cartDataResult.data.map((item: TCart) => {
+        const unitPrice = Number(
+          item.unitPrice ?? item.price.replace(/[^\d.-]/g, ""),
+        );
+        const common = {
+          quantity: item.quantity,
+          price: Number.isFinite(unitPrice) ? unitPrice : 0,
+          unitPrice: Number.isFinite(unitPrice) ? unitPrice : 0,
+          currency: item.currency,
+          url: item.url ?? "/placeholder-art.jpg",
+          title: item.title,
+        };
+
+        return item.itemType === "collection"
+          ? {
+              ...common,
+              collectionId: item.collectionId,
+              itemType: "collection" as const,
+            }
+          : {
+              ...common,
+              fileId: item.fileId,
+              itemType: "asset" as const,
+            };
+      });
 
       initCart(transformedCartData);
     }
