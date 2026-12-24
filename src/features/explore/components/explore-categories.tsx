@@ -206,7 +206,7 @@ const ExploreCategories = ({
           {artPreferences?.map((pref, index) => (
             <button
               key={index}
-              className={`motion-duration-500 motion-preset-expand font-display group inline-flex w-fit flex-shrink-0 rounded-control border !border-border-strong px-2 py-1 text-body-sm font-normal tracking-wider text-nowrap text-text-secondary capitalize transition-all duration-300 hover:scale-110 active:scale-95 sm:text-body ${isItemSelected(pref) && "bg-action-surface text-white transition-all duration-100"} `}
+              className={`motion-duration-500 motion-preset-expand font-display group rounded-control !border-border-strong text-body-sm text-text-secondary sm:text-body inline-flex w-fit flex-shrink-0 border px-2 py-1 font-normal tracking-wider text-nowrap capitalize transition-all duration-300 hover:scale-110 active:scale-95 ${isItemSelected(pref) && "bg-action-surface text-white transition-all duration-100"} `}
               style={{
                 animationDelay: `${index * 100}ms`,
               }}
@@ -226,10 +226,10 @@ const ExploreCategories = ({
       <div className="flex items-center justify-between">
         {/* Following */}
         <div className="font-bebas motion-preset-expand motion-duration-700 motion-delay-700 relative flex items-center gap-2 tracking-wider">
-          <div className="relative flex items-center rounded-control bg-surface-subtle p-1">
+          <div className="rounded-control bg-surface-subtle relative flex items-center p-1">
             {/* Sliding background */}
             <div
-              className={`absolute top-1 bottom-1 rounded-control bg-action-surface px-2 transition-all duration-300 ease-in-out ${
+              className={`rounded-control bg-action-surface absolute top-1 bottom-1 px-2 transition-all duration-300 ease-in-out ${
                 activeButton === "for-you"
                   ? "left-1 w-[calc(50%-6px)]"
                   : "right-1 w-[calc(50%-2px)]"
@@ -242,7 +242,7 @@ const ExploreCategories = ({
                 setActiveButton("for-you");
                 onFollowingChange?.(false);
               }}
-              className={`relative z-10 rounded-control px-2 py-1 text-body-sm font-medium text-nowrap transition-colors duration-300 sm:px-4 sm:py-2 sm:text-body ${
+              className={`rounded-control text-body-sm sm:text-body relative z-10 px-2 py-1 font-medium text-nowrap transition-colors duration-300 sm:px-4 sm:py-2 ${
                 activeButton === "for-you"
                   ? "text-white"
                   : "text-text-secondary hover:text-text-primary"
@@ -256,7 +256,7 @@ const ExploreCategories = ({
                 setActiveButton("following");
                 onFollowingChange?.(true);
               }}
-              className={`relative z-10 rounded-control px-2 py-1 text-body-sm font-medium text-nowrap transition-colors duration-300 sm:px-4 sm:py-2 sm:text-body ${
+              className={`rounded-control text-body-sm sm:text-body relative z-10 px-2 py-1 font-medium text-nowrap transition-colors duration-300 sm:px-4 sm:py-2 ${
                 activeButton === "following"
                   ? "text-white"
                   : "text-text-secondary hover:text-text-primary"
@@ -273,7 +273,7 @@ const ExploreCategories = ({
             {artPreferences?.map((pref, index) => (
               <button
                 key={index}
-                className={`motion-duration-500 motion-preset-expand font-display group inline-flex w-fit flex-shrink-0 rounded-control border !border-border-strong px-2 py-1 text-body-sm font-normal tracking-wider text-nowrap text-text-secondary transition-all duration-300 hover:scale-110 active:scale-95 sm:text-body ${isItemSelected(pref) && "bg-action-surface text-white transition-all duration-100"}`}
+                className={`motion-duration-500 motion-preset-expand font-display group rounded-control !border-border-strong text-body-sm text-text-secondary sm:text-body inline-flex w-fit flex-shrink-0 border px-2 py-1 font-normal tracking-wider text-nowrap transition-all duration-300 hover:scale-110 active:scale-95 ${isItemSelected(pref) && "bg-action-surface text-white transition-all duration-100"}`}
                 style={{
                   animationDelay: `${index * 100}ms`,
                 }}
@@ -294,14 +294,22 @@ const ExploreCategories = ({
         {/* Filter */}
         <button
           onClick={handleToggleFilter}
-          className="motion-preset-expand motion-duration-700 motion-delay-700 flex w-fit gap-1 rounded-control border border-border-subtle bg-surface-subtle px-2 py-1 text-text-primary transition-all hover:scale-105 active:scale-95 sm:px-4 sm:py-2"
+          className={`motion-preset-expand motion-duration-700 motion-delay-700 rounded-control border-border-subtle flex w-fit gap-1 border px-2 py-1 transition-all hover:scale-105 active:scale-95 sm:px-4 sm:py-2 ${
+            isFilterToggled
+              ? "bg-action-surface text-white"
+              : "bg-surface-subtle text-text-primary"
+          }`}
         >
           <IconFilter2Edit
             width={20}
             height={20}
-            className="text-text-secondary"
+            className={isFilterToggled ? "text-white" : "text-text-secondary"}
           />
-          <p className="font-display text-body-sm font-medium tracking-wider text-text-secondary sm:text-body">
+          <p
+            className={`font-display text-body-sm sm:text-body font-medium tracking-wider ${
+              isFilterToggled ? "text-white" : "text-text-secondary"
+            }`}
+          >
             Filter
           </p>
         </button>
@@ -328,7 +336,7 @@ const ExploreCategories = ({
                   key={ctx.id}
                   className="flex flex-shrink-0 flex-col items-start"
                 >
-                  <h3 className="font-heading text-body-sm mb-2 font-semibold text-text-primary">
+                  <h3 className="font-display text-body-sm text-text-primary mb-2 font-semibold">
                     {ctx.name}
                   </h3>
                   <div className="flex items-center gap-[3px] sm:gap-2">
@@ -340,13 +348,13 @@ const ExploreCategories = ({
                           "font-bebas motion-preset-expand motion-duration-700 flex items-center gap-3 rounded-lg p-1 px-2.5 py-2 tracking-wider whitespace-nowrap transition-all duration-300",
                           isFilterSelected(item.name)
                             ? "bg-action-surface text-white transition-all duration-200"
-                            : "bg-surface-subtle text-text-primary transition-all duration-200 hover:bg-border-subtle",
+                            : "bg-surface-subtle text-text-primary hover:bg-border-subtle transition-all duration-200",
                         )}
                         style={{
                           animationDelay: `${index * 100}ms`,
                         }}
                       >
-                        <p className="hover-scale-105 text-caption transition-all duration-200 active:scale-95 sm:text-body-sm">
+                        <p className="hover-scale-105 text-caption sm:text-body-sm transition-all duration-200 active:scale-95">
                           {item.name}
                         </p>
                       </button>
