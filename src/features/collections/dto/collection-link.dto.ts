@@ -29,6 +29,8 @@ export interface SharedCollectionAsset {
 }
 
 export interface SharedCollection {
+  id: string;
+  ownerId: string;
   title: string;
   description: string;
   firstName: string | null;
