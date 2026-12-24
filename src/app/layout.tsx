@@ -17,12 +17,12 @@ const geistMono = Geist_Mono({
 });
 
 const bebasNeue = localFont({
-  src: [{ path: "/fonts/BebasNeue-Regular.ttf", weight: "400", style: "normal" }],
+  src: [{ path: "./fonts/BebasNeue-Regular.ttf", weight: "400", style: "normal" }],
   variable: "--bebas-neue",
 });
 
 const Helvetica = localFont({
-  src: [{ path: "/fonts/Helvetica.ttf", weight: "400", style: "normal" }],
+  src: [{ path: "./fonts/Helvetica.ttf", weight: "400", style: "normal" }],
   variable: "--helvetica",
 });
 
