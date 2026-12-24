@@ -5,6 +5,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+.currency-selector-control:focus-visible {
+  border-color: #805535;
+  box-shadow: 0 0 0 2px rgb(128 85 53 / 20%);
+}
+
 @custom-variant dark (&:is(.dark *));
 /* @plugin "daisyui"; */
 
