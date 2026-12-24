@@ -10,6 +10,7 @@ import {
   IUpdateCartItemQuantity,
   IUserCart,
 } from "../types/cart.types";
+import { calculateCartMeta } from "../utils/cart-currency.utils";
 
 export const useUpdateQuantity = ({ enabled }: { enabled: boolean }) => {
   const queryClient = useQueryClient();
@@ -72,19 +73,21 @@ export const useUpdateQuantity = ({ enabled }: { enabled: boolean }) => {
       queryClient.setQueryData<IUserCart>(queryKey, (old) => {
         if (!old) return old;
 
+        const nextData = (old.data ?? []).map((item) => {
+          if (item.fileId !== ctx.fileId) return item;
+
+          return {
+            ...item,
+            quantity:
+              ctx.opts === "add"
+                ? item.quantity + 1
+                : Math.max(1, item.quantity - 1),
+          };
+        });
         return {
           ...old,
-          data: (old.data ?? []).map((item) => {
-            if (item.fileId !== ctx.fileId) return item;
-
-            return {
-              ...item,
-              quantity:
-                ctx.opts === "add"
-                  ? item.quantity + 1
-                  : Math.max(1, item.quantity - 1),
-            };
-          }),
+          data: nextData,
+          meta: calculateCartMeta(nextData),
         };
       });
 
@@ -95,16 +98,16 @@ export const useUpdateQuantity = ({ enabled }: { enabled: boolean }) => {
       if (!userId) return;
 
       if (context?.previousLocalItem) {
-        addToCart({
-          fileId: context.previousLocalItem.fileId,
-          quantity: context.previousLocalItem.quantity,
-          price:
-            context.previousLocalItem.quantity > 0
-              ? context.previousLocalItem.price! /
-                context.previousLocalItem.quantity
-              : 0,
-          url: context.previousLocalItem.url,
-        });
+        if (context.previousLocalItem.fileId) {
+          addToCart({
+            fileId: context.previousLocalItem.fileId,
+            quantity: context.previousLocalItem.quantity,
+            price: context.previousLocalItem.unitPrice,
+            url: context.previousLocalItem.url,
+            currency: context.previousLocalItem.currency,
+            title: context.previousLocalItem.title,
+          });
+        }
       }
 
       if (context?.previousCart) {

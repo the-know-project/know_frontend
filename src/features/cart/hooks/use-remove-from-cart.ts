@@ -4,8 +4,46 @@ import { err, ok, ResultAsync } from "neverthrow";
 import { CartError } from "../error/cart.error";
 import { removeFromCart } from "../api/remove-from-cart/route";
 import { selectUser } from "../../auth/state/selectors/token.selectors";
-import { IAddToLocalCart, IUserCart } from "../types/cart.types";
+import {
+  getCartItemKey,
+  IAddToLocalCart,
+  IUserCart,
+} from "../types/cart.types";
 import { useCartActions } from "../state/cart.store";
+import type { ICartItems } from "../state/cart.store";
+import { calculateCartMeta } from "../utils/cart-currency.utils";
+
+const getTarget = (ctx: IAddToLocalCart) =>
+  ctx.collectionId
+    ? { collectionId: ctx.collectionId }
+    : { fileId: ctx.fileId! };
+
+const restoreLocalItem = (
+  addToLocalCart: (item: IAddToLocalCart) => void,
+  item: ICartItems,
+) => {
+  const common = {
+    price: item.unitPrice,
+    quantity: item.quantity,
+    url: item.url,
+    currency: item.currency,
+    title: item.title,
+    highResUrl: item.highResUrl,
+    artistId: item.artistId,
+    artistFirstName: item.artistFirstName,
+    artistLastName: item.artistLastName,
+    artistProfilePicture: item.artistProfilePicture,
+    viewCount: item.viewCount,
+    size: item.size,
+    tags: item.tags,
+  };
+
+  if (item.collectionId) {
+    addToLocalCart({ ...common, collectionId: item.collectionId });
+  } else if (item.fileId) {
+    addToLocalCart({ ...common, fileId: item.fileId });
+  }
+};
 
 export type RemoveFromCartResult = {
   mutate: (ctx: IAddToLocalCart) => void;
@@ -23,8 +61,11 @@ export const useRemoveFromCart = ({
 }): RemoveFromCartResult => {
   const queryClient = useQueryClient();
   const user = useTokenStore(selectUser);
-  const { addToCart: addToLocalCart, removeFromCart: removeFromLocalCart } =
-    useCartActions();
+  const {
+    addToCart: addToLocalCart,
+    removeFromCart: removeFromLocalCart,
+    getCartItems,
+  } = useCartActions();
 
   const { mutate, mutateAsync, isPending, isError, error, status } =
     useMutation({
@@ -38,7 +79,7 @@ export const useRemoveFromCart = ({
         const result = await ResultAsync.fromPromise(
           removeFromCart({
             userId: user.id,
-            fileId: ctx.fileId,
+            ...getTarget(ctx),
           }),
           (error) => new CartError(`Failed to remove item from cart: ${error}`),
         ).andThen((data) => {
@@ -57,39 +98,46 @@ export const useRemoveFromCart = ({
       onMutate: async (ctx: IAddToLocalCart) => {
         if (!user?.id) return;
 
-        removeFromLocalCart(ctx.fileId);
-
         await queryClient.cancelQueries({
           queryKey: [`fetch-user-cart-${user.id}`],
         });
 
-        const previousCart = queryClient.getQueryData<IUserCart>([
-          `fetch-user-cart-${user.id}`,
-        ]);
+        const queryKey = [`fetch-user-cart-${user.id}`];
+        const previousCart = queryClient.getQueryData<IUserCart>(queryKey);
+        const target = getTarget(ctx);
+        const targetKey = getCartItemKey(target);
+        const previousLocalItem = getCartItems().find(
+          (item) => getCartItemKey(item) === targetKey,
+        );
+
+        removeFromLocalCart(target);
 
         if (previousCart) {
-          queryClient.setQueryData<IUserCart>(
-            [`fetch-user-cart-${user.id}`],
-            (old) => {
-              if (!old) return old;
+          queryClient.setQueryData<IUserCart>(queryKey, (old) => {
+            if (!old) return old;
 
-              return {
-                ...old,
-                data: (old.data ?? []).filter(
-                  (item) => item.fileId !== ctx.fileId,
-                ),
-              };
-            },
-          );
+            const nextData = (old.data ?? []).filter(
+              (item) => getCartItemKey(item) !== targetKey,
+            );
+            return {
+              ...old,
+              data: nextData,
+              meta: calculateCartMeta(nextData),
+            };
+          });
         }
 
-        return { previousCart };
+        return { previousCart, previousLocalItem, target };
       },
 
       onError: (_error, ctx, context) => {
-        addToLocalCart(ctx);
+        if (context?.previousLocalItem) {
+          restoreLocalItem(addToLocalCart, context.previousLocalItem);
+        } else {
+          addToLocalCart(ctx);
+        }
 
-        if (context?.previousCart && user?.id) {
+        if (context?.previousCart !== undefined && user?.id) {
           queryClient.setQueryData(
             [`fetch-user-cart-${user.id}`],
             context.previousCart,
@@ -97,10 +145,8 @@ export const useRemoveFromCart = ({
         }
       },
 
-      onSuccess: (_data, ctx) => {
+      onSuccess: () => {
         if (user?.id) {
-          removeFromLocalCart(ctx.fileId);
-
           queryClient.invalidateQueries({
             queryKey: [`fetch-user-cart-${user.id}`],
           });

@@ -3,7 +3,7 @@ import { err, ok, ResultAsync } from "neverthrow";
 import { useTokenStore } from "../../auth/state/store";
 import { fetchUserCart } from "../api/fetch-user-cart/route";
 import { CartError } from "../error/cart.error";
-import { IUserCart, TCart } from "../types/cart.types";
+import { IUserCart } from "../types/cart.types";
 import { useCanFetchData } from "../../auth/hooks/use-optimized-auth";
 import { selectUserId } from "../../auth/state/selectors/token.selectors";
 import { useCartActions } from "../state/cart.store";
@@ -11,7 +11,7 @@ import { useCartActions } from "../state/cart.store";
 export const useFetchUserCart = () => {
   const canFetch = useCanFetchData();
   const userId = useTokenStore(selectUserId);
-  const { addToCart, getCartItems } = useCartActions();
+  const { initializeCart } = useCartActions();
 
   return useQuery({
     queryKey: [`fetch-user-cart-${userId}`],
@@ -38,29 +38,41 @@ export const useFetchUserCart = () => {
       }
 
       const userCart = result.value as IUserCart;
-      const fetchedItems = userCart.data || [];
+      initializeCart(
+        (userCart.data || []).map((item) => {
+          const unitPrice = Number(
+            item.unitPrice ?? item.price.replace(/[^\d.-]/g, ""),
+          );
+          const common = {
+            quantity: item.quantity,
+            unitPrice: Number.isFinite(unitPrice) ? unitPrice : 0,
+            price: (Number.isFinite(unitPrice) ? unitPrice : 0) * item.quantity,
+            currency: item.currency,
+            url: item.url ?? "",
+            title: item.title,
+            highResUrl: item.highResUrl,
+            artistId: item.artistId,
+            artistFirstName: item.artistFirstName,
+            artistLastName: item.artistLastName,
+            artistProfilePicture: item.artistProfilePicture,
+            viewCount: item.viewCount,
+            tags: item.tags,
+          };
 
-      fetchedItems.forEach((fetchedItem) => {
-        const localItem = getCartItems().find(
-          (item) => item.fileId === fetchedItem.fileId,
-        );
-
-        if (!localItem) {
-          addToCart({
-            fileId: fetchedItem.fileId,
-            quantity: fetchedItem.quantity,
-            price: fetchedItem.price,
-            url: fetchedItem.url,
-          });
-        } else if (localItem.quantity !== fetchedItem.quantity) {
-          addToCart({
-            fileId: fetchedItem.fileId,
-            quantity: fetchedItem.quantity,
-            price: fetchedItem.price,
-            url: fetchedItem.url,
-          });
-        }
-      });
+          return item.itemType === "collection"
+            ? {
+                ...common,
+                collectionId: item.collectionId,
+                itemType: "collection" as const,
+              }
+            : {
+                ...common,
+                fileId: item.fileId,
+                itemType: "asset" as const,
+                size: item.size ?? undefined,
+              };
+        }),
+      );
 
       return userCart;
     },
