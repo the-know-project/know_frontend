@@ -34,17 +34,17 @@ export function CurrencySelector({
 
   return (
     <label
-      className={`font-body inline-flex items-center gap-2 text-body-sm text-text-secondary ${className}`}
+      className={`font-body text-body-sm inline-flex items-center gap-2 font-light text-neutral-600 ${className}`}
     >
       <span>{label}</span>
       <select
         aria-label={label}
         value={value}
         onChange={handleChange}
-        className={
+        className={`${
           selectClassName ||
           "app-form-control app-form-control-compact app-form-control-auto"
-        }
+        } currency-selector-control`}
       >
         <option value="USD">USD</option>
         <option value="NGN">NGN</option>
