@@ -94,6 +94,32 @@ know_frontend/
 - **Route Groups** - Organized routing with Next.js App Router
 - **Type Safety** - Full TypeScript integration with strict type checking
 
+## 🎨 Design System
+
+`src/app/globals.css` is the source of truth for application design tokens and reusable styling conventions. These tokens are exposed as Tailwind utilities and work in route sections, shared layouts, and feature-owned components; use the existing `src/shared/ui` variants for shadcn-derived controls without restyling them just to match custom components.
+
+### Tokens and Conventions
+
+- **Color:** Prefer semantic utilities such as `bg-background`, `bg-surface-raised`, `text-text-primary`, `text-text-secondary`, `bg-brand`, `text-action`, `bg-action-surface`, and `text-status-danger`. Use `bg-surface-inverse` and `text-text-inverse` roles only for intentionally dark media surfaces. Keep shadcn roles such as `primary`, `muted`, and `border` intact for existing primitives.
+- **Typography:** Use `font-body`, `font-heading`, `font-display`, and `font-data` for font roles; use `text-display`, `text-heading-1` through `text-heading-4`, and `text-body`/`text-body-sm` for the shared type scale. Use one semantic `<h1>` for a page, `<h2>` for its main sections, then nest `<h3>`/`<h4>` without skipping levels; choose the HTML heading level separately from its visual class. The heading classes use the shared heading weight, display headings use the display weight, and body/button patterns use their corresponding weights from `globals.css`.
+- **Layout and spacing:** Use `page-container` for centered content with the shared responsive gutter, `page-container-narrow` for reading-width content, `section-spacing`, `section-spacing-compact`, or `section-spacing-large` for vertical section rhythm, and `px-page-gutter`, `py-section`, or `p-card` when composing a custom layout directly.
+- **Surfaces:** Use `rounded-control`, `rounded-card`, or `rounded-panel` and `shadow-card`/`shadow-floating` instead of repeating arbitrary radii and elevation values; `bg-surface-glass` and `shadow-glass` preserve the shared frosted overlay treatment.
+- **Custom controls and cards:** Use `app-form-control` for first-party native inputs and selects, adding `app-form-control-compact` or `app-form-control-responsive` for denser text fields, `app-form-control-icon` when a leading icon needs extra inset, or `app-form-control-auto` for content-sized selects; use `app-button` for brand-colored first-party buttons, `app-button-action` for blue actions, `app-button-provider` for provider buttons, and `app-card` for standard first-party card surfaces. Use `max-w-card` for a standard card width when a grid or modal needs a cap, but let artwork cards preserve their own aspect ratio. Use `app-button-dark` when preserving the dark CTA treatment; keep specialized existing treatments (for example, `button_base`) when that identity is intentional.
+
+```tsx
+<main className="page-container">
+  <section className="section-spacing">
+    <h1 className="heading-1">Explore artwork</h1>
+    <p className="body-copy">Discover work from independent artists.</p>
+    <button className="app-button" type="button">
+      Browse artwork
+    </button>
+  </section>
+</main>
+```
+
+Existing aliases such as `c-space`, `title_text`, `button_base`, `explore_card_wrapper`, and `stats_title` remain available while their consumers are migrated. Prefer the descriptive style API for new application code and update an existing alias consumer when changing that area. Keep one-off values for artwork framing, distinctive gradients, glow effects, brand marks, and rainbow animated borders when a shared token would misrepresent them; make the exception clear in context rather than copying it to unrelated UI.
+
 ---
 
 ## 🚀 Installation & Setup
