@@ -22,9 +22,12 @@ export const useCart = ({ ctx, enabled = true }: IUseCartProps) => {
   const { mutateAsync: handleRemoveFromCart, isPending: isRemoving } =
     useRemoveFromCart({ enabled });
 
-  const isItemInCart = useIsItemInCart(ctx.fileId);
+  const target = ctx.collectionId
+    ? { collectionId: ctx.collectionId }
+    : { fileId: ctx.fileId! };
+  const isItemInCart = useIsItemInCart(target);
   const totalItemsInCart = useGetTotalItemsCount();
-  const { addToCart, removeFromCart, getItemProps } = useCartActions();
+  const { getItemProps } = useCartActions();
 
   const [error, setError] = useState<string | null>(null);
 
@@ -33,23 +36,11 @@ export const useCart = ({ ctx, enabled = true }: IUseCartProps) => {
 
     try {
       if (!wasInCart) {
-        addToCart(ctx);
-      } else {
-        removeFromCart(ctx.fileId);
-      }
-
-      if (!wasInCart) {
         await handleAddToCart(ctx);
       } else {
         await handleRemoveFromCart(ctx);
       }
     } catch (apiError) {
-      if (!wasInCart) {
-        removeFromCart(ctx.fileId);
-      } else {
-        addToCart(ctx);
-      }
-
       const errorMessage =
         apiError instanceof Error
           ? apiError.message
@@ -70,7 +61,7 @@ export const useCart = ({ ctx, enabled = true }: IUseCartProps) => {
 };
 
 export const useItemInCart = (fileId: string) => {
-  const isItemInCart = useIsItemInCart(fileId);
+  const isItemInCart = useIsItemInCart({ fileId });
   return isItemInCart;
 };
 export const useBulkCartActions = () => {
