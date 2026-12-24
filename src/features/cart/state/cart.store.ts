@@ -1,13 +1,30 @@
 import { create } from "zustand";
 import { persist, subscribeWithSelector } from "zustand/middleware";
 import { immer } from "zustand/middleware/immer";
-import { IAddToLocalCart } from "../types/cart.types";
+import {
+  getCartItemKey,
+  IAddToLocalCart,
+  TCartTarget,
+} from "../types/cart.types";
 
 export interface ICartItems {
-  fileId: string;
+  itemType: "asset" | "collection";
+  fileId?: string;
+  collectionId?: string;
   quantity: number;
   price: number;
+  unitPrice: number;
+  currency: string;
   url: string;
+  title: string;
+  highResUrl?: string;
+  artistId?: string;
+  artistFirstName?: string;
+  artistLastName?: string;
+  artistProfilePicture?: string | null;
+  viewCount?: number | null;
+  size?: IAddToLocalCart["size"];
+  tags?: string[];
 }
 
 const parsePrice = (price: number | string | undefined): number => {
@@ -27,9 +44,9 @@ interface CartState {
   setHasHydrated: (state: boolean) => void;
 
   addToCart: (ctx: IAddToLocalCart) => void;
-  removeFromCart: (fileId: string) => void;
-  isItemInCart: (fileId: string) => boolean;
-  getItemProps: (fileId: string) => ICartItems;
+  removeFromCart: (target: TCartTarget) => void;
+  isItemInCart: (target: TCartTarget | string) => boolean;
+  getItemProps: (target: TCartTarget | string) => ICartItems;
   initializeCart: (items: ICartItems[]) => void;
   clearCartItems: () => void;
 
@@ -54,83 +71,93 @@ export const useCartStore = create<CartState>()(
 
         addToCart: (ctx: IAddToLocalCart) =>
           set((state) => {
+            const target = ctx.collectionId
+              ? { collectionId: ctx.collectionId }
+              : { fileId: ctx.fileId! };
             const unitPrice = parsePrice(ctx.price);
+            const key = getCartItemKey(target);
 
-            state.cart[ctx.fileId] = {
-              fileId: ctx.fileId,
+            state.cart[key] = {
+              ...target,
+              itemType: ctx.collectionId ? "collection" : "asset",
               quantity: ctx.quantity,
               price: unitPrice * ctx.quantity,
+              unitPrice,
+              currency: ctx.currency ?? "USD",
               url: ctx.url,
+              title: ctx.title ?? "",
+              highResUrl: ctx.highResUrl,
+              artistId: ctx.artistId,
+              artistFirstName: ctx.artistFirstName,
+              artistLastName: ctx.artistLastName,
+              artistProfilePicture: ctx.artistProfilePicture,
+              viewCount: ctx.viewCount,
+              size: ctx.size,
+              tags: ctx.tags,
             };
           }),
 
-        removeFromCart: (fileId) =>
+        removeFromCart: (target) =>
           set((state) => {
-            if (state.cart[fileId]) {
-              delete state.cart[fileId];
+            const key = getCartItemKey(target);
+            if (state.cart[key]) {
+              delete state.cart[key];
             }
           }),
 
-        isItemInCart: (fileId) => {
+        isItemInCart: (target) => {
           const state = get();
-          return fileId in state.cart;
+          const cartTarget = typeof target === "string" ? { fileId: target } : target;
+          return getCartItemKey(cartTarget) in state.cart;
         },
 
-        getItemProps: (fileId) => {
+        getItemProps: (target) => {
           const state = get();
-          return {
-            fileId: fileId,
-            quantity: state.cart[fileId]?.quantity || 0,
-            price: state.cart[fileId]?.price || 0,
-            url: state.cart[fileId]?.url || "",
-          };
+          const cartTarget = typeof target === "string" ? { fileId: target } : target;
+          const key = getCartItemKey(cartTarget);
+          return (
+            state.cart[key] ?? {
+              ...cartTarget,
+              itemType: cartTarget.collectionId ? "collection" : "asset",
+              quantity: 0,
+              price: 0,
+              unitPrice: 0,
+              currency: "USD",
+              url: "",
+              title: "",
+            }
+          );
         },
 
         incrementItemQuantity: (fileId) =>
           set((state) => {
-            if (state.cart[fileId]) {
-              const item = state.cart[fileId];
-              const unitPrice =
-                item.quantity > 0 ? parsePrice(item.price) / item.quantity : 0;
+            const key = getCartItemKey({ fileId });
+            if (state.cart[key]) {
+              const item = state.cart[key];
               item.quantity += 1;
-              item.price = unitPrice * item.quantity;
+              item.price = item.unitPrice * item.quantity;
             }
           }),
 
         decrementItemQuantity: (fileId) =>
           set((state) => {
-            if (state.cart[fileId]) {
-              const item = state.cart[fileId];
-              const unitPrice =
-                item.quantity > 0 ? parsePrice(item.price) / item.quantity : 0;
+            const key = getCartItemKey({ fileId });
+            if (state.cart[key]) {
+              const item = state.cart[key];
               item.quantity -= 1;
               if (item.quantity <= 0) {
-                delete state.cart[fileId];
+                delete state.cart[key];
               } else {
-                item.price = unitPrice * item.quantity;
+                item.price = item.unitPrice * item.quantity;
               }
             }
           }),
 
-        initializeCart: (ctx) =>
+        initializeCart: (items) =>
           set((state) => {
-            const previousCart = state.cart;
-            state.cart = {};
-            ctx.forEach((item) => {
-              const previousItem = previousCart[item.fileId];
-              const unitPrice =
-                parsePrice(item.price) ||
-                (previousItem && previousItem.quantity > 0
-                  ? parsePrice(previousItem.price) / previousItem.quantity
-                  : 0);
-
-              state.cart[item.fileId] = {
-                fileId: item.fileId,
-                quantity: item.quantity,
-                price: unitPrice * item.quantity,
-                url: item.url,
-              };
-            });
+            state.cart = Object.fromEntries(
+              items.map((item) => [getCartItemKey(item), item]),
+            );
           }),
 
         clearCartItems: () =>
@@ -145,7 +172,9 @@ export const useCartStore = create<CartState>()(
 
         getItemsFileIds: () => {
           const state = get();
-          return Object.keys(state.cart);
+          return Object.values(state.cart).flatMap((item) =>
+            item.fileId ? [item.fileId] : [],
+          );
         },
 
         getTotalItemsCount: () => {
@@ -175,7 +204,19 @@ export const useCartStore = create<CartState>()(
           },
         },
         onRehydrateStorage: () => (state) => {
-          state?.setHasHydrated(true);
+          if (!state) return;
+          state.initializeCart(
+            Object.values(state.cart).map((item) => ({
+              ...item,
+              itemType: item.collectionId ? "collection" : "asset",
+              unitPrice:
+                item.unitPrice ??
+                (item.quantity > 0 ? item.price / item.quantity : 0),
+              currency: item.currency ?? "USD",
+              title: item.title ?? "",
+            })),
+          );
+          state.setHasHydrated(true);
         },
       },
     ),
@@ -185,8 +226,8 @@ export const useCartStore = create<CartState>()(
 export const useGetItemsFileIds = () =>
   useCartStore((state) => state.getItemsFileIds());
 
-export const useIsItemInCart = (fileId: string) =>
-  useCartStore((state) => state.isItemInCart(fileId));
+export const useIsItemInCart = (target: TCartTarget | string) =>
+  useCartStore((state) => state.isItemInCart(target));
 
 export const useGetTotalItemsCount = () =>
   useCartStore((state) => state.getTotalItemsCount());
