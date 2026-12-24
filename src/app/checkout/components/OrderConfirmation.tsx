@@ -13,11 +13,18 @@ import ToastDescription from "@/src/shared/components/toast-description";
 import Link from "next/link";
 import { useCreateOrder } from "@/src/features/orders/hooks/use-create-order";
 import { IOrderItems } from "@/src/features/orders/types/orders.types";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import {
+  formatCartItemAmount,
+  formatCartMetaAmount,
+  formatCartTotal,
+} from "@/src/features/cart/utils/cart-currency.utils";
 
 export function OrderConfirmation() {
   const router = useRouter();
   const { data: cartOrdersData, isLoading: cartLoading } = useFetchUserCart();
   const { mutateAsync: createOrder } = useCreateOrder();
+  const { data: currencyRates } = useCurrencyRates();
   const { mutate: updateQuantity } = useUpdateQuantity({
     enabled: true,
   });
@@ -65,12 +72,23 @@ export function OrderConfirmation() {
   }
 
   const cartItems = cartOrdersData?.data || [];
-  const cartMeta = cartOrdersData?.meta || {
-    subTotal: "#0.00",
-    totalQuantity: 0,
-    fixedShippingFee: "#0.00",
-    total: "#0.00",
-  };
+  const cartTotal = formatCartTotal(
+    cartOrdersData?.meta,
+    "USD",
+    currencyRates?.rates,
+  );
+  const cartSubtotal = formatCartMetaAmount(
+    cartOrdersData?.meta,
+    "subTotal",
+    "USD",
+    currencyRates?.rates,
+  );
+  const cartShippingFee = formatCartMetaAmount(
+    cartOrdersData?.meta,
+    "fixedShippingFee",
+    "USD",
+    currencyRates?.rates,
+  );
 
   const handleCreateOrder = async () => {
     const orderToastId = toast.loading(`Placing your order`, {
@@ -83,17 +101,23 @@ export function OrderConfirmation() {
       },
     });
 
-    let payload: IOrderItems = [];
-
-    cartItems.map((item) => {
-      payload.push({
-        fileId: item.fileId,
-        name: item.title,
-        price: item.price,
-        quantity: item.quantity,
-        userId: item.artistId,
-      });
-    });
+    const payload: IOrderItems = cartItems.map((item) =>
+      item.itemType === "collection"
+        ? {
+            itemType: "collection",
+            collectionId: item.collectionId,
+            quantity: 1,
+          }
+        : {
+            itemType: "asset",
+            fileId: item.fileId,
+            name: item.title,
+            price: item.unitPrice ?? item.price.replace(/[^\d.-]/g, ""),
+            quantity: item.quantity,
+            currency: item.currency,
+            userId: item.artistId,
+          },
+    );
 
     const data = await createOrder({
       items: payload,
@@ -155,7 +179,7 @@ export function OrderConfirmation() {
         {cartItems.map((item) => (
           <div key={item.id} className="flex gap-3 sm:gap-4">
             <Image
-              src={item.url}
+              src={item.url ?? "/placeholder-art.jpg"}
               alt={item.title}
               width={80}
               height={80}
@@ -164,41 +188,51 @@ export function OrderConfirmation() {
             <div className="flex min-w-0 flex-1 flex-col justify-between">
               <div>
                 <h4 className="font-body text-caption text-text-muted capitalize sm:text-body-sm">
-                  {item.artistFirstName} {item.artistLastName}{" "}
+                  {item.itemType === "collection"
+                    ? "Collection"
+                    : `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim()}
                 </h4>
                 <p className="font-heading text-body-lg font-bold text-text-primary capitalize">
                   {item.title}
                 </p>
                 <p className="font-body motion-preset-expand motion-duration-700 text-body-sm font-semibold tracking-wide text-text-primary">
-                  {item.price}
+                  {formatCartItemAmount(
+                    item,
+                    "USD",
+                    true,
+                    currencyRates?.rates,
+                  )}
                 </p>
               </div>
             </div>
 
-            {/* Quantity Selector */}
-            <div className="flex h-8 flex-shrink-0 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-raised px-2 sm:h-9 sm:gap-2">
-              <button
-                type="button"
-                onClick={() =>
-                  handleQuantityUpdate({ fileId: item.fileId, opts: "remove" })
-                }
-                className="p-0.5"
-              >
-                <Minus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
-              </button>
-              <span className="font-display w-4 text-center text-caption tracking-wider text-text-primary sm:text-body-sm">
-                {item.quantity}
-              </span>
-              <button
-                type="button"
-                onClick={() =>
-                  handleQuantityUpdate({ fileId: item.fileId, opts: "add" })
-                }
-                className="p-0.5"
-              >
-                <Plus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
-              </button>
-            </div>
+            {item.itemType === "asset" ? (
+              <div className="flex h-8 flex-shrink-0 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-raised px-2 sm:h-9 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleQuantityUpdate({ fileId: item.fileId, opts: "remove" })
+                  }
+                  className="p-0.5"
+                >
+                  <Minus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
+                </button>
+                <span className="font-display w-4 text-center text-caption tracking-wider text-text-primary sm:text-body-sm">
+                  {item.quantity}
+                </span>
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleQuantityUpdate({ fileId: item.fileId, opts: "add" })
+                  }
+                  className="p-0.5"
+                >
+                  <Plus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
+                </button>
+              </div>
+            ) : (
+              <span className="text-caption text-text-muted">Quantity: 1</span>
+            )}
           </div>
         ))}
       </div>
@@ -207,15 +241,11 @@ export function OrderConfirmation() {
       <div className="font-body space-y-2 border-t border-border-subtle pt-4 text-caption text-text-secondary sm:pt-6 sm:text-body-sm">
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span className="font-bold text-text-primary">
-            {cartMeta.subTotal}
-          </span>
+          <span className="font-bold text-text-primary">{cartSubtotal}</span>
         </div>
         <div className="flex justify-between">
-          <span>Shipping fee</span>
-          <span className="font-bold text-text-primary">
-            {cartMeta.fixedShippingFee}
-          </span>
+          <span>Shipping (asset items only)</span>
+          <span className="font-bold text-text-primary">{cartShippingFee}</span>
         </div>
         <div className="flex justify-between text-caption text-action-strong">
           <button type="button" onClick={() => alert("Apply discount flow")} className="hover:text-action-hover hover:underline">
@@ -224,7 +254,7 @@ export function OrderConfirmation() {
         </div>
         <div className="flex justify-between border-t border-border-subtle pt-3 text-body-sm font-semibold text-text-primary sm:pt-4 sm:text-body">
           <span>Total</span>
-          <span>{cartMeta.total}</span>
+          <span>{cartTotal}</span>
         </div>
       </div>
 

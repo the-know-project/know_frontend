@@ -4,7 +4,7 @@ import { useFetchUserCart } from "@/src/features/cart/hooks/use-fetch-user-cart"
 import { useRemoveFromCart } from "@/src/features/cart/hooks/use-remove-from-cart";
 import { useUpdateQuantity } from "@/src/features/cart/hooks/use-update-quantity";
 import { useCartActions } from "@/src/features/cart/state/cart.store";
-import { IAddToLocalCart, TCart } from "@/src/features/cart/types/cart.types";
+import { TCart } from "@/src/features/cart/types/cart.types";
 import {
   useToggleExploreContent,
 } from "@/src/features/explore/state/explore-content.store";
@@ -26,6 +26,12 @@ import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useClearCart } from "@/src/features/cart/hooks/use-clear-cart";
 import { useRouter } from "next/navigation";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
+import {
+  formatCartItemAmount,
+  formatCartTotal,
+} from "@/src/features/cart/utils/cart-currency.utils";
 
 const tabs = ["Cart", "Pending Orders", "Completed Orders"];
 
@@ -52,6 +58,7 @@ const Page = () => {
   });
 
   const { data: cartOrdersData, isLoading: cartLoading } = useFetchUserCart();
+  const { data: currencyRates } = useCurrencyRates();
   const { getItemProps } = useCartActions();
   const quantityUpdateTimeouts = useRef(
     new Map<string, ReturnType<typeof setTimeout>>(),
@@ -62,7 +69,10 @@ const Page = () => {
     fileId: string;
     opts: "add" | "remove";
   }) => {
-    if (ctx.opts === "remove" && getItemProps(ctx.fileId).quantity <= 1) {
+    if (
+      ctx.opts === "remove" &&
+      getItemProps({ fileId: ctx.fileId }).quantity <= 1
+    ) {
       return;
     }
 
@@ -131,15 +141,21 @@ const Page = () => {
   };
 
   const handleOpenOrderArtDetails = (item: TOrdersData) => {
+    if (item.itemType === "collection") {
+      if (item.collectionId) router.push(`/collections/${item.collectionId}`);
+      return;
+    }
+    if (!item.fileId) return;
+
     const content: IExploreContent = {
       id: item.fileId,
-      userId: item.sellerId,
+      userId: item.sellerId ?? item.sellerid ?? "",
       creatorProfileUrl: item.artistProfilePicture || "",
-      creatorName: `${item.artistFirstName} ${item.artistLastName}`.trim(),
+      creatorName: `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
       artName: item.name,
       description: null,
-      artWorkUrl: item.assetUrl,
-      highResUrl: item.highResUrl,
+      artWorkUrl: item.assetUrl ?? "",
+      highResUrl: item.highResUrl ?? "",
       extraUrls: [],
       highResExtraUrls: [],
       categories: [],
@@ -164,15 +180,16 @@ const Page = () => {
   };
 
   const handleOpenCartArtDetails = (item: TCart) => {
+    if (item.itemType !== "asset") return;
     const content: IExploreContent = {
       id: item.fileId,
-      userId: item.artistId,
+      userId: item.artistId ?? "",
       creatorProfileUrl: item.artistProfilePicture || "",
-      creatorName: `${item.artistFirstName} ${item.artistLastName}`.trim(),
+      creatorName: `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
       artName: item.title,
       description: null,
-      artWorkUrl: item.url,
-      highResUrl: item.highResUrl,
+      artWorkUrl: item.url ?? "",
+      highResUrl: item.highResUrl ?? "",
       extraUrls: [],
       highResExtraUrls: [],
       categories: [],
@@ -194,19 +211,32 @@ const Page = () => {
       numOfViews: item.viewCount || 0,
       numOfComments: 0,
       isListed: true,
-      createdAt: new Date(item.createdAt),
+      createdAt: new Date(item.createdAt ?? Date.now()),
     };
 
     openArtDetails(item.fileId, content);
   };
 
-  const handleRemoveFromCart = async (ctx: IAddToLocalCart) => {
-    await removeItem({
-      fileId: ctx.fileId,
-      price: ctx.price,
-      quantity: ctx.quantity,
-      url: ctx.url,
-    });
+  const handleRemoveFromCart = async (item: TCart) => {
+    const common = {
+      price: item.unitPrice ?? item.price.replace(/[^\d.-]/g, ""),
+      quantity: item.quantity,
+      url: item.url ?? "/placeholder-art.jpg",
+      currency: item.currency,
+      title: item.title,
+      artistId: item.artistId,
+      artistFirstName: item.artistFirstName,
+      artistLastName: item.artistLastName,
+      artistProfilePicture: item.artistProfilePicture,
+      viewCount: item.viewCount,
+      tags: item.tags,
+    };
+
+    if (item.itemType === "collection") {
+      await removeItem({ ...common, collectionId: item.collectionId });
+    } else {
+      await removeItem({ ...common, fileId: item.fileId });
+    }
   };
 
   const handleClearCart = async () => {
@@ -267,12 +297,11 @@ const Page = () => {
 
     const cartItems = cartOrdersData?.data || [];
 
-    const cartMeta = cartOrdersData?.meta || {
-      subTotal: "#0.00",
-      totalQuantity: 0,
-      fixedShippingFee: "#0.00",
-      total: "#0.00",
-    };
+    const cartTotal = formatCartTotal(
+      cartOrdersData?.meta,
+      "USD",
+      currencyRates?.rates,
+    );
 
     if (cartItems.length === 0) {
       return <EmptyState message="Your cart is empty" />;
@@ -297,9 +326,13 @@ const Page = () => {
                 className="relative w-full max-w-[400px] cursor-pointer items-center justify-center overflow-hidden rounded-card bg-surface-raised shadow-card transition-shadow hover:shadow-floating"
               >
                 <Image
-                  onClick={() => handleOpenCartArtDetails(item)}
+                  onClick={() =>
+                    item.itemType === "asset"
+                      ? handleOpenCartArtDetails(item)
+                      : router.push(`/collections/${item.collectionId}`)
+                  }
                   src={item.url || "/placeholder-art.jpg"}
-                  alt={"Artwork"}
+                  alt={item.title || "Cart item"}
                   quality={100}
                   width={500}
                   height={300}
@@ -310,7 +343,9 @@ const Page = () => {
                     {item.title || "Untitled"}
                   </h3>
                   <p className="font-body text-body-sm text-white capitalize">
-                    {`${item.artistFirstName} ${item.artistLastName}`}
+                    {item.itemType === "collection"
+                      ? "Collection"
+                      : `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim()}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
                     {/*Price and quantity toggle*/}
@@ -322,11 +357,17 @@ const Page = () => {
                             animationDelay: `${index * 100}ms`,
                           }}
                         >
-                          {item.price}
+                          {formatCartItemAmount(
+                            item,
+                            "USD",
+                            true,
+                            currencyRates?.rates,
+                          )}
                         </span>
                       </div>
 
-                      <div className="flex w-full max-w-md items-center justify-between">
+                      {item.itemType === "asset" ? (
+                        <div className="flex w-full max-w-md items-center justify-between">
                         <IconCaretLeftFilled
                           onClick={() =>
                             handleQuantityUpdate({
@@ -354,18 +395,18 @@ const Page = () => {
                           }
                           className="h-4 w-4 text-white sm:h-5 sm:w-5"
                         />
-                      </div>
+                        </div>
+                      ) : (
+                        <span className="text-body-sm text-white">
+                          Collection · quantity 1
+                        </span>
+                      )}
                     </div>
 
                     <div className="font-grotesk flex flex-col items-end gap-1 text-right">
                       <button
                         onClick={() =>
-                          handleRemoveFromCart({
-                            fileId: item.fileId,
-                            price: item.price,
-                            quantity: item.quantity,
-                            url: item.url,
-                          })
+                          handleRemoveFromCart(item)
                         }
                         className="font-body group flex items-center gap-1 rounded-control border border-status-danger/30 bg-surface-raised/90 p-2 text-body-sm font-medium text-status-danger shadow-sm transition-colors hover:bg-status-danger/10"
                       >
@@ -375,7 +416,7 @@ const Page = () => {
                         </p>
                       </button>
                       <Link
-                        href={`/checkout?orderId=${item.id}`}
+                        href="/checkout"
                         onClick={(e) => e.stopPropagation()}
                       >
                         <button className="font-body group flex items-center gap-1 rounded-control border border-border-subtle bg-surface-raised/90 p-2 text-body-sm font-medium text-action-surface shadow-sm transition-colors hover:bg-action-soft">
@@ -400,7 +441,7 @@ const Page = () => {
               onClick={handleCheckout}
               className="font-display min-h-11 w-full rounded-control bg-action-surface py-2.5 text-body-sm tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:py-3 sm:text-body"
             >
-              <p>Checkout: {cartMeta.subTotal}</p>
+              <p>Checkout: {cartTotal}</p>
             </Button>
             <Button
               onClick={handleClearCart}
@@ -448,7 +489,7 @@ const Page = () => {
                 onClick={() => handleOpenOrderArtDetails(order)}
               >
                 <Image
-                  src={`${order.assetUrl}` || "/placeholder-art.jpg"}
+                  src={order.assetUrl ?? "/placeholder-art.jpg"}
                   alt={order.name || "Artwork"}
                   quality={100}
                   width={500}
@@ -462,11 +503,20 @@ const Page = () => {
                 {/* Order Header */}
                 <div>
                   <p className="profile_content capitalize">
-                    {`${order.artistFirstName} ${order.artistLastName}`}
+                    {order.itemType === "collection"
+                      ? "Collection"
+                      : `${order.artistFirstName ?? ""} ${order.artistLastName ?? ""}`.trim()}
                   </p>
                   <h3 className="order_title">{order.name || "Untitled"}</h3>
                   <div className="mt-3 flex items-center justify-between border-b pb-3 sm:mt-4 sm:pb-4">
-                    <p className="order_title">{order.price}</p>
+                    <p className="order_title">
+                      <CurrencyPrice
+                        amount={order.totalAmount}
+                        sourceCurrency={order.currency}
+                        targetCurrency="USD"
+                        rates={currencyRates?.rates}
+                      />
+                    </p>
                     <p className="profile_content">Qty: {order.quantity}</p>
                   </div>
                 </div>
@@ -578,7 +628,7 @@ const Page = () => {
               onClick={() => handleOpenOrderArtDetails(order)}
             >
               <Image
-                src={`${order.assetUrl}` || "/placeholder-art.jpg"}
+                src={order.assetUrl ?? "/placeholder-art.jpg"}
                 alt={order.name || "Artwork"}
                 quality={100}
                 width={500}
@@ -595,8 +645,13 @@ const Page = () => {
                 <div className="mt-3 flex items-center justify-between">
                   <div className="text-left">
                     <p className="order_title">
-                      ${parseFloat(order.totalAmount).toFixed(2)}
-                    </p>
+                    <CurrencyPrice
+                      amount={order.totalAmount}
+                      sourceCurrency={order.currency}
+                      targetCurrency="USD"
+                      rates={currencyRates?.rates}
+                    />
+                  </p>
                     <p className="profile_content">Qty: {order.quantity}</p>
                   </div>
                   <p className="profile_content">
