@@ -12,18 +12,22 @@ export const Pagination = z.object({
 export const OrdersData = z.object({
   id: z.string().uuid(),
   userId: z.string().uuid(),
-  sellerId: z.string().uuid(),
-  fileId: z.string(),
-  assetUrl: z.string(),
-  highResUrl: z.string(),
+  sellerId: z.string().uuid().optional(),
+  sellerid: z.string().uuid().optional(),
+  itemType: z.enum(["asset", "collection"]),
+  fileId: z.string().nullable(),
+  collectionId: z.string().uuid().nullable(),
+  currency: z.string(),
+  assetUrl: z.string().nullable(),
+  highResUrl: z.string().nullable(),
   name: z.string(),
-  artistFirstName: z.string(),
-  artistLastName: z.string(),
-  artistProfilePicture: z.string().nullable(),
+  artistFirstName: z.string().nullable(),
+  artistLastName: z.string().nullable(),
+  artistProfilePicture: z.string().nullable().optional(),
   quantity: z.number().min(1).max(100),
   price: z.string(),
   totalAmount: z.string(),
-  viewCount: z.number().nullable(),
+  viewCount: z.number().nullable().optional(),
   size: z.object({
     width: z.number(),
     height: z.number(),
@@ -34,7 +38,7 @@ export const OrdersData = z.object({
     weightUnit: z.string().optional(),
     dimensionUnit: z.string().optional(),
     aspectRatio: z.string().optional(),
-  }),
+  }).nullable().optional(),
   tags: z.array(z.string()).optional(),
   status: z.string(),
   createdAt: z.string().datetime(),
@@ -42,14 +46,24 @@ export const OrdersData = z.object({
   completedAt: z.string().datetime().nullable(),
 });
 
+const AssetOrderItem = z.object({
+  itemType: z.literal("asset"),
+  fileId: z.string(),
+  name: z.string(),
+  price: z.string(),
+  quantity: z.number().min(1),
+  currency: z.string().optional(),
+  userId: z.string().uuid().optional(),
+});
+
+const CollectionOrderItem = z.object({
+  itemType: z.literal("collection"),
+  collectionId: z.string().uuid(),
+  quantity: z.literal(1).optional(),
+});
+
 export const OrderItems = z.array(
-  z.object({
-    fileId: z.string(),
-    name: z.string(),
-    price: z.string(),
-    quantity: z.number().min(1),
-    userId: z.string().uuid(), // this is the id of the artist who owns the art
-  }),
+  z.discriminatedUnion("itemType", [AssetOrderItem, CollectionOrderItem]),
 );
 
 export const OrderSummaryData = z.object({
@@ -63,6 +77,7 @@ export const OrderSummaryData = z.object({
 export const CreateOrderDto = z.object({
   userId: z.string().uuid().optional(),
   items: OrderItems,
+  collectionId: z.string().uuid().optional(),
 });
 
 export const FetchUserOrdersDto = z.object({
@@ -107,6 +122,7 @@ export const CreateOrderResponseDto = z.object({
   data: z.object({
     totalOrders: z.number(),
     totalQuantity: z.number(),
-    totalAmount: z.string(),
+    totalAmount: z.string().nullable().optional(),
+    totalAmounts: z.record(z.string(), z.string()),
   }),
 });
