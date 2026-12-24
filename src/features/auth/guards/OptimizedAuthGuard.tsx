@@ -66,19 +66,19 @@ const OptimizedLoadingFallback: React.FC = () => (
     <div className="text-center">
       <TextEffectWithExit
         text="Are you in the know"
-        style="!font-bebas !text-3xl !text-gray-600 !capitalize"
+        style="!font-display !text-heading-3 !text-text-secondary !capitalize"
       />
     </div>
   </div>
 );
 
 const UnauthorizedFallback: React.FC = () => (
-  <div className="flex min-h-screen items-center justify-center bg-gray-50">
+  <div className="flex min-h-screen items-center justify-center bg-surface-subtle">
     <div className="text-center">
       <div className="mb-4">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-red-100">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-status-danger/10">
           <svg
-            className="h-6 w-6 text-red-600"
+            className="h-6 w-6 text-status-danger"
             fill="none"
             stroke="currentColor"
             viewBox="0 0 24 24"
@@ -92,15 +92,15 @@ const UnauthorizedFallback: React.FC = () => (
           </svg>
         </div>
       </div>
-      <h2 className="mb-2 text-lg font-semibold text-gray-900">
+      <h2 className="mb-2 font-heading text-heading-4 font-semibold text-text-primary">
         Access Denied
       </h2>
-      <p className="mb-4 text-gray-600">
+      <p className="body-copy-muted mb-4">
         You don't have permission to access this page.
       </p>
       <button
         onClick={() => window.history.back()}
-        className="rounded-md bg-blue-600 px-4 py-2 text-white transition-colors hover:bg-blue-700"
+        className="app-button-action py-2"
       >
         Go Back
       </button>

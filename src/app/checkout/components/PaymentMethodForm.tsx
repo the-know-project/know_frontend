@@ -29,12 +29,12 @@ export const PaymentMethodForm = () => {
   };
 
   return (
-    <div className="mx-auto max-w-xl space-y-4 px-4 py-6 sm:space-y-6 sm:px-0 sm:py-8">
+    <div className="mx-auto max-w-xl space-y-4 px-page-gutter py-section-compact sm:space-y-6 sm:px-0">
       <div>
-        <h2 className="font-helvetica text-base font-semibold text-neutral-900 capitalize sm:text-lg">
+        <h2 className="font-heading text-body font-semibold text-text-primary capitalize sm:text-body-lg">
           Choose a payment method
         </h2>
-        <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+        <p className="body-copy-muted">
           Choose your preferred payment method.
         </p>
       </div>
@@ -46,8 +46,10 @@ export const PaymentMethodForm = () => {
               key={method.value}
               value={method.value}
               className={({ checked }) =>
-                `font-grotesk flex cursor-pointer items-center justify-between rounded-lg border px-3 py-2.5 font-semibold text-neutral-600 sm:px-4 sm:py-3 ${
-                  checked ? "border-orange-500" : "border-gray-300"
+                `font-body flex cursor-pointer items-center justify-between rounded-control border px-3 py-2.5 text-body-sm font-semibold transition-colors sm:px-4 sm:py-3 ${
+                  checked
+                    ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                    : "border-border-subtle bg-surface-raised text-text-secondary"
                 }`
               }
             >
@@ -57,11 +59,11 @@ export const PaymentMethodForm = () => {
                     <div
                       className={`h-3.5 w-3.5 flex-shrink-0 rounded-full border-2 sm:h-4 sm:w-4 ${
                         checked
-                          ? "border-orange-500 bg-orange-500"
-                          : "border-gray-400"
+                          ? "border-brand bg-brand"
+                          : "border-border-strong"
                       }`}
                     />
-                    <span className="text-xs sm:text-sm">{method.label}</span>
+                    <span className="text-body-sm sm:text-body">{method.label}</span>
                   </div>
                   {method.icon}
                 </>
@@ -73,7 +75,7 @@ export const PaymentMethodForm = () => {
 
       <button
         onClick={handleProceed}
-        className="font-bebas relative z-10 mt-[50px] w-full rounded-lg bg-[#1E3A8A] px-2 py-2 text-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 sm:px-4 sm:py-2 lg:text-[16px]"
+        className="font-display relative z-10 mt-section-compact min-h-11 w-full rounded-control bg-action-surface px-4 py-2 text-body-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:text-body"
       >
         Proceed
       </button>

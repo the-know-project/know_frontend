@@ -118,11 +118,11 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
 
@@ -211,7 +211,7 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
         </div>
 
         {highResExtraUrls && highResExtraUrls.length > 0 && (
-          <div className="font-helvetica absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-neutral-300 bg-[#1E3A8A]/30 text-xs font-black tracking-wider text-neutral-50 shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95">
+          <div className="font-heading absolute top-3 right-3 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-border-inverse bg-action-surface/30 text-caption font-black tracking-wider text-text-inverse shadow-md backdrop-blur-sm transition-all duration-200 hover:scale-105 active:scale-95">
             <p>{highResExtraUrls.length}</p>
           </div>
         )}
@@ -241,10 +241,10 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
           </button>
 
           <div className="flex flex-col items-start">
-            <p className="font-helvetica text-[16px] text-neutral-800 capitalize sm:text-[18px]">
+            <p className="font-heading text-body text-text-primary capitalize sm:text-body-lg">
               {artistName}
             </p>
-            <h3 className="font-grotesk text-sm font-normal text-neutral-800 underline">
+            <h3 className="font-body text-body-sm font-normal text-text-primary underline">
               {artName}
             </h3>
           </div>
@@ -260,13 +260,13 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
                 <IconShoppingCartFilled
                   width={30}
                   height={30}
-                  className="text-[#1E3A8A] transition-all duration-200 group-hover:scale-105 group-active:scale-95"
+                  className="text-action-surface transition-all duration-200 group-hover:scale-105 group-active:scale-95"
                 />
               ) : (
                 <IconShoppingCart
                   width={30}
                   height={30}
-                  className="text-neutral-500 transition-all duration-200 group-hover:scale-105 group-active:scale-95"
+                  className="text-text-muted transition-all duration-200 group-hover:scale-105 group-active:scale-95"
                 />
               )}
             </button>
@@ -280,18 +280,18 @@ const ExploreCard: React.FC<ExploreCardProps> = ({
               <IconThumbUpFilled
                 width={30}
                 height={30}
-                className="text-[#1E3A8A]"
+                className="text-action-surface"
               />
             ) : (
               <IconThumbUp
                 width={30}
                 height={30}
-                className="text-neutral-500"
+                className="text-text-muted"
               />
             )}
           </button>
 
-          <p className="font-grotesk text-[16px] font-bold text-neutral-800">
+          <p className="font-body text-body font-bold text-text-primary">
             {formatViewCount(currentLikeCount)}
           </p>
         </div>

@@ -189,39 +189,39 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex h-full flex-col">
       {/* Header */}
-      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-3 sm:px-6 sm:py-4">
+      <div className="sticky top-0 z-10 flex items-center justify-between border-b border-border-subtle bg-surface-raised px-page-gutter py-3 sm:py-4">
         <div className="flex items-center gap-2 sm:gap-4">
           <button
             type="button"
             onClick={handleBackToProfile}
-            className="rounded-full p-1.5 transition-colors hover:bg-gray-100 sm:p-2"
+            className="rounded-full p-1.5 text-text-secondary transition-colors hover:bg-surface-subtle sm:p-2"
           >
             <IconChevronLeft size={30} />
           </button>
-          <h1 className="font-helvetica text=neutral-800 text-lg font-bold sm:text-2xl">
+          <h1 className="font-heading text-heading-3 font-bold text-text-primary">
             Edit Profile
           </h1>
         </div>
         <button
           type="submit"
           disabled={isUpdating || !hasChanges}
-          className="font-bebas relative z-10 rounded-lg bg-[#1E3A8A] px-2 py-1 text-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 sm:px-4 sm:py-2 lg:text-[16px]"
+          className="app-button-action py-1 transition-transform hover:scale-105 active:scale-95 sm:py-2"
         >
           {isUpdating ? "Saving..." : "Save"}
         </button>
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto px-4 py-6 sm:px-6 sm:py-8">
+      <div className="flex-1 overflow-y-auto px-page-gutter py-section-compact">
         <div className="mx-auto max-w-4xl space-y-6 sm:space-y-8">
           {/* Profile Picture Section */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold text-neutral-800 sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               Profile Picture
             </h2>
             <div className="flex flex-col items-center gap-4 sm:flex-row sm:gap-6">
               <div className="relative">
-                <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-gray-100 shadow-lg sm:h-32 sm:w-32">
+                <div className="h-24 w-24 overflow-hidden rounded-full border-4 border-white bg-surface-subtle shadow-lg sm:h-32 sm:w-32">
                   {profileImage ? (
                     <img
                       src={profileImage}
@@ -239,7 +239,7 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
                 </div>
                 <label
                   htmlFor="profile-image"
-                  className="absolute right-0 bottom-0 cursor-pointer rounded-full bg-black p-1.5 text-white shadow-lg transition-colors hover:bg-gray-800 sm:p-2"
+                  className="absolute right-0 bottom-0 cursor-pointer rounded-full bg-surface-inverse p-1.5 text-text-inverse shadow-lg transition-colors hover:bg-surface-inverse/80 sm:p-2"
                 >
                   <IconCamera size={16} className="sm:h-5 sm:w-5" />
                   <input
@@ -252,10 +252,10 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
                 </label>
               </div>
               <div className="text-center sm:text-left">
-                <p className="font-grotesk mb-1 text-[12px] text-neutral-600 sm:mb-2 sm:text-sm">
+                <p className="font-body mb-1 text-body-sm text-text-secondary sm:mb-2">
                   Upload a new profile picture
                 </p>
-                <p className="font-grotesk text-[10px] text-neutral-400 sm:text-xs">
+                <p className="font-body text-caption text-text-muted">
                   JPG, PNG or GIF. Max size 5MB
                 </p>
               </div>
@@ -263,149 +263,149 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
           </div>
 
           {/* Basic Information */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               Basic Information
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
               <div>
-                <label className="font-grotesk mb-1.5 block text-[12px] font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   First Name
                 </label>
                 <div className="relative">
                   <IconUser
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("firstName")}
                     type="text"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter first name"
                   />
                 </div>
                 {errors.firstName && (
-                  <p className="font-grotesk mt-1 text-[12px] text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.firstName.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-[12px] font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Last Name
                 </label>
                 <div className="relative">
                   <IconUser
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("lastName")}
                     type="text"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter last name"
                   />
                 </div>
                 {errors.lastName && (
-                  <p className="font-grotesk mt-1 text-[12px] text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.lastName.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Email
                 </label>
                 <div className="relative">
                   <IconMail
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("email")}
                     type="email"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter email"
                   />
                 </div>
                 {errors.email && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.email.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Phone Number
                 </label>
                 <div className="relative">
                   <IconPhone
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("phoneNumber")}
                     type="tel"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter phone number"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Location
                 </label>
                 <div className="relative">
                   <IconMapPin
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("country")}
                     type="text"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter location"
                   />
                 </div>
                 {errors.country && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.country.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   User Type
                 </label>
                 <select
                   {...register("role")}
-                  className="font-grotesk w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-neutral-800 accent-neutral-800 transition-all focus:border-transparent sm:py-3 sm:text-base"
+                  className="app-form-control app-form-control-responsive"
                 >
-                  <option value="" className="accent-neutral-800">
+                  <option value="">
                     Select type
                   </option>
                   <option value="ARTIST">Artist</option>
                   <option value="BUYER">Buyer</option>
                 </select>
                 {errors.role && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.role.message}
                   </p>
                 )}
               </div>
               {isArtistOwner && (
                 <div>
-                  <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                  <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                     Default Listing Currency
                   </label>
                   <select
                     {...register("defaultCurrency")}
-                    className="font-grotesk w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-neutral-800 transition-all focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base"
+                    className="app-form-control app-form-control-responsive"
                   >
                     <option value="" disabled>
                       Choose a default currency
@@ -414,11 +414,11 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
                     <option value="NGN">NGN</option>
                     <option value="EUR">EUR</option>
                   </select>
-                  <p className="font-grotesk mt-1 text-xs text-neutral-500">
+                  <p className="font-body mt-1 text-caption text-text-muted">
                     Applies to new assets and collections only.
                   </p>
                   {errors.defaultCurrency && (
-                    <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                    <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                       {errors.defaultCurrency.message}
                     </p>
                   )}
@@ -428,19 +428,19 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
           </div>
 
           {/* About Me Section */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold text-neutral-800 sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               About Me
             </h2>
             <div className="space-y-4 sm:space-y-6">
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Description
                 </label>
                 <textarea
                   {...register("description")}
                   rows={4}
-                  className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 px-4 py-2.5 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                  className="app-form-control app-form-control-responsive app-form-control-compact min-h-28 resize-y"
                   placeholder="Tell us about yourself..."
                 />
               </div>
@@ -448,45 +448,45 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
           </div>
 
           {/* Links Section */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold text-neutral-800 sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               Social Links
             </h2>
             <div className="space-y-3 sm:space-y-4">
-              <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+              <p className="font-body text-caption text-text-secondary sm:text-body-sm">
                 Connect your social media accounts (Coming soon)
               </p>
               <div className="flex flex-wrap gap-2 sm:gap-3">
                 <button
                   type="button"
-                  className="font-bebas rounded-lg border border-gray-300 px-3 py-1.5 text-xs tracking-wider transition-colors hover:bg-gray-50 sm:px-4 sm:py-2 sm:text-sm"
+                  className="font-display rounded-control border border-border-subtle px-3 py-1.5 text-caption tracking-wider text-text-muted transition-colors hover:bg-surface-subtle sm:px-4 sm:py-2 sm:text-body-sm"
                   disabled
                 >
                   <IconLink
                     size={14}
-                    className="mr-1.5 inline text-neutral-400 sm:mr-2"
+                    className="mr-1.5 inline text-text-muted sm:mr-2"
                   />
                   Instagram
                 </button>
                 <button
                   type="button"
-                  className="font-bebas rounded-lg border border-gray-300 px-3 py-1.5 text-xs tracking-wider transition-colors hover:bg-gray-50 sm:px-4 sm:py-2 sm:text-sm"
+                  className="font-display rounded-control border border-border-subtle px-3 py-1.5 text-caption tracking-wider text-text-muted transition-colors hover:bg-surface-subtle sm:px-4 sm:py-2 sm:text-body-sm"
                   disabled
                 >
                   <IconLink
                     size={14}
-                    className="mr-1.5 inline text-neutral-400 sm:mr-2"
+                    className="mr-1.5 inline text-text-muted sm:mr-2"
                   />
                   Twitter
                 </button>
                 <button
                   type="button"
-                  className="font-bebas rounded-lg border border-gray-300 px-3 py-1.5 text-xs tracking-wider transition-colors hover:bg-gray-50 sm:px-4 sm:py-2 sm:text-sm"
+                  className="font-display rounded-control border border-border-subtle px-3 py-1.5 text-caption tracking-wider text-text-muted transition-colors hover:bg-surface-subtle sm:px-4 sm:py-2 sm:text-body-sm"
                   disabled
                 >
                   <IconLink
                     size={14}
-                    className="mr-1.5 inline text-neutral-400 sm:mr-2"
+                    className="mr-1.5 inline text-text-muted sm:mr-2"
                   />
                   Facebook
                 </button>
@@ -495,75 +495,75 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
           </div>
 
           {/* Security Section */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold text-neutral-800 sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               Security
             </h2>
             <div className="space-y-4 sm:space-y-6">
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Old Password
                 </label>
                 <div className="relative">
                   <IconLock
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("oldPassword")}
                     type="password"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter old password"
                   />
                 </div>
                 {errors.oldPassword && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.oldPassword.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   New Password
                 </label>
                 <div className="relative">
                   <IconLock
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("newPassword")}
                     type="password"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Enter new password"
                   />
                 </div>
                 {errors.newPassword && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.newPassword.message}
                   </p>
                 )}
               </div>
 
               <div>
-                <label className="font-grotesk mb-1.5 block text-xs font-medium text-neutral-600 sm:mb-2 sm:text-sm">
+                <label className="font-body mb-1.5 block text-caption font-medium text-text-secondary sm:mb-2 sm:text-body-sm">
                   Confirm New Password
                 </label>
                 <div className="relative">
                   <IconLock
-                    className="absolute top-1/2 left-3 -translate-y-1/2 text-neutral-400"
+                    className="absolute top-1/2 left-3 -translate-y-1/2 text-text-muted"
                     size={18}
                   />
                   <input
                     {...register("confirmPassword")}
                     type="password"
-                    className="font-grotesk placeholder:font-grotesk w-full rounded-lg border border-gray-300 py-2.5 pr-4 pl-10 text-sm text-neutral-800 transition-all placeholder:text-[12px] placeholder:text-neutral-600 focus:border-transparent focus:ring-2 focus:ring-black sm:py-3 sm:text-base placeholder:sm:text-sm"
+                    className="app-form-control app-form-control-responsive app-form-control-icon"
                     placeholder="Confirm new password"
                   />
                 </div>
                 {errors.confirmPassword && (
-                  <p className="font-grotesk mt-1 text-xs text-red-600 sm:text-sm">
+                  <p className="font-body mt-1 text-caption text-status-danger sm:text-body-sm">
                     {errors.confirmPassword.message}
                   </p>
                 )}
@@ -572,22 +572,22 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
           </div>
 
           {/* Payment Information */}
-          <div className="rounded-xl border border-gray-200 bg-white p-4 sm:p-6">
-            <h2 className="font-helvetica mb-4 text-lg font-semibold text-neutral-800 sm:mb-6 sm:text-xl">
+          <div className="app-card">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold text-text-primary sm:mb-6">
               Payment Information
             </h2>
             <div className="space-y-3 sm:space-y-4">
-              <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+              <p className="font-body text-caption text-text-secondary sm:text-body-sm">
                 Manage your payment methods (Coming soon)
               </p>
               <button
                 type="button"
-                className="font-bebas flex w-fit items-center gap-2 rounded-lg border border-gray-300 px-3 py-1.5 text-xs tracking-wider text-nowrap transition-colors hover:bg-gray-50 sm:px-4 sm:py-2 sm:text-sm"
+                className="font-display flex w-fit items-center gap-2 rounded-control border border-border-subtle px-3 py-1.5 text-caption tracking-wider text-nowrap text-text-muted transition-colors hover:bg-surface-subtle sm:px-4 sm:py-2 sm:text-body-sm"
                 disabled
               >
                 <IconCreditCard
                   size={14}
-                  className="mr-1.5 inline text-neutral-400 sm:mr-2"
+                  className="mr-1.5 inline text-text-muted sm:mr-2"
                 />
                 Add Payment Method
               </button>

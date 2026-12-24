@@ -11,16 +11,16 @@ export default function Hero() {
       <div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:justify-between">
         <div className="absolute z-20 flex w-full flex-col gap-10 pl-4 lg:relative lg:w-2/4 lg:gap-8 lg:pl-0">
           {/* Hero Text Wrapper */}
-          <div className="flex w-full flex-col items-start px-6">
+          <div className="flex w-full flex-col items-start px-page-gutter">
             <GradientText className="flex w-full p-0 lg:max-w-prose">
-              <h3 className="font-bebas text-7xl font-black sm:text-8xl lg:text-8xl">
+              <h1 className="font-display text-display font-black">
                 {`Discover, Showcase & Own Art`}
-              </h3>
+              </h1>
             </GradientText>
             <div className="flex w-full flex-col gap-[80px] lg:gap-[50px]">
               <GlowWave
                 text="Bridging Artists & Buyers Like Never before"
-                className="font-grotesk text-[14px] font-medium text-white sm:text-lg md:text-2xl lg:text-xl"
+                className="font-body text-body-sm font-medium text-white sm:text-body-lg md:text-heading-3 lg:text-heading-4"
                 as="p"
               />
               <NavbarButton
@@ -29,7 +29,7 @@ export default function Hero() {
               >
                 <Link
                   href={`/role`}
-                  className="font-bebas relative inline-flex w-fit items-center gap-1 rounded-lg bg-zinc-950 px-2.5 py-1.5 text-lg font-medium tracking-wider text-white capitalize outline outline-[#fff2f21f] transition-all duration-200"
+                  className="app-button-dark text-body-lg"
                 >
                   Join The Movement
                   <IconArrowRight

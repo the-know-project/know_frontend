@@ -200,13 +200,13 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
       return (
         <div className="col-span-full flex flex-col items-center justify-center py-20">
           <div className="text-center">
-            <p className="font-bricolage mb-4 text-gray-500">
+            <p className="body-copy-muted mb-4">
               Failed to load posts: {error}
             </p>
             <button
               type="button"
               onClick={() => void postsHookResult.refetch()}
-              className="button_base inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2"
+              className="app-button-action py-2"
             >
               <RefreshCw className="h-4 w-4" />
               Try Again
@@ -220,13 +220,13 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
       return (
         <div className="col-span-full flex flex-col items-center justify-center py-20">
           <div className="flex flex-col items-center text-center">
-            <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-500">
+            <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-surface-subtle text-text-muted">
               <ImageIcon aria-hidden="true" className="h-6 w-6" />
             </span>
-            <p className="font-bebas text-lg font-semibold tracking-wider text-neutral-800">
+            <p className="font-display text-body-lg font-semibold tracking-wider text-text-primary">
               No posts yet
             </p>
-            <p className="font-grotesk mt-1 max-w-xs text-sm leading-6 text-neutral-500">
+            <p className="body-copy-muted mt-1 max-w-xs leading-6">
               Artwork shared by this artist will appear here.
             </p>
           </div>
@@ -286,8 +286,8 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
         )}
 
         {!hasNextPage && posts.length > 0 && (
-          <div className="col-span-full w-full border-t border-neutral-200 pt-4 text-center">
-            <p className="font-bebas text-sm tracking-wider text-neutral-600">
+          <div className="col-span-full w-full border-t border-border-subtle pt-4 text-center">
+            <p className="font-display text-body-sm tracking-wider text-text-secondary">
               You've reached the end of the posts
             </p>
           </div>
@@ -297,9 +297,9 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
   };
 
   return (
-    <section className="-mt-8 flex w-full flex-col px-3 sm:px-5 md:-mt-10 md:px-6 lg:px-8">
+    <section className="-mt-8 flex w-full flex-col px-page-gutter md:-mt-10">
       {editingPost && (
-        <div className="fixed inset-0 z-[100] overflow-y-auto bg-white">
+        <div className="fixed inset-0 z-[100] overflow-y-auto bg-surface-raised">
           <UploadCanvas
             key={editingPost.fileId}
             mode="edit"
@@ -334,15 +334,15 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
               aria-selected={activeToggle === toggle.name}
               tabIndex={activeToggle === toggle.name ? 0 : -1}
               aria-controls="artist-profile-panel"
-              className="flex min-h-12 flex-1 flex-col items-center justify-center rounded-t-xl transition-colors hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-neutral-500 focus-visible:outline-none focus-visible:ring-inset"
+              className="flex min-h-12 flex-1 flex-col items-center justify-center rounded-t-card transition-colors hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-border-strong focus-visible:outline-none focus-visible:ring-inset"
               onClick={() => setActiveToggle(toggle.name)}
               onKeyDown={(event) => handleTabKeyDown(event, toggle.name)}
             >
               <p
-                className={`font-bebas text-[15px] capitalize sm:text-base lg:text-[18px] ${
+                className={`font-display text-body-sm capitalize sm:text-body lg:text-body-lg ${
                   activeToggle === toggle.name
-                    ? "font-semibold text-neutral-900 transition-colors duration-300"
-                    : "text-neutral-500"
+                    ? "font-semibold text-text-primary transition-colors duration-300"
+                    : "text-text-muted"
                 }`}
               >
                 {toggle.name}
@@ -352,12 +352,12 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
           {/* Continuous line background */}
           <div
             aria-hidden="true"
-            className="absolute right-0 bottom-0 left-0 h-[2px] bg-gray-200"
+            className="absolute right-0 bottom-0 left-0 h-[2px] bg-border-subtle"
           ></div>
           {/* Active section highlight */}
           <div
             aria-hidden="true"
-            className="absolute bottom-0 h-[2px] rounded-full bg-gray-900 transition-all duration-300"
+            className="absolute bottom-0 h-[2px] rounded-full bg-text-primary transition-all duration-300"
             style={{ left: indicatorStyle.left, width: indicatorStyle.width }}
           ></div>
         </div>
@@ -367,7 +367,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
         role="tabpanel"
         tabIndex={0}
         aria-label={`${activeToggle} content`}
-        className="mt-4 grid min-h-screen w-full grid-cols-1 content-start items-start gap-y-6 bg-white pb-16 md:grid-cols-2 md:gap-x-5 md:gap-y-8 lg:gap-x-7"
+        className="mt-4 grid min-h-screen w-full grid-cols-1 content-start items-start gap-y-6 bg-surface-raised pb-16 md:grid-cols-2 md:gap-x-5 md:gap-y-8 lg:gap-x-7"
       >
         {activeToggle === "posts" && renderPostsContent()}
         {activeToggle === "stats" && (
@@ -381,11 +381,11 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
           )}
         {activeToggle === "collections" && collectionsHookResult.isError && (
           <div className="col-span-full flex flex-col items-center justify-center py-20">
-            <p className="mb-4 text-gray-500">Failed to load collections.</p>
+            <p className="body-copy-muted mb-4">Failed to load collections.</p>
             <button
               type="button"
               onClick={() => void collectionsHookResult.refetch()}
-              className="button_base inline-flex min-h-11 items-center gap-2 rounded-xl px-4 py-2"
+              className="app-button-action py-2"
             >
               <RefreshCw className="h-4 w-4" />
               Try Again
@@ -398,13 +398,13 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
           !collectionsHookResult.isError &&
           collections.length === 0 && (
             <div className="col-span-full flex flex-col items-center justify-center py-20">
-              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-neutral-100 text-neutral-500">
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-card bg-surface-subtle text-text-muted">
                 <Folder aria-hidden="true" className="h-8 w-8" />
               </span>
-              <p className="font-bebas text-lg font-semibold tracking-wider text-neutral-800">
+              <p className="font-display text-body-lg font-semibold tracking-wider text-text-primary">
                 No collections yet
               </p>
-              <p className="font-grotesk mt-1 max-w-xs text-center text-sm leading-6 text-neutral-500">
+              <p className="body-copy-muted mt-1 max-w-xs text-center leading-6">
                 Collections created by this artist will appear here.
               </p>
             </div>
@@ -426,16 +426,16 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
             >
               <Link
                 href={`/collections/${collection.id}`}
-                className="group block overflow-hidden rounded-xl border border-neutral-200 bg-neutral-100 transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                className="group block overflow-hidden rounded-card border border-border-subtle bg-surface-subtle transition duration-300 hover:-translate-y-1 hover:shadow-card"
               >
-                <div className="flex aspect-[4/3] items-center justify-center bg-neutral-200 text-neutral-400 transition group-hover:bg-neutral-300">
+                <div className="flex aspect-[4/3] items-center justify-center bg-border-subtle text-text-muted transition group-hover:bg-border-strong">
                   <Folder className="h-20 w-20" strokeWidth={1.1} />
                 </div>
-                <div className="p-4">
-                  <h3 className="font-helvetica font-semibold text-neutral-900 capitalize">
+                <div className="p-card">
+                  <h3 className="font-heading text-body-lg font-semibold text-text-primary capitalize">
                     {collection.title}
                   </h3>
-                  <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-neutral-500">
+                  <div className="font-body mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-caption text-text-muted">
                     <span className="font-grotesk inline-flex items-center gap-1 capitalize">
                       <ImageIcon className="h-3.5 w-3.5" />
                       {collection.assetCount ?? 0} assets
@@ -461,7 +461,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                       current === collection.id ? null : collection.id,
                     );
                   }}
-                  className="flex h-7 w-7 items-center justify-center rounded-full border border-white bg-neutral-500 text-white shadow backdrop-blur transition"
+                  className="flex h-7 w-7 items-center justify-center rounded-full border border-border-inverse bg-surface-inverse/60 text-text-inverse shadow backdrop-blur transition"
                 >
                   <MoreHorizontal className="h-5 w-5" />
                 </button>
@@ -472,7 +472,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: 6, scale: 0.98 }}
                       transition={{ duration: 0.16, ease: "easeOut" }}
-                      className="absolute top-12 right-0 min-w-40 rounded-xl border border-neutral-200 bg-neutral-50 p-1.5 shadow-xl"
+                      className="absolute top-12 right-0 min-w-40 rounded-card border border-border-subtle bg-surface-raised p-1.5 shadow-floating"
                     >
                       {canManageCollectionLinks && (
                         <button
@@ -481,10 +481,10 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                             setOpenCollectionMenu(null);
                             setLinkDialogCollectionId(collection.id);
                           }}
-                          className="font-grotesk flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-xs font-medium text-neutral-500 transition hover:bg-neutral-100 sm:text-sm"
+                          className="font-body flex min-h-10 w-full items-center gap-2 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary transition hover:bg-surface-subtle"
                         >
                           <Share2 className="h-4 w-4" />
-                          <span className="text-black">Manage link</span>
+                          <span className="text-text-primary">Manage link</span>
                         </button>
                       )}
                       <button
@@ -506,7 +506,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                             },
                           );
                         }}
-                        className="flex min-h-10 w-full items-center gap-2 rounded-lg px-3 text-left text-xs text-red-600 transition hover:bg-red-50 disabled:opacity-60 sm:text-sm"
+                        className="flex min-h-10 w-full items-center gap-2 rounded-control px-3 text-left text-body-sm text-status-danger transition hover:bg-status-danger/10 disabled:opacity-60"
                       >
                         <Trash2 className="h-4 w-4" />
                         {deleteCollection.isPending &&
@@ -520,7 +520,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 </AnimatePresence>
               </div>
               {deleteErrorId === collection.id && (
-                <p role="alert" className="mt-2 text-sm text-red-600">
+                <p role="alert" className="font-body mt-2 text-body-sm text-status-danger">
                   Could not delete this collection. Please try again.
                 </p>
               )}
@@ -557,7 +557,7 @@ const ArtistProfileGrid = ({ user }: ArtistProfileGridProps) => {
                 ? "Upload an artwork"
                 : "Create a collection"
             }
-            className="fixed right-6 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-[120] flex h-14 w-14 items-center justify-center rounded-full bg-[#1E3A8A] text-white shadow-xl transition hover:scale-105 focus-visible:ring-4 focus-visible:ring-indigo-300 focus-visible:outline-none"
+            className="fixed right-6 bottom-[calc(1.5rem+env(safe-area-inset-bottom))] z-[120] flex h-14 w-14 items-center justify-center rounded-full bg-action-surface text-white shadow-floating transition hover:scale-105 hover:bg-action-surface-hover focus-visible:ring-4 focus-visible:ring-action focus-visible:outline-none"
           >
             <Plus className="h-7 w-7" aria-hidden="true" />
           </Link>,

@@ -9,14 +9,14 @@ import Image from "next/image";
 const Intro = () => {
   const { ref, isVisible } = useIsVisible();
   return (
-    <div className="z-50 flex w-full flex-col px-6 py-12">
+    <div className="page-container section-spacing-compact z-50 flex w-full flex-col">
       <div className="flex w-full flex-col gap-5 lg:flex-row-reverse lg:items-center lg:justify-between">
         <TitleText textStyles={`w-full max-w-prose`}>
-          <h3 className="font-helvetica text-2xl font-black text-neutral-400 capitalize md:text-3xl">
-            the <span className="text-neutral-950">all-in-one</span> platform to{" "}
-            <span className="text-neutral-950"> create, earn </span> and{" "}
-            <span className="text-neutral-950">grow</span>
-          </h3>
+          <h2 className="font-heading text-heading-2 font-black text-text-secondary capitalize">
+            the <span className="text-text-primary">all-in-one</span> platform to{" "}
+            <span className="text-text-primary"> create, earn </span> and{" "}
+            <span className="text-text-primary">grow</span>
+          </h2>
           <p className="about_content_text mt-4">
             We are the ultimate partner app for creators worldwide. Our mission
             is to empower artists by giving them everything they need in one

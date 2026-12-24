@@ -8,16 +8,16 @@ const ArtTagsFilter = ({ tags }: ArtTagsFilterProps) => {
   return (
     <section
       aria-label="Artwork tags"
-      className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5"
+      className="app-card"
     >
-      <h2 className="font-grotesk mb-3 text-xs font-semibold tracking-[0.16em] text-neutral-400 uppercase">
+      <h2 className="font-body mb-3 text-caption font-semibold tracking-[0.16em] text-text-muted uppercase">
         Tags
       </h2>
       <div className="flex flex-wrap gap-2">
         {tags.map((tag, index) => (
           <span
             key={`${tag}-${index}`}
-            className="font-bebas inline-flex min-h-8 items-center rounded-full border border-indigo-100 bg-indigo-50 px-3 text-xs tracking-wider text-[#1E3A8A] uppercase"
+            className="font-display inline-flex min-h-8 items-center rounded-pill border border-action-soft-border bg-action-soft px-3 text-body-sm tracking-wider text-action-soft-foreground uppercase"
           >
             {tag}
           </span>

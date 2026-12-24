@@ -24,16 +24,16 @@ const ArtistAudienceStats: React.FC<IArtistAudienceStats> = ({
               animationDelay: `${index * 100}ms`,
             }}
           >
-            <h4 className="font-grotesk text-[20px] font-semibold text-neutral-800 capitalize md:text-[32px]">
+            <h4 className="font-heading text-stat font-semibold text-text-primary capitalize">
               {metric.value}
             </h4>
-            <p className="font-grotesk text-sm font-light text-[#666666] capitalize sm:text-[16px]">
+            <p className="font-body text-body-sm font-light text-text-secondary capitalize sm:text-body">
               {metric.context}
             </p>
-            <hr className="mt-7 hidden w-full border-t border-neutral-200 md:block" />
+            <hr className="mt-7 hidden w-full border-t border-border-subtle md:block" />
           </div>
         ))}
-        <hr className="mt-7 block w-full border-t border-neutral-200 md:hidden" />
+        <hr className="mt-7 block w-full border-t border-border-subtle md:hidden" />
       </div>
     </div>
   );

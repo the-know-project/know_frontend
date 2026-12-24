@@ -12,11 +12,11 @@ interface SimpleAuthBoundaryProps {
 }
 
 const DefaultAuthFallback: React.FC = () => (
-  <div className="flex min-h-screen items-center justify-center bg-gray-50">
+  <div className="flex min-h-screen items-center justify-center bg-surface-subtle">
     <div className="text-center">
       <div className="mb-4">
         <svg
-          className="mx-auto h-12 w-12 text-gray-400"
+          className="mx-auto h-12 w-12 text-text-muted"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -29,13 +29,13 @@ const DefaultAuthFallback: React.FC = () => (
           />
         </svg>
       </div>
-      <h2 className="mb-2 text-lg font-semibold text-gray-900">
+      <h2 className="mb-2 font-heading text-heading-4 font-semibold text-text-primary">
         Session Expired
       </h2>
-      <p className="mb-4 text-sm text-gray-600">
+      <p className="body-copy-muted mb-4">
         Your session has expired. Redirecting to login...
       </p>
-      <div className="mx-auto h-4 w-4 animate-spin rounded-full border-2 border-gray-300 border-t-blue-600"></div>
+      <div className="mx-auto h-4 w-4 animate-spin rounded-full border-2 border-border-subtle border-t-action-strong"></div>
     </div>
   </div>
 );

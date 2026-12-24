@@ -62,7 +62,7 @@ export const PostPerformanceDashboard = () => {
           {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
-              className="h-24 animate-pulse rounded-2xl bg-neutral-100"
+              className="h-24 animate-pulse rounded-card bg-surface-subtle"
             />
           ))}
         </div>
@@ -70,7 +70,7 @@ export const PostPerformanceDashboard = () => {
           {Array.from({ length: 3 }).map((_, index) => (
             <div
               key={index}
-              className="h-20 animate-pulse rounded-2xl bg-neutral-100"
+              className="h-20 animate-pulse rounded-card bg-surface-subtle"
             />
           ))}
         </div>
@@ -80,17 +80,17 @@ export const PostPerformanceDashboard = () => {
 
   if (error) {
     return (
-      <div className="flex flex-col items-start gap-3 rounded-2xl border border-red-200 bg-red-50 p-5 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col items-start gap-3 rounded-card border border-status-danger/30 bg-status-danger/10 p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h3 className="font-helvetica font-bold text-red-900">
+          <h3 className="font-heading text-heading-4 font-bold text-status-danger">
             Performance data could not load
           </h3>
-          <p className="font-grotesk mt-1 text-sm text-red-700">{error}</p>
+          <p className="font-body mt-1 text-body-sm text-status-danger">{error}</p>
         </div>
         <button
           type="button"
           onClick={() => void refetch()}
-          className="font-grotesk inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-red-200 bg-white px-4 text-sm font-semibold text-red-800 transition hover:bg-red-100"
+          className="font-body inline-flex min-h-11 items-center justify-center gap-2 rounded-control border border-status-danger/30 bg-surface-raised px-4 text-body-sm font-semibold text-status-danger transition hover:bg-status-danger/10"
         >
           <RefreshCw className="h-4 w-4" />
           Try again
@@ -101,14 +101,14 @@ export const PostPerformanceDashboard = () => {
 
   if (isEmpty) {
     return (
-      <div className="flex min-h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-neutral-50 px-5 py-10 text-center sm:min-h-72">
-        <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-neutral-500 shadow-sm ring-1 ring-neutral-200">
+      <div className="flex min-h-64 flex-col items-center justify-center rounded-card border border-dashed border-border-strong bg-surface-subtle px-5 py-10 text-center sm:min-h-72">
+        <div className="flex h-14 w-14 items-center justify-center rounded-card bg-surface-raised text-text-muted shadow-sm ring-1 ring-border-subtle">
           <PackageOpen className="h-7 w-7" />
         </div>
-        <h3 className="font-helvetica mt-4 text-lg font-bold text-neutral-900">
+        <h3 className="font-heading text-heading-4 mt-4 font-bold text-text-primary">
           Your post insights will show up here
         </h3>
-        <p className="font-grotesk mt-1 max-w-sm text-sm leading-6 text-neutral-500">
+        <p className="body-copy-muted mt-1 max-w-sm leading-6">
           Publish artwork to see its orders and comments together in one place.
         </p>
       </div>
@@ -123,21 +123,21 @@ export const PostPerformanceDashboard = () => {
       value: totalItems || posts.length,
       detail: "published",
       icon: ImageIcon,
-      color: "bg-orange-50 text-orange-700",
+      color: "bg-brand-soft text-brand-soft-foreground",
     },
     {
       label: "Orders",
       value: totalOrders,
       detail: "on loaded posts",
       icon: ShoppingCart,
-      color: "bg-emerald-50 text-emerald-700",
+      color: "bg-status-success/10 text-status-success",
     },
     {
       label: "Comments",
       value: totalComments,
       detail: "on loaded posts",
       icon: MessageCircle,
-      color: "bg-violet-50 text-violet-700",
+      color: "bg-action-soft text-action-soft-foreground",
     },
   ];
 
@@ -147,22 +147,22 @@ export const PostPerformanceDashboard = () => {
         {summary.map(({ label, value, detail, icon: Icon, color }) => (
           <article
             key={label}
-            className="min-w-0 rounded-2xl border border-neutral-200 bg-white p-3 shadow-sm sm:p-4"
+            className="app-card min-w-0"
           >
             <div className="flex items-center gap-2">
               <span
-                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${color}`}
+                className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-control ${color}`}
               >
                 <Icon className="h-4 w-4" />
               </span>
-              <span className="font-grotesk truncate text-[11px] font-medium text-neutral-600 sm:text-sm">
+              <span className="font-body truncate text-caption font-medium text-text-secondary sm:text-body-sm">
                 {label}
               </span>
             </div>
-            <p className="font-helvetica mt-3 text-xl font-bold text-neutral-950 tabular-nums sm:text-2xl">
+            <p className="font-heading mt-3 text-heading-4 font-bold text-text-primary tabular-nums sm:text-heading-3">
               {numberFormatter.format(value)}
             </p>
-            <p className="font-grotesk mt-0.5 text-[10px] leading-4 text-neutral-500 sm:text-[11px]">
+            <p className="font-body mt-0.5 text-caption leading-4 text-text-muted">
               {detail}
             </p>
           </article>
@@ -171,24 +171,24 @@ export const PostPerformanceDashboard = () => {
 
       <div className="flex items-center justify-between gap-3 px-1">
         <div>
-          <h3 className="font-helvetica text-base font-bold text-neutral-900 sm:text-lg">
+          <h3 className="font-heading text-body font-bold text-text-primary sm:text-body-lg">
             Artwork performance
           </h3>
-          <p className="font-grotesk mt-1 text-xs text-neutral-500 sm:text-sm">
+          <p className="body-copy-muted mt-1">
             Orders and comments for each post
           </p>
         </div>
-        <span className="font-grotesk shrink-0 rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-600">
+        <span className="font-body shrink-0 rounded-pill bg-surface-subtle px-3 py-1.5 text-caption font-medium text-text-secondary">
           {numberFormatter.format(posts.length)} of{" "}
           {numberFormatter.format(totalItems || posts.length)}
         </span>
       </div>
 
-      <div className="hidden overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm lg:block">
+      <div className="hidden overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card lg:block">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[680px] border-collapse text-left">
-            <thead className="bg-neutral-50">
-              <tr className="font-grotesk border-b border-neutral-200 text-xs font-semibold tracking-wide text-neutral-500 uppercase">
+            <thead className="bg-surface-subtle">
+              <tr className="font-body border-b border-border-subtle text-caption font-semibold tracking-wide text-text-muted uppercase">
                 <th scope="col" className="px-5 py-3 font-semibold">
                   Artwork
                 </th>
@@ -203,15 +203,15 @@ export const PostPerformanceDashboard = () => {
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-neutral-100">
+            <tbody className="divide-y divide-border-subtle">
               {posts.map((post) => (
                 <tr
                   key={post.fileId}
-                  className="transition-colors hover:bg-neutral-50"
+                  className="transition-colors hover:bg-surface-subtle"
                 >
                   <td className="px-5 py-3.5">
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5">
+                      <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-control bg-surface-subtle ring-1 ring-border-subtle">
                         <Image
                           src={post.url}
                           alt={post.title}
@@ -220,18 +220,18 @@ export const PostPerformanceDashboard = () => {
                           className="object-cover"
                         />
                       </div>
-                      <p className="font-helvetica max-w-[340px] truncate text-sm font-semibold text-neutral-800">
+                      <p className="font-heading max-w-[340px] truncate text-body-sm font-semibold text-text-primary">
                         {post.title}
                       </p>
                     </div>
                   </td>
-                  <td className="font-grotesk px-4 py-3.5 text-center text-sm font-semibold text-neutral-800 tabular-nums">
+                  <td className="font-body px-4 py-3.5 text-center text-body-sm font-semibold text-text-primary tabular-nums">
                     {numberFormatter.format(post.ordersCount)}
                   </td>
-                  <td className="font-grotesk px-4 py-3.5 text-center text-sm font-semibold text-neutral-800 tabular-nums">
+                  <td className="font-body px-4 py-3.5 text-center text-body-sm font-semibold text-text-primary tabular-nums">
                     {numberFormatter.format(post.commentCount)}
                   </td>
-                  <td className="font-grotesk px-5 py-3.5 text-sm text-neutral-500">
+                  <td className="font-body px-5 py-3.5 text-body-sm text-text-muted">
                     {formatPostDate(post.createdAt)}
                   </td>
                 </tr>
@@ -245,10 +245,10 @@ export const PostPerformanceDashboard = () => {
         {posts.map((post) => (
           <article
             key={post.fileId}
-            className="rounded-2xl border border-neutral-200 bg-white p-3.5 shadow-sm transition-shadow hover:shadow-md sm:p-4"
+            className="app-card transition-shadow hover:shadow-card"
           >
             <div className="flex gap-3 sm:gap-4">
-              <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-xl bg-neutral-100 ring-1 ring-black/5 sm:h-20 sm:w-20">
+              <div className="relative h-[76px] w-[76px] shrink-0 overflow-hidden rounded-control bg-surface-subtle ring-1 ring-border-subtle sm:h-20 sm:w-20">
                 <Image
                   src={post.url}
                   alt={post.title}
@@ -258,22 +258,22 @@ export const PostPerformanceDashboard = () => {
                 />
               </div>
               <div className="flex min-w-0 flex-1 flex-col justify-between gap-3">
-                <h4 className="font-helvetica line-clamp-2 text-sm leading-5 font-semibold text-neutral-900 sm:text-base">
+                <h4 className="font-heading line-clamp-2 text-body-sm leading-5 font-semibold text-text-primary sm:text-body">
                   {post.title}
                 </h4>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-grotesk inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-emerald-50 px-2.5 text-xs font-medium text-emerald-800">
+                  <span className="font-body inline-flex min-h-8 items-center gap-1.5 rounded-control bg-status-success/10 px-2.5 text-caption font-medium text-status-success">
                     <ShoppingCart className="h-3.5 w-3.5" />
                     {numberFormatter.format(post.ordersCount)} orders
                   </span>
-                  <span className="font-grotesk inline-flex min-h-8 items-center gap-1.5 rounded-lg bg-violet-50 px-2.5 text-xs font-medium text-violet-800">
+                  <span className="font-body inline-flex min-h-8 items-center gap-1.5 rounded-control bg-action-soft px-2.5 text-caption font-medium text-action-soft-foreground">
                     <MessageCircle className="h-3.5 w-3.5" />
                     {numberFormatter.format(post.commentCount)} comments
                   </span>
                 </div>
               </div>
             </div>
-            <div className="font-grotesk mt-3 flex items-center gap-1.5 border-t border-neutral-100 pt-3 text-xs text-neutral-500">
+            <div className="font-body mt-3 flex items-center gap-1.5 border-t border-border-subtle pt-3 text-caption text-text-muted">
               <CalendarDays className="h-3.5 w-3.5" />
               Published {formatPostDate(post.createdAt)}
             </div>
@@ -287,16 +287,16 @@ export const PostPerformanceDashboard = () => {
 
       {isLoadingMore && (
         <div
-          className="font-grotesk flex items-center justify-center gap-2 py-4 text-sm text-neutral-500"
+          className="font-body flex items-center justify-center gap-2 py-4 text-body-sm text-text-muted"
           role="status"
         >
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-orange-500/30 border-t-orange-500" />
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-brand/30 border-t-brand" />
           Loading more posts…
         </div>
       )}
 
       {!hasNextPage && posts.length > 0 && (
-        <p className="font-grotesk border-t border-neutral-200 pt-4 text-center text-xs text-neutral-500">
+        <p className="font-body border-t border-border-subtle pt-4 text-center text-caption text-text-muted">
           You’re all caught up
         </p>
       )}

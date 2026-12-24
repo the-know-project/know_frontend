@@ -58,14 +58,14 @@ const TagPickerForm: React.FC<TagPickerFormProps> = ({ onSaveDraft }) => {
             type="text"
             aria-label="Add a tag"
             placeholder="Type a keyword"
-            className="placeholder:font-grotesk font-grotesk min-h-11 min-w-0 flex-1 rounded-xl border-neutral-200 bg-white text-sm text-neutral-700 placeholder:text-neutral-500 focus-visible:border-indigo-400 focus-visible:ring-2 focus-visible:ring-indigo-100"
+            className="placeholder:font-body font-body min-h-11 min-w-0 flex-1 rounded-control border-border-subtle bg-surface-raised text-body-sm text-text-primary placeholder:text-text-muted focus-visible:border-action focus-visible:ring-2 focus-visible:ring-action/20"
             value={inputValue}
             onChange={handleInputChange}
           />
           <button
             type="submit"
             disabled={!inputValue.trim()}
-            className="font-bebas min-h-11 rounded-xl bg-[#1E3A8A] px-4 text-sm tracking-wider text-white transition hover:scale-105 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+            className="font-display min-h-11 rounded-control bg-action-surface px-4 text-body-sm tracking-wider text-white transition hover:scale-105 hover:bg-action-surface-hover active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Add
           </button>
@@ -77,7 +77,7 @@ const TagPickerForm: React.FC<TagPickerFormProps> = ({ onSaveDraft }) => {
             {uploadData.tags.map((tag, index) => (
               <div
                 key={index}
-                className={`font-bebas flex min-h-9 transform items-center gap-2 rounded-full border border-neutral-200 bg-neutral-100 px-3 py-1 text-xs font-medium tracking-wider text-neutral-700 capitalize transition-all duration-500 ${
+                className={`font-display flex min-h-9 transform items-center gap-2 rounded-pill border border-border-subtle bg-surface-subtle px-3 py-1 text-body-sm font-medium tracking-wider text-text-secondary capitalize transition-all duration-500 ${
                   animatingTag === tag
                     ? "scale-110 animate-pulse shadow-lg"
                     : "scale-100 hover:scale-105"
@@ -85,7 +85,7 @@ const TagPickerForm: React.FC<TagPickerFormProps> = ({ onSaveDraft }) => {
               >
                 <span className="inline-flex items-center gap-1">
                   <Tag
-                    className="h-4 w-4 text-neutral-700"
+                    className="h-4 w-4 text-text-secondary"
                     aria-hidden="true"
                   />
                   {tag}
@@ -94,9 +94,9 @@ const TagPickerForm: React.FC<TagPickerFormProps> = ({ onSaveDraft }) => {
                   type="button"
                   onClick={() => handleRemoveTag(tag)}
                   aria-label={`Remove ${tag} tag`}
-                  className="rounded-full p-1 text-neutral-500 transition-colors hover:bg-neutral-200 hover:text-neutral-900"
+                  className="rounded-full p-1 text-text-muted transition-colors hover:bg-border-subtle hover:text-text-primary"
                 >
-                  <IconX className="h-4 w-4 text-neutral-700" />
+                  <IconX className="h-4 w-4 text-text-secondary" />
                 </button>
               </div>
             ))}
@@ -104,7 +104,7 @@ const TagPickerForm: React.FC<TagPickerFormProps> = ({ onSaveDraft }) => {
         )}
 
         {/* Tag Count */}
-        <div className="font-bebas text-xs text-neutral-800">
+        <div className="font-display text-caption text-text-primary">
           {uploadData.tags.length} tag{uploadData.tags.length !== 1 ? "s" : ""}{" "}
           added
         </div>

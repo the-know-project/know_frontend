@@ -12,7 +12,7 @@ const Layout: React.FC<ILayout> = ({ children }) => {
         <ExploreNav toggleShareButton={false} />
       </div>
 
-      <div className="mt-[80px] flex w-full gap-[50px]">
+      <div className="mt-section flex w-full gap-section-compact">
         <div className="lg:flex-start hidden lg:flex lg:flex-col">
           <Sidebar />
         </div>

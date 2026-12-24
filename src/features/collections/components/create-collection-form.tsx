@@ -64,11 +64,11 @@ export default function CreateCollectionForm() {
     if (!title.trim()) return;
     const toastId = toast.loading(`Creating collection: ${title.trim()}`, {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -94,11 +94,11 @@ export default function CreateCollectionForm() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       if (result.data?.id) router.replace(`/collections/${result.data.id}`);
@@ -116,11 +116,11 @@ export default function CreateCollectionForm() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -133,12 +133,12 @@ export default function CreateCollectionForm() {
   };
 
   return (
-    <main className="min-h-screen bg-neutral-50 px-4 py-10 sm:px-8">
+    <main className="min-h-screen bg-surface-subtle px-page-gutter py-section-compact">
       <form
         onSubmit={create}
-        className="mx-auto max-w-3xl overflow-hidden rounded-2xl border bg-white shadow-sm"
+        className="mx-auto max-w-3xl overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-card"
       >
-        <div className="relative h-44 bg-neutral-200 sm:h-56">
+        <div className="relative h-44 bg-border-subtle sm:h-56">
           <input
             ref={bannerInput}
             type="file"
@@ -172,7 +172,7 @@ export default function CreateCollectionForm() {
               {bannerPreview ? "Change banner" : "Add banner"}
             </span>
           </button>
-          <div className="absolute -bottom-12 left-5 z-20 flex h-24 w-24 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-neutral-300 shadow-sm sm:left-8">
+          <div className="absolute -bottom-12 left-5 z-20 flex h-24 w-24 items-center justify-center overflow-hidden rounded-card border-4 border-white bg-border-strong shadow-sm sm:left-8">
             {profilePreview ? (
               <Image
                 src={profilePreview}
@@ -182,7 +182,7 @@ export default function CreateCollectionForm() {
                 className="object-cover"
               />
             ) : (
-              <span className="text-xs text-neutral-500">Profile</span>
+              <span className="text-caption text-text-muted">Profile</span>
             )}
             <input
               ref={profileInput}
@@ -203,8 +203,8 @@ export default function CreateCollectionForm() {
             </button>
           </div>
           {bannerPreview && (
-            <div className="absolute right-3 bottom-3 left-34 z-20 grid grid-cols-2 gap-3 rounded-lg bg-white/90 p-3 shadow-sm backdrop-blur-sm">
-              <label className="font-grotesk text-xs text-nowrap text-neutral-700 uppercase">
+            <div className="absolute right-3 bottom-3 left-34 z-20 grid grid-cols-2 gap-3 rounded-control bg-surface-raised/90 p-3 shadow-card backdrop-blur-sm">
+              <label className="font-body text-caption text-nowrap text-text-secondary uppercase">
                 Horizontal: {bannerPositionX}%
                 <input
                   type="range"
@@ -215,12 +215,12 @@ export default function CreateCollectionForm() {
                     setBannerPositionX(Number(event.target.value))
                   }
                   style={{
-                    background: `linear-gradient(to right, #1E3A8A ${bannerPositionX}%, #d1d5db ${bannerPositionX}%)`,
+                    background: `linear-gradient(to right, var(--action-surface) ${bannerPositionX}%, var(--border-strong) ${bannerPositionX}%)`,
                   }}
                   className="ios-range-slider mt-2 block w-full"
                 />
               </label>
-              <label className="font-grotesk text-xs text-neutral-700 uppercase">
+              <label className="font-body text-caption text-text-secondary uppercase">
                 Vertical: {bannerPositionY}%
                 <input
                   type="range"
@@ -231,7 +231,7 @@ export default function CreateCollectionForm() {
                     setBannerPositionY(Number(event.target.value))
                   }
                   style={{
-                    background: `linear-gradient(to right, #1E3A8A ${bannerPositionY}%, #d1d5db ${bannerPositionY}%)`,
+                    background: `linear-gradient(to right, var(--action-surface) ${bannerPositionY}%, var(--border-strong) ${bannerPositionY}%)`,
                   }}
                   className="ios-range-slider mt-2 block w-full"
                 />
@@ -240,17 +240,17 @@ export default function CreateCollectionForm() {
           )}
         </div>
         <div className="p-5 pt-16 sm:p-8 sm:pt-20">
-          <p className="font-grotesk text-sm font-light text-neutral-500">
+          <p className="font-body text-body-sm font-light text-text-muted">
             New collection
           </p>
-          <h1 className="font-helvetica mt-1 text-2xl">
+          <h1 className="font-heading text-heading-3 mt-1 text-text-primary">
             Create your collection
           </h1>
-          <p className="font-grotesk mt-2 text-sm font-light text-neutral-500">
+          <p className="body-copy-muted mt-2">
             Add a title and details. You can add artworks after creating it.
           </p>
           <div className="mt-6 space-y-4">
-            <label className="font-grotesk block text-sm font-medium tracking-wide text-neutral-600 capitalize">
+            <label className="font-body block text-body-sm font-medium tracking-wide text-text-secondary capitalize">
               Collection name
               <input
                 required
@@ -259,10 +259,10 @@ export default function CreateCollectionForm() {
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
                 placeholder="Untitled collection"
-                className="font-helvetica mt-1 w-full rounded-lg border p-3 text-base text-neutral-500 capitalize"
+                className="app-form-control mt-1 capitalize"
               />
             </label>
-            <label className="font-grotesk block text-sm font-medium text-neutral-600">
+            <label className="font-body block text-body-sm font-medium text-text-secondary">
               Description
               <textarea
                 maxLength={1500}
@@ -270,7 +270,7 @@ export default function CreateCollectionForm() {
                 value={description}
                 onChange={(event) => setDescription(event.target.value)}
                 placeholder="What brings these artworks together?"
-                className="font-grotesk mt-1 w-full rounded-lg border p-3 font-light text-neutral-600"
+                className="app-form-control app-form-control-compact mt-1 min-h-28 resize-y font-light"
               />
             </label>
             <section aria-label="Collection tags" className="space-y-3">
@@ -286,13 +286,13 @@ export default function CreateCollectionForm() {
                     }
                   }}
                   placeholder="Add a tag"
-                  className="font-grotesk min-h-11 min-w-0 flex-1 rounded-lg border p-3 text-sm font-light text-neutral-600"
+                  className="app-form-control min-w-0 flex-1 font-light"
                 />
                 <button
                   type="button"
                   onClick={addTag}
                   disabled={!tagInput.trim()}
-                  className="font-bebas rounded-lg bg-[#1E3A8A] px-4 text-sm tracking-wider text-white disabled:opacity-50"
+                  className="app-button-action py-2 disabled:opacity-50"
                 >
                   Add
                 </button>
@@ -310,10 +310,10 @@ export default function CreateCollectionForm() {
                         delay: Math.min(index, 8) * 0.12,
                         ease: "easeOut",
                       }}
-                      className="font-bebas inline-flex min-h-9 items-center gap-2 rounded-full border bg-neutral-100 px-3 py-1 text-xs tracking-wider capitalize"
+                      className="font-display inline-flex min-h-9 items-center gap-2 rounded-pill border border-border-subtle bg-surface-subtle px-3 py-1 text-body-sm tracking-wider text-text-secondary capitalize"
                     >
                       <Tag
-                        className="h-4 w-4 text-neutral-500"
+                        className="h-4 w-4 text-text-muted"
                         aria-hidden="true"
                       />
                       {tag}
@@ -325,7 +325,7 @@ export default function CreateCollectionForm() {
                             current.filter((item) => item !== tag),
                           )
                         }
-                        className="font-bebas rounded-full p-1 tracking-wider text-neutral-600 hover:bg-neutral-200"
+                        className="font-display rounded-full p-1 tracking-wider text-text-secondary hover:bg-border-subtle"
                       >
                         <X className="h-3 w-3" aria-hidden="true" />
                       </button>
@@ -335,7 +335,7 @@ export default function CreateCollectionForm() {
               )}
             </section>
             <div className="grid gap-4 sm:grid-cols-2">
-              <label className="font-grotesk block text-sm font-medium text-neutral-600 capitalize">
+              <label className="font-body block text-body-sm font-medium text-text-secondary capitalize">
                 Collection price
                 <input
                   type="number"
@@ -343,17 +343,17 @@ export default function CreateCollectionForm() {
                   step="0.01"
                   value={price}
                   onChange={(event) => setPrice(event.target.value)}
-                  className="font-grotesk mt-1 w-full rounded-lg border p-3 font-light text-neutral-600"
+                  className="app-form-control mt-1 font-light"
                 />
               </label>
-              <label className="font-grotesk block text-sm font-medium text-neutral-600 capitalize">
+              <label className="font-body block text-body-sm font-medium text-text-secondary capitalize">
                 Currency
                 <select
                   value={currency}
                   onChange={(event) =>
                     setCurrency(event.target.value as FiatCurrency)
                   }
-                  className="font-grotesk mt-1 w-full rounded-lg border p-3 font-light text-neutral-600"
+                  className="app-form-control mt-1 font-light"
                 >
                   <option value="NGN">NGN</option>
                   <option value="USD">USD</option>
@@ -363,14 +363,14 @@ export default function CreateCollectionForm() {
             </div>
           </div>
           {createCollection.isError && (
-            <p role="alert" className="mt-4 text-sm text-red-600">
+            <p role="alert" className="font-body mt-4 text-body-sm text-status-danger">
               Could not create the collection. Please try again.
             </p>
           )}
           {!createCollection.isError &&
             createCollection.isSuccess &&
             !createCollection.data.data?.id && (
-              <p role="alert" className="mt-4 text-sm text-red-600">
+              <p role="alert" className="font-body mt-4 text-body-sm text-status-danger">
                 Collection created, but the collection page could not be opened.
               </p>
             )}
@@ -378,14 +378,14 @@ export default function CreateCollectionForm() {
             <button
               type="button"
               onClick={() => router.back()}
-              className="font-bebas rounded-xl border px-5 py-2.5 text-sm tracking-wider"
+              className="font-display rounded-control border border-border-subtle px-5 py-2.5 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={createCollection.isPending || !title.trim()}
-              className="font-bebas rounded-xl bg-[#1E3A8A] px-5 py-2.5 text-sm font-medium tracking-wider text-white disabled:opacity-60"
+              className="app-button-action py-2.5 disabled:opacity-60"
             >
               {createCollection.isPending ? "Creating…" : "Create collection"}
             </button>

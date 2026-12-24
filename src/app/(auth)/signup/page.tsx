@@ -16,11 +16,11 @@ const SignUp = () => {
             height={60}
             quality={100}
           />
-          <p className="font-grotesk text-sm font-medium text-neutral-600">
+          <p className="font-body text-body-sm font-medium text-text-secondary">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-700 hover:underline"
+              className="font-semibold text-action-strong transition-colors hover:text-action-hover hover:underline"
             >
               Log In
             </Link>
@@ -29,7 +29,7 @@ const SignUp = () => {
 
         <div className="mt-5 flex w-full flex-col">
           <TitleText textStyles={`w-full`}>
-            <h1 className="title_text">Sign Up</h1>
+            <h1 className="heading-2">Sign Up</h1>
           </TitleText>
           <div className="motion-preset-expand motion-duration-700 mt-10 flex max-w-full flex-col">
             <SignupForm />

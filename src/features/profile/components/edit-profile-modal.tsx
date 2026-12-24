@@ -69,16 +69,16 @@ const EditProfileModal: React.FC<IEditProfileModal> = ({ userId }) => {
             className="relative z-10 flex w-full items-center justify-center p-4"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative h-[90vh] w-full max-w-7xl overflow-hidden rounded-2xl bg-white shadow-2xl">
+            <div className="relative h-[90vh] w-full max-w-7xl overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating">
               {/* Close Button */}
 
               {/* Content */}
               <div className="h-full overflow-y-auto">
                 <button
                   onClick={handleClose}
-                  className="absolute top-2 right-4 z-10 rounded-full bg-gray-100 p-2 transition-colors hover:bg-gray-200"
+                  className="absolute top-2 right-4 z-10 rounded-full bg-surface-subtle p-2 transition-colors hover:bg-border-subtle"
                 >
-                  <IconX size={24} className="text-red-500" />
+                  <IconX size={24} className="text-text-secondary" />
                 </button>
                 <EditProfileForm
                   firstName={userResponse?.data.firstName}

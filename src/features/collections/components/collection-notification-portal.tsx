@@ -175,11 +175,11 @@ export default function CollectionNotificationPortal({
             updatePanelPosition();
             setIsOpen((open) => !open);
           }}
-          className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none"
+          className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-border-subtle bg-surface-raised text-text-secondary transition hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none"
         >
           <Bell className="h-4 w-4" aria-hidden="true" />
           {canShowCount && (
-            <span className="font-grotesk absolute -top-1 -right-1 min-w-5 rounded-full bg-[#1E3A8A] px-1 text-center text-[10px] leading-5 text-white">
+            <span className="font-body absolute -top-1 -right-1 min-w-5 rounded-full bg-action-surface px-1 text-center text-caption leading-5 text-white">
               {countQuery.data?.data.count ?? 0}
             </span>
           )}
@@ -191,14 +191,14 @@ export default function CollectionNotificationPortal({
             role="status"
             aria-label="Collection alert subscribers"
             style={panelPosition}
-            className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl"
+            className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-panel border border-border-subtle bg-surface-raised p-card text-left shadow-floating"
             initial={{ opacity: 0, y: 8, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
           >
             <p
-              className="font-grotesk text-sm whitespace-nowrap text-neutral-700"
+              className="font-body text-body-sm whitespace-nowrap text-text-secondary"
               aria-live="polite"
             >
               {countQuery.isPending
@@ -224,11 +224,11 @@ export default function CollectionNotificationPortal({
           updatePanelPosition();
           setIsOpen((open) => !open);
         }}
-        className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-700 transition hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none"
+        className="relative inline-flex min-h-10 min-w-10 items-center justify-center rounded-full border border-border-subtle bg-surface-raised text-text-secondary transition hover:bg-surface-subtle focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none"
       >
         <Bell className="h-4 w-4" aria-hidden="true" />
         {canShowCount && (
-          <span className="font-grotesk absolute -top-1 -right-1 min-w-5 rounded-full bg-[#1E3A8A] px-1 text-center text-[10px] leading-5 text-white">
+          <span className="font-body absolute -top-1 -right-1 min-w-5 rounded-full bg-action-surface px-1 text-center text-caption leading-5 text-white">
             {countQuery.data?.data.count ?? 0}
           </span>
         )}
@@ -241,7 +241,7 @@ export default function CollectionNotificationPortal({
           role="dialog"
           aria-label="Collection notification preferences"
           style={panelPosition}
-          className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-2xl border border-neutral-200 bg-white p-4 text-left shadow-xl"
+          className="fixed z-50 w-[min(22rem,calc(100vw-1.5rem))] rounded-panel border border-border-subtle bg-surface-raised p-card text-left shadow-floating"
           initial={{ opacity: 0, y: 8, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 6, scale: 0.98 }}
@@ -249,10 +249,10 @@ export default function CollectionNotificationPortal({
         >
           <div className="mb-4 flex items-start justify-between gap-3">
             <div>
-              <h2 className="font-bebas text-lg tracking-wider text-neutral-900">
+              <h2 className="font-heading text-heading-4 font-semibold text-text-primary">
                 Collection updates
               </h2>
-              <p className="font-grotesk mt-1 text-xs text-neutral-500">
+              <p className="body-copy-muted mt-1">
                 Choose alerts or let the owner know you are interested.
               </p>
             </div>
@@ -260,14 +260,14 @@ export default function CollectionNotificationPortal({
               type="button"
               aria-label="Close collection notification preferences"
               onClick={() => setIsOpen(false)}
-              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-neutral-500 hover:bg-neutral-100"
+              className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-muted hover:bg-surface-subtle"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>
           </div>
 
           {!isAuthenticated && (
-            <label className="font-grotesk mb-3 block text-xs text-neutral-700">
+            <label className="font-body mb-3 block text-caption text-text-secondary">
               Email address
               <input
                 type="email"
@@ -275,30 +275,30 @@ export default function CollectionNotificationPortal({
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder="you@example.com"
-                className="mt-1 min-h-10 w-full rounded-lg border border-neutral-300 px-3 text-sm focus:border-blue-700 focus:outline-none"
+                className="app-form-control app-form-control-compact mt-1 min-h-10"
               />
             </label>
           )}
 
           <fieldset className="space-y-3">
-            <legend className="font-bebas mb-2 text-sm tracking-wider text-neutral-800">
+            <legend className="font-display mb-2 text-body-sm tracking-wider text-text-primary">
               Alert preferences
             </legend>
-            <label className="font-grotesk flex items-start gap-2 text-sm text-neutral-700">
+            <label className="font-body flex items-start gap-2 text-body-sm text-text-secondary">
               <input
                 type="checkbox"
                 checked={notifyOnListing}
                 onChange={(event) => setNotifyOnListing(event.target.checked)}
-                className="mt-0.5 accent-[#1E3A8A]"
+                className="mt-0.5 accent-action-surface"
               />
               <span>When the collection is first listed for sale</span>
             </label>
-            <label className="font-grotesk flex items-start gap-2 text-sm text-neutral-700">
+            <label className="font-body flex items-start gap-2 text-body-sm text-text-secondary">
               <input
                 type="checkbox"
                 checked={notifyOnSale}
                 onChange={(event) => setNotifyOnSale(event.target.checked)}
-                className="mt-0.5 accent-[#1E3A8A]"
+                className="mt-0.5 accent-action-surface"
               />
               <span>When the collection is sold</span>
             </label>
@@ -308,7 +308,7 @@ export default function CollectionNotificationPortal({
             type="button"
             disabled={isPending}
             onClick={() => void handleSavePreferences()}
-            className="font-bebas mt-4 inline-flex min-h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-3 text-sm tracking-wider text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
+            className="app-button-action mt-4 w-full py-2 disabled:opacity-60"
           >
             {isPending && <LoaderCircle className="h-4 w-4 animate-spin" />}
             Save alert preferences
@@ -319,7 +319,7 @@ export default function CollectionNotificationPortal({
               type="button"
               disabled={isPending || interestSent}
               onClick={() => void handleInterest()}
-              className="font-bebas mt-2 inline-flex min-h-10 w-full items-center justify-center rounded-lg border border-neutral-300 px-3 text-sm tracking-wider text-neutral-800 transition hover:bg-neutral-50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="font-display mt-2 inline-flex min-h-10 w-full items-center justify-center rounded-control border border-border-subtle px-3 text-body-sm tracking-wider text-text-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-60"
             >
               {interestSent ? "Interest sent" : "I’m interested in buying"}
             </button>

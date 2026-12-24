@@ -37,7 +37,7 @@ export function CurrencyPrice({
       {sourceCurrency !== "XLM" &&
         targetCurrency !== sourceCurrency &&
         !conversion.converted && (
-          <span className="font-grotesk text-[10px] font-normal text-neutral-500 normal-case">
+          <span className="font-body text-caption font-normal text-text-muted normal-case">
             Showing original {sourceCurrency} price; rates unavailable.
           </span>
         )}

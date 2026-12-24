@@ -43,11 +43,11 @@ const JoinCtaForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       router.push("/role");
@@ -58,11 +58,11 @@ const JoinCtaForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(68.1% 0.162 75.834)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-warning-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       router.push("/role");
@@ -73,11 +73,11 @@ const JoinCtaForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(68.1% 0.162 75.834)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-warning-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -96,7 +96,7 @@ const JoinCtaForm = () => {
               <FormItem>
                 <FormControl>
                   <Input
-                    className="font-grotesk placeholder:font-grotesk !important flex w-full rounded-lg bg-neutral-50 font-light text-neutral-600 shadow-sm placeholder:text-sm placeholder:text-neutral-600 focus-visible:shadow-none focus-visible:ring-0 md:min-w-[400px]"
+                    className="font-body placeholder:font-body flex w-full rounded-control bg-surface-subtle font-light text-body-sm text-text-secondary shadow-sm placeholder:text-body-sm placeholder:text-text-secondary focus-visible:shadow-none focus-visible:ring-0 md:min-w-[400px]"
                     placeholder="Enter your email"
                     {...field}
                   />
@@ -113,7 +113,7 @@ const JoinCtaForm = () => {
             className="flex w-fit"
           >
             <button
-              className="font-bebas text-md group relative inline-flex h-9 w-fit items-center gap-1 rounded-lg bg-blue-500 px-2.5 py-1.5 font-medium text-nowrap text-white capitalize outline outline-[#fff2f21f] transition-all duration-200"
+              className="app-button-action group w-fit py-1.5"
               type="submit"
             >
               {isPending ? (

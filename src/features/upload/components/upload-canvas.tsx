@@ -72,11 +72,11 @@ const UploadCanvasContent = ({
       `${isEditing ? "Updating" : "Uploading"} Asset: ${formData.title}`,
       {
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "12px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast-compact)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       },
     );
@@ -121,11 +121,11 @@ const UploadCanvasContent = ({
           style: {
             backdropFilter: "-moz-initial",
             opacity: "-moz-initial",
-            backgroundColor: " oklch(62.7% 0.194 149.214)",
-            fontSize: "15px",
-            font: "Space Grotesk",
-            color: "#ffffff",
-            fontWeight: "bolder",
+            backgroundColor: "var(--status-success-surface)",
+            fontSize: "var(--font-size-toast)",
+            fontFamily: "var(--font-family-body)",
+            color: "var(--status-foreground)",
+            fontWeight: "var(--weight-display)",
           },
         });
         if (isEditing) onComplete?.();
@@ -138,11 +138,11 @@ const UploadCanvasContent = ({
           style: {
             backdropFilter: "-moz-initial",
             opacity: "-moz-initial",
-            backgroundColor: "oklch(62.8% 0.258 29.234)",
-            fontSize: "15px",
-            font: "Space Grotesk",
-            color: "#ffffff",
-            fontWeight: "bolder",
+            backgroundColor: "var(--status-danger-surface)",
+            fontSize: "var(--font-size-toast)",
+            fontFamily: "var(--font-family-body)",
+            color: "var(--status-foreground)",
+            fontWeight: "var(--weight-display)",
           },
         });
       }
@@ -162,11 +162,11 @@ const UploadCanvasContent = ({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }

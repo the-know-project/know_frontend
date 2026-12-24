@@ -195,18 +195,18 @@ const SizePickerForm: React.FC<SizePickerFormProps> = ({ onSaveDraft }) => {
 
             return (
               <div key={dimension.key} className="space-y-2">
-                <label className="font-bebas text-sm font-light tracking-wide text-neutral-500">
+                <label className="font-display text-body-sm font-light tracking-wide text-text-muted">
                   {dimension.label}
                 </label>
 
                 <div className="flex items-center gap-2">
                   {/* Input with integrated unit dropdown */}
-                  <div className="relative flex-1 rounded-[15px] border border-gray-300 bg-white">
+                  <div className="relative flex-1 rounded-control border border-border-subtle bg-surface-raised">
                     <Input
                       type="number"
                       min={0}
                       placeholder="0"
-                      className="font-grotesk [appearance:textfield] border-0 bg-transparent pr-16 text-sm font-normal text-neutral-600 focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                      className="font-body [appearance:textfield] border-0 bg-transparent pr-16 text-body-sm font-normal text-text-primary focus:ring-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
                       value={currentValue}
                       onChange={(e) =>
                         handleInputChange(dimension.key, e.target.value)
@@ -223,11 +223,11 @@ const SizePickerForm: React.FC<SizePickerFormProps> = ({ onSaveDraft }) => {
                       ref={(el) => {
                         dropdownRefs.current[dimension.key] = el;
                       }}
-                      className="absolute top-0 right-0 h-full rounded-tr-[15px] rounded-br-[15px] bg-[#1E3A8A]"
+                      className="absolute top-0 right-0 h-full rounded-tr-control rounded-br-control bg-action-surface"
                     >
                       <button
                         type="button"
-                        className="font-bebas flex h-full w-fit items-center gap-1 px-3 text-neutral-50"
+                        className="font-display flex h-full w-fit items-center gap-1 px-3 text-body-sm text-white"
                         onClick={() => toggleDropdown(dimension.key)}
                       >
                         {currentUnit}
@@ -240,12 +240,12 @@ const SizePickerForm: React.FC<SizePickerFormProps> = ({ onSaveDraft }) => {
                       </button>
 
                       {openDropdowns[dimension.key] && (
-                        <div className="motion-preset-expand motion-duration-150 absolute top-full right-0 z-10 mt-1 w-20 overflow-hidden rounded-md border border-gray-300 bg-white shadow-lg">
+                        <div className="motion-preset-expand motion-duration-150 absolute top-full right-0 z-10 mt-1 w-20 overflow-hidden rounded-control border border-border-subtle bg-surface-raised shadow-floating">
                           {getUnitOptions(dimension.key).map((unit) => (
                             <button
                               key={unit}
                               type="button"
-                              className="font-bebas w-full px-3 py-2 text-left text-sm text-neutral-800 uppercase hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+                              className="font-display w-full px-3 py-2 text-left text-body-sm text-text-primary uppercase hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none"
                               onClick={() => {
                                 handleUnitChange(dimension.key, unit);
                                 setOpenDropdowns((prev) => ({
@@ -267,7 +267,7 @@ const SizePickerForm: React.FC<SizePickerFormProps> = ({ onSaveDraft }) => {
                     <button
                       type="button"
                       onClick={() => handleRemoveDimension(dimension.key)}
-                      className="p-2 text-gray-400 transition-colors hover:text-red-500"
+                      className="p-2 text-text-muted transition-colors hover:text-status-danger"
                     >
                       <X size={16} />
                     </button>

@@ -104,11 +104,11 @@ export default function CollectionPublicLinkDialog({
             style: {
               backdropFilter: "-moz-initial",
               opacity: "-moz-initial",
-              backgroundColor: " oklch(62.7% 0.194 149.214)",
-              fontSize: "15px",
-              font: "Space Grotesk",
-              color: "#ffffff",
-              fontWeight: "bolder",
+              backgroundColor: "var(--status-success-surface)",
+              fontSize: "var(--font-size-toast)",
+              fontFamily: "var(--font-family-body)",
+              color: "var(--status-foreground)",
+              fontWeight: "var(--weight-display)",
             },
           }),
       },
@@ -132,11 +132,11 @@ export default function CollectionPublicLinkDialog({
             style: {
               backdropFilter: "-moz-initial",
               opacity: "-moz-initial",
-              backgroundColor: " oklch(62.7% 0.194 149.214)",
-              fontSize: "15px",
-              font: "Space Grotesk",
-              color: "#ffffff",
-              fontWeight: "bolder",
+              backgroundColor: "var(--status-success-surface)",
+              fontSize: "var(--font-size-toast)",
+              fontFamily: "var(--font-family-body)",
+              color: "var(--status-foreground)",
+              fontWeight: "var(--weight-display)",
             },
           }),
       },
@@ -154,11 +154,11 @@ export default function CollectionPublicLinkDialog({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     } catch {
@@ -170,11 +170,11 @@ export default function CollectionPublicLinkDialog({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -196,7 +196,7 @@ export default function CollectionPublicLinkDialog({
             role="dialog"
             aria-modal="true"
             aria-labelledby="collection-public-link-title"
-            className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
+            className="w-full max-w-card rounded-panel border border-border-subtle bg-surface-raised p-card shadow-floating"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10 }}
@@ -205,11 +205,11 @@ export default function CollectionPublicLinkDialog({
               <div>
                 <h2
                   id="collection-public-link-title"
-                  className="font-helvetica text-xl font-semibold text-neutral-900 capitalize"
+                  className="font-heading text-heading-4 font-semibold text-text-primary capitalize"
                 >
                   Public collection link
                 </h2>
-                <p className="font-grotesk mt-1 text-sm text-neutral-500">
+                <p className="body-copy-muted mt-1">
                   Anyone with this URL can view the collection.
                 </p>
               </div>
@@ -217,28 +217,28 @@ export default function CollectionPublicLinkDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Close public link dialog"
-                className="rounded-full p-2 text-neutral-500 hover:bg-neutral-100"
+                className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {linkQuery.isLoading ? (
-              <p className="font-bebas py-8 text-center text-sm tracking-wider text-neutral-500">
+              <p className="body-copy-muted py-8 text-center">
                 Loading link…
               </p>
             ) : linkQuery.isError ? (
               <div className="mt-6 space-y-3">
                 <p
                   role="alert"
-                  className="font-bebas text-sm tracking-wider text-red-600"
+                  className="font-display text-body-sm tracking-wider text-status-danger"
                 >
                   Could not load this collection’s public link.
                 </p>
                 <button
                   type="button"
                   onClick={() => void linkQuery.refetch()}
-                  className="font-bebas inline-flex min-h-10 items-center gap-2 rounded-lg border px-3 text-sm tracking-wider"
+                  className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-border-subtle px-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   Try again
@@ -246,13 +246,13 @@ export default function CollectionPublicLinkDialog({
               </div>
             ) : link ? (
               <div className="mt-6 space-y-4">
-                <label className="font-grotesk block text-xs font-medium tracking-wide text-neutral-600 uppercase">
+                <label className="font-body block text-caption font-medium tracking-wide text-text-secondary uppercase">
                   Current URL
                   <input
                     readOnly
                     value={publicUrl}
                     aria-label="Current public collection URL"
-                    className="font-grotesk mt-1 min-h-11 w-full rounded-lg border border-neutral-300 px-3 text-sm text-neutral-800"
+                    className="app-form-control mt-1 min-h-11"
                   />
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -260,7 +260,7 @@ export default function CollectionPublicLinkDialog({
                     type="button"
                     onClick={() => void handleCopy()}
                     disabled={isMutating}
-                    className="font-bebas inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#1E3A8A] px-3 text-sm tracking-wider text-white hover:bg-blue-900 disabled:opacity-50"
+                    className="app-button-action py-2 disabled:opacity-50"
                   >
                     <Copy className="h-4 w-4" aria-hidden="true" />
                     Copy
@@ -269,7 +269,7 @@ export default function CollectionPublicLinkDialog({
                     type="button"
                     onClick={handleCreateOrReplace}
                     disabled={isMutating}
-                    className="font-bebas inline-flex min-h-10 items-center gap-2 rounded-lg border border-neutral-300 px-3 text-sm tracking-wider text-neutral-700 hover:bg-neutral-50 disabled:opacity-50"
+                    className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-border-subtle px-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle disabled:opacity-50"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     Replace
@@ -278,7 +278,7 @@ export default function CollectionPublicLinkDialog({
                     type="button"
                     onClick={handleRemove}
                     disabled={isMutating}
-                    className="font-bebas inline-flex min-h-10 items-center gap-2 rounded-lg border border-red-200 px-3 text-sm tracking-wider text-red-700 hover:bg-red-50 disabled:opacity-50"
+                    className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-status-danger/30 px-3 text-body-sm tracking-wider text-status-danger hover:bg-status-danger/10 disabled:opacity-50"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -287,14 +287,14 @@ export default function CollectionPublicLinkDialog({
               </div>
             ) : (
               <div className="mt-6 space-y-3">
-                <p className="font-grotesk text-sm text-neutral-600">
+                <p className="body-copy-muted">
                   This collection does not have a public link yet.
                 </p>
                 <button
                   type="button"
                   onClick={handleCreateOrReplace}
                   disabled={isMutating}
-                  className="font-bebas inline-flex min-h-11 items-center gap-2 rounded-lg bg-[#1E3A8A] px-4 text-sm tracking-wider text-white hover:bg-blue-900 disabled:opacity-50"
+                  className="app-button-action py-2 disabled:opacity-50"
                 >
                   <Link2 className="h-4 w-4" aria-hidden="true" />
                   {createOrReplace.isPending
@@ -307,18 +307,18 @@ export default function CollectionPublicLinkDialog({
             {(createOrReplace.isError || removeLink.isError) && (
               <p
                 role="alert"
-                className="font-bebas mt-4 text-sm tracking-wider text-red-600"
+                className="font-display mt-4 text-body-sm tracking-wider text-status-danger"
               >
                 Could not update this public link. Please try again.
               </p>
             )}
             {createOrReplace.isPending && link && (
-              <p className="font-bebas mt-3 text-sm tracking-wider text-neutral-500">
+              <p className="body-copy-muted mt-3">
                 Replacing link…
               </p>
             )}
             {removeLink.isPending && (
-              <p className="font-grotesk font-bebas mt-3 text-sm tracking-wider text-neutral-500">
+              <p className="body-copy-muted mt-3">
                 Removing link…
               </p>
             )}

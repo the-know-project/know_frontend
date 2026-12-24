@@ -24,7 +24,7 @@ export default function SelectRole() {
 
   return (
     <div className="relative z-50 grid min-h-screen grid-cols-1 md:grid-cols-2">
-      <div className="flex flex-col bg-transparent px-8 py-12 md:px-16">
+      <div className="flex flex-col bg-transparent px-page-gutter py-section-compact">
         <div className="mb-10 flex items-center justify-between">
           <Image
             src="/Know-Logo.png"
@@ -33,11 +33,11 @@ export default function SelectRole() {
             height={60}
             quality={100}
           />
-          <p className="font-grotesk text-sm font-medium text-neutral-600">
+          <p className="font-body text-body-sm font-medium text-text-secondary">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-700 hover:underline"
+              className="font-semibold text-action-strong transition-colors hover:text-action-hover hover:underline"
             >
               Log In
             </Link>
@@ -46,11 +46,11 @@ export default function SelectRole() {
 
         <div className="mb-8 flex max-w-prose flex-col gap-2">
           <TitleText textStyles={`w-full`}>
-            <h1 className="font-helvetica text-3xl font-semibold text-neutral-800">
+            <h1 className="heading-2">
               Select a Role
             </h1>
           </TitleText>
-          <p className="font-grotesk motion-preset-expand motion-duration-700 text-sm text-neutral-600">
+          <p className="body-copy-muted motion-preset-expand motion-duration-700">
             To get started, please select your primary role. You can switch
             between roles at any time in your profile.
           </p>
@@ -64,7 +64,7 @@ export default function SelectRole() {
             >
               <button
                 onClick={() => handleSelectRole(item.name)}
-                className={`flex w-full flex-row items-center gap-2 rounded-[15px] bg-transparent p-2 shadow-md hover:scale-105 active:scale-95`}
+                className="flex w-full flex-row items-center gap-2 rounded-card bg-transparent p-2 shadow-md transition-transform hover:scale-105 active:scale-95"
               >
                 <div
                   className={`flex w-fit rounded-full p-2 ${item.name === "Artist" ? "bg-purple-600" : "bg-yellow-500"}`}
@@ -72,10 +72,10 @@ export default function SelectRole() {
                   {item.icon}
                 </div>
                 <div className="flex flex-col text-start">
-                  <h3 className="font-grotesk text-lg font-medium text-neutral-800">
+                  <h3 className="font-heading text-body-lg font-medium text-text-primary">
                     {item.name}
                   </h3>
-                  <p className="font-grotesk text-sm font-light text-neutral-600">
+                  <p className="font-body text-body-sm font-light text-text-secondary">
                     {item.content}
                   </p>
                 </div>

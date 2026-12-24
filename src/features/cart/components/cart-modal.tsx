@@ -41,11 +41,11 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
           <ToastDescription description="All items removed from your cart." />
         ),
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     } catch (error) {
@@ -55,11 +55,11 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
           <ToastDescription description="Could not clear your cart. Please try again." />
         ),
         style: {
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     }
@@ -89,17 +89,17 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-sm rounded-lg bg-white p-6 shadow-lg sm:max-w-md"
+            className="relative z-10 w-full max-w-card rounded-panel border border-border-subtle bg-surface-raised p-card shadow-floating"
           >
             {/* Header */}
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-bebas flex items-center gap-2 text-xl font-semibold tracking-wider text-neutral-900">
-                <IconShoppingCart className="h-8 w-8 text-[#1E3A8A]" />
+              <h2 className="font-heading flex items-center gap-2 text-heading-3 font-semibold tracking-wider text-text-primary">
+                <IconShoppingCart className="h-8 w-8 text-action-surface" />
                 Your Cart
               </h2>
               <button
                 onClick={onClose}
-                className="text-neutral-400 transition-colors hover:text-neutral-600"
+                className="text-text-muted transition-colors hover:text-text-primary"
               >
                 <IconX className="h-5 w-5" />
               </button>
@@ -112,12 +112,12 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
               </div>
             ) : cartItems.length === 0 ? (
               <div className="flex h-40 flex-col items-center justify-center text-center">
-                <p className="font-grotesk font-medium text-neutral-500 capitalize">
+                <p className="font-body text-body-sm font-medium text-text-muted capitalize">
                   Your cart is empty
                 </p>
                 <button
                   onClick={onClose}
-                  className="font-bebas mt-4 text-xs font-semibold text-[#1E3A8A] uppercase hover:underline"
+                  className="font-display mt-4 text-caption font-semibold text-action-strong uppercase hover:text-action-hover hover:underline"
                 >
                   Continue Shopping
                 </button>
@@ -125,13 +125,13 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
             ) : (
               <div className="flex flex-col gap-4">
                 {/* Scrollable list */}
-                <div className="font-grotesk flex max-h-60 flex-col gap-3 overflow-y-auto pr-1">
+                <div className="font-body flex max-h-60 flex-col gap-3 overflow-y-auto pr-1">
                   {cartItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 border-b border-neutral-100 pb-3 last:border-0 last:pb-0"
+                      className="flex items-center gap-3 border-b border-border-subtle pb-3 last:border-0 last:pb-0"
                     >
-                      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-md bg-neutral-100">
+                      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-control bg-surface-subtle">
                         <Image
                           src={item.url || "/placeholder-art.jpg"}
                           alt={item.title || "Artwork"}
@@ -140,15 +140,15 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-helvetica truncate text-sm font-semibold text-neutral-800">
+                        <h4 className="font-heading truncate text-body-sm font-semibold text-text-primary">
                           {item.title || "Untitled"}
                         </h4>
-                        <p className="text-xs text-neutral-500">
+                        <p className="text-caption text-text-muted">
                           Qty: {item.quantity}
                         </p>
                       </div>
                       <div className="text-right">
-                        <span className="text-sm font-bold text-neutral-800">
+                        <span className="text-body-sm font-bold text-text-primary">
                           {item.price}
                         </span>
                       </div>
@@ -157,11 +157,11 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Subtotal */}
-                <div className="font-grotesk flex items-center justify-between border-t border-neutral-200 pt-4">
-                  <span className="text-sm font-semibold text-neutral-600">
+                <div className="font-body flex items-center justify-between border-t border-border-subtle pt-4">
+                  <span className="text-body-sm font-semibold text-text-secondary">
                     Subtotal:
                   </span>
-                  <span className="text-lg font-bold text-neutral-900">
+                  <span className="font-heading text-heading-4 font-bold text-text-primary">
                     {cartMeta.subTotal}
                   </span>
                 </div>
@@ -173,7 +173,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                       onClose();
                       router.push("/checkout");
                     }}
-                    className="font-bebas w-full rounded-lg bg-[#1E3A8A] py-2 text-center text-sm font-semibold tracking-wider text-white uppercase transition-colors hover:bg-[#1a3474]"
+                    className="app-button-action w-full py-2 uppercase"
                   >
                     Checkout
                   </button>
@@ -182,7 +182,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                     <button
                       onClick={handleClearCart}
                       disabled={isClearing}
-                      className="font-bebas flex items-center justify-center gap-1 rounded-lg border border-neutral-300 bg-neutral-300 py-2 text-center text-xs font-semibold tracking-wider text-red-500 uppercase transition-colors hover:bg-neutral-50"
+                      className="font-display flex items-center justify-center gap-1 rounded-control border border-status-danger/30 bg-status-danger/10 py-2 text-center text-caption font-semibold tracking-wider text-status-danger uppercase transition-colors hover:bg-status-danger/20"
                     >
                       <IconTrash className="h-4 w-4" />
                       Clear Cart
@@ -193,7 +193,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                         onClose();
                         router.push("/buyer-profile");
                       }}
-                      className="font-bebas rounded-lg border border-neutral-300 bg-neutral-300 py-2 text-center text-xs font-semibold tracking-wider text-neutral-600 uppercase transition-colors hover:bg-neutral-50"
+                      className="font-display rounded-control border border-border-subtle bg-surface-subtle py-2 text-center text-caption font-semibold tracking-wider text-text-secondary uppercase transition-colors hover:bg-border-subtle"
                     >
                       View Cart
                     </button>

@@ -6,7 +6,7 @@ export default function Page() {
     <ArtistGuard>
       <div className="flex min-h-screen">
         <div className="flex flex-1 flex-col">
-          <main className="px-6">
+          <main className="min-w-0 flex-1">
             <ProfileGrid />
           </main>
         </div>

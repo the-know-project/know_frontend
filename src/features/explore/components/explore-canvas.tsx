@@ -130,12 +130,12 @@ const ExploreCanvasContent = ({
     return (
       <section className="flex w-full flex-col items-center justify-center py-20">
         <div className="text-center">
-          <p className="font-bebas mb-4 tracking-wider text-neutral-500">
+          <p className="font-display mb-4 text-body-lg tracking-wider text-status-danger">
             Something went wrong
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="font-bebas bg-[#1E3A8A] px-4 py-2 tracking-wider"
+            className="app-button-action py-2"
           >
             Try Again
           </button>
@@ -148,7 +148,7 @@ const ExploreCanvasContent = ({
     return (
       <section className="flex w-full flex-col items-center justify-center py-20">
         <div className="text-center">
-          <p className="font-bebas text-sm tracking-wider text-neutral-600">
+          <p className="body-copy-muted text-center tracking-wider">
             You've reached the end of the gallery
           </p>
         </div>
@@ -208,7 +208,7 @@ const ExploreCanvasContent = ({
 
         {!hasNextPage && assets.length > 0 && (
           <div className="absolute right-0 bottom-0 left-0 w-full pt-[50px] text-center">
-            <p className="font-bebas text-sm tracking-wider text-neutral-600">
+            <p className="body-copy-muted text-center tracking-wider">
               You've reached the end of the gallery
             </p>
           </div>

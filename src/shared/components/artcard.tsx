@@ -8,18 +8,32 @@ interface ArtCardProps {
   avatar: string;
 }
 
-export default function ArtCard({ image, title, artist, likes, avatar }: ArtCardProps) {
+export default function ArtCard({
+  image,
+  title,
+  artist,
+  likes,
+  avatar,
+}: ArtCardProps) {
   return (
-    <div className="bg-white rounded-xl overflow-hidden shadow-sm hover:shadow-md transition">
-      <div className="aspect-video w-full relative">
+    <div className="overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card transition-shadow hover:shadow-floating">
+      <div className="relative aspect-video w-full">
         <Image src={image} alt={title} fill className="object-cover" />
       </div>
-      <div className="p-3 flex justify-between items-center">
+      <div className="flex items-center justify-between p-card">
         <div className="flex items-center gap-2">
-          <Image src={avatar} alt={artist} width={24} height={24} className="rounded-full" />
-          <p className="text-sm font-medium">{artist}</p>
+          <Image
+            src={avatar}
+            alt={artist}
+            width={24}
+            height={24}
+            className="rounded-full"
+          />
+          <p className="font-body text-body-sm font-medium text-text-primary">{artist}</p>
         </div>
-        <p className="text-sm text-neutral-600">{likes.toLocaleString()} likes</p>
+        <p className="font-body text-body-sm text-text-muted">
+          {likes.toLocaleString()} likes
+        </p>
       </div>
     </div>
   );

@@ -32,11 +32,11 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
   const handleListAsset = async (values: IListAssetFormValues) => {
     const listingToastId = toast.loading("Listing Asset", {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -55,11 +55,11 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
           <ToastDescription description="Your asset has been listed successfully." />
         ),
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     } else {
@@ -70,11 +70,11 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
           <ToastDescription description="There was an error listing your asset. Please try again." />
         ),
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     }
@@ -106,9 +106,9 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-sm rounded-lg bg-white p-6 shadow-lg sm:max-w-md"
+            className="relative z-10 w-full max-w-sm rounded-panel border border-border-subtle bg-surface-raised p-card shadow-floating sm:max-w-md"
           >
-            <h2 className="font-bebas mb-4 text-lg font-semibold tracking-wider">
+            <h2 className="font-heading text-heading-4 mb-4 font-semibold tracking-wider text-text-primary">
               List Asset
             </h2>
             <div className="mb-4 flex flex-col gap-4">
@@ -119,7 +119,7 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
                   quality={100}
                   width={400}
                   height={300}
-                  className="max-h-48 rounded-[15px] object-contain transition-all duration-300 select-none"
+                  className="max-h-48 rounded-card object-contain transition-all duration-300 select-none"
                 />
               </div>
 
@@ -133,7 +133,7 @@ const ListAssetModal: React.FC<IListAssetModalProps> = ({
 
               <button
                 onClick={handleClose}
-                className="font-bebas w-full py-2 text-center text-xs font-semibold tracking-wider text-neutral-500 uppercase transition-colors hover:text-neutral-800"
+                className="font-display w-full py-2 text-center text-caption font-semibold tracking-wider text-text-muted uppercase transition-colors hover:text-text-primary"
               >
                 Cancel
               </button>

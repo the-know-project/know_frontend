@@ -32,9 +32,9 @@ export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
   const subtotal = unitPrice * item.quantity;
 
   return (
-    <div className="flex gap-4 border-b border-gray-200 py-4">
+    <div className="flex gap-4 border-b border-border-subtle py-4">
       {/* Image */}
-      <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-md bg-gray-100">
+      <div className="relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-control bg-surface-subtle">
         <Image
           src={item.url || "/placeholder.png"}
           alt="Product"
@@ -46,36 +46,36 @@ export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
       {/* Details */}
       <div className="flex flex-1 flex-col">
         <div className="mb-2 flex justify-between">
-          <h4 className="font-bricolage font-semibold text-gray-900">
+          <h4 className="font-heading text-body font-semibold text-text-primary">
             Artwork #{item.fileId.slice(0, 8)}
           </h4>
           <button
             onClick={handleRemove}
-            className="text-red-500 transition-colors hover:text-red-700"
+            className="text-status-danger transition-colors hover:text-status-danger/80"
             aria-label="Remove item"
           >
             <Trash2 className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="mb-2 text-sm text-gray-500">${unitPrice.toFixed(2)}</p>
+        <p className="font-body mb-2 text-body-sm text-text-muted">${unitPrice.toFixed(2)}</p>
 
         <div className="mt-auto flex items-center justify-between">
           {/* Quantity Controls */}
           <div className="flex items-center gap-2">
             <button
               onClick={handleDecrement}
-              className="rounded-md p-1 transition-colors hover:bg-gray-100"
+              className="rounded-control p-1 text-text-secondary transition-colors hover:bg-surface-subtle"
               aria-label="Decrease quantity"
             >
               <Minus className="h-4 w-4" />
             </button>
-            <span className="w-8 text-center text-sm font-medium">
+            <span className="font-body w-8 text-center text-body-sm font-medium text-text-primary">
               {item.quantity}
             </span>
             <button
               onClick={handleIncrement}
-              className="rounded-md p-1 transition-colors hover:bg-gray-100"
+              className="rounded-control p-1 text-text-secondary transition-colors hover:bg-surface-subtle"
               aria-label="Increase quantity"
             >
               <Plus className="h-4 w-4" />
@@ -83,7 +83,7 @@ export const CartItem: React.FC<ICartItemProps> = ({ item }) => {
           </div>
 
           {/* Subtotal */}
-          <span className="font-bricolage font-semibold text-gray-900">
+          <span className="font-heading font-semibold text-text-primary">
             ${subtotal.toFixed(2)}
           </span>
         </div>

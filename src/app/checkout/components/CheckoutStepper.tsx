@@ -24,7 +24,7 @@ export const CheckoutStepper = () => {
                 <div
                   className={clsx(
                     "absolute right-1/2 h-0.5 w-1/2",
-                    index <= activeIndex ? "bg-orange-500" : "bg-gray-300",
+                    index <= activeIndex ? "bg-brand" : "bg-border-strong",
                   )}
                 />
               )}
@@ -33,7 +33,7 @@ export const CheckoutStepper = () => {
               <div
                 className={clsx(
                   "relative z-10 h-3 w-3 flex-shrink-0 rounded-full",
-                  index <= activeIndex ? "bg-orange-500" : "bg-gray-300",
+                  index <= activeIndex ? "bg-brand" : "bg-border-strong",
                 )}
               />
 
@@ -42,7 +42,7 @@ export const CheckoutStepper = () => {
                 <div
                   className={clsx(
                     "absolute left-1/2 h-0.5 w-1/2",
-                    index < activeIndex ? "bg-orange-500" : "bg-gray-300",
+                    index < activeIndex ? "bg-brand" : "bg-border-strong",
                   )}
                 />
               )}
@@ -51,10 +51,10 @@ export const CheckoutStepper = () => {
             {/* Label below dot */}
             <span
               className={clsx(
-                "font-bebas mt-1.5 text-center text-[10px] tracking-wider transition-colors",
+                "font-display mt-1.5 text-center text-caption tracking-wider transition-colors",
                 index <= activeIndex
-                  ? "font-semibold text-neutral-800"
-                  : "font-medium text-neutral-400",
+                  ? "font-semibold text-text-primary"
+                  : "font-medium text-text-muted",
               )}
             >
               {step.label}
@@ -71,17 +71,17 @@ export const CheckoutStepper = () => {
             <div
               className={clsx(
                 "h-2.5 w-2.5 flex-shrink-0 rounded-full transition-colors md:h-3 md:w-3",
-                index <= activeIndex ? "bg-orange-500" : "bg-gray-300",
+                index <= activeIndex ? "bg-brand" : "bg-border-strong",
               )}
             />
 
             {/* Step Label */}
             <span
               className={clsx(
-                "font-bebas text-xs tracking-wider whitespace-nowrap transition-colors md:text-sm",
+                "font-display text-body-sm tracking-wider whitespace-nowrap transition-colors md:text-body",
                 index <= activeIndex
-                  ? "font-semibold text-neutral-800"
-                  : "font-medium text-neutral-400",
+                  ? "font-semibold text-text-primary"
+                  : "font-medium text-text-muted",
               )}
             >
               {step.label}
@@ -89,7 +89,7 @@ export const CheckoutStepper = () => {
 
             {/* Connector Line */}
             {index !== checkoutSteps.length - 1 && (
-              <div className="mx-1 h-px w-4 flex-shrink-0 bg-gray-300 md:mx-2 md:w-8" />
+              <div className="mx-1 h-px w-4 flex-shrink-0 bg-border-strong md:mx-2 md:w-8" />
             )}
           </div>
         ))}

@@ -6,7 +6,7 @@ export default function JoinCTA() {
   return (
     <section
       id="community"
-      className="relative overflow-hidden bg-gradient-to-br from-[#0a0f3c] to-[#08104d] px-6 py-20 text-white"
+      className="relative overflow-hidden bg-gradient-to-br from-[#0a0f3c] to-[#08104d] px-page-gutter py-20 text-white"
     >
       <div className="pointer-events-none absolute top-0 right-0 bottom-0 flex w-full max-w-[500px] justify-end pr-10">
         {Array.from({ length: 5 }).map((_, i) => (
@@ -27,7 +27,7 @@ export default function JoinCTA() {
           <p className="font-bebas mb-2 text-lg text-neutral-300 uppercase">
             Stay updated
           </p>
-          <h2 className="font-helvetica mb-6 max-w-prose text-3xl font-bold tracking-wide capitalize md:text-4xl">
+          <h2 className="font-heading text-heading-2 mb-6 max-w-prose font-bold tracking-wide capitalize">
             Be the first to know about our latest releases, exclusive offers,
             and exciting events.
           </h2>
