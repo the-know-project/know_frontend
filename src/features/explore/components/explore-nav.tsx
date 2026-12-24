@@ -149,7 +149,7 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
 
   return (
     <nav className="motion-preset-expand motion-duration-700 relative z-50 flex w-full flex-col gap-1 py-1">
-      <div className="flex w-full items-center justify-center px-page-gutter sm:hidden">
+      <div className="px-page-gutter flex w-full items-center justify-center sm:hidden">
         <AnimatePresence>
           {isSearchToggled && (
             <motion.div
@@ -164,15 +164,12 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
                 duration: 0.3,
               }}
             >
-              <ExploreForm
-                placeholder="Explore"
-                debounceMs={1000}
-              />
+              <ExploreForm placeholder="Explore" debounceMs={1000} />
             </motion.div>
           )}
         </AnimatePresence>
       </div>
-      <div className="flex items-center justify-between px-page-gutter">
+      <div className="px-page-gutter flex items-center justify-between">
         <Link href={"/explore"} className="flex flex-col items-start gap-1">
           <Image
             src="/Know-Logo.png"
@@ -184,10 +181,7 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
         </Link>
 
         <div className="hidden w-full sm:flex sm:max-w-[300px] lg:max-w-[500px]">
-          <ExploreForm
-            placeholder="Explore"
-            debounceMs={300}
-          />
+          <ExploreForm placeholder="Explore" debounceMs={300} />
         </div>
 
         <div className="flex items-center gap-4 sm:gap-5">
@@ -195,7 +189,7 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
           role?.toLowerCase() === "artist" &&
           toggleShareButton ? (
             <button
-              className="font-display relative z-10 rounded-control bg-action-surface px-2 py-1 text-body-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:px-4 sm:py-2 sm:text-body"
+              className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover sm:text-body relative z-10 px-2 py-1 font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 sm:px-4 sm:py-2"
               onClick={handleCtaNavigate}
             >
               <p className="block">Share works</p>
@@ -203,8 +197,8 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
           ) : isAuthenticated && role?.toLowerCase() === "buyer" ? (
             <button onClick={() => setIsCartOpen(true)}>
               <div className="relative flex flex-row items-center">
-                <IconShoppingCart className="h-[32px] w-[32px] text-text-secondary" />
-                <div className="absolute -top-2 -right-2 flex h-3 w-3 items-center justify-center rounded-full bg-status-danger p-2 text-[10px] font-medium text-white">
+                <IconShoppingCart className="text-text-secondary h-[32px] w-[32px]" />
+                <div className="bg-status-danger absolute -top-2 -right-2 flex h-3 w-3 items-center justify-center rounded-full p-2 text-[10px] font-medium text-white">
                   {(cartOrdersData?.data?.length || 0) > 99
                     ? "99+"
                     : cartOrdersData?.data?.length}
@@ -215,7 +209,11 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
 
           <div className="flex items-center gap-2 bg-transparent px-2">
             <button className="flex sm:hidden" onClick={handleSearchToggled}>
-              <IconSearch width={32} height={32} className="text-text-secondary" />
+              <IconSearch
+                width={32}
+                height={32}
+                className="text-text-secondary"
+              />
             </button>
 
             <div
@@ -227,15 +225,15 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
                 onClick={handleNotificationClicked}
                 disabled={!isAuthenticated}
               >
-                  <IconBellRinging
-                  className={`h-[32px] w-[32px] cursor-pointer text-text-secondary ${
+                <IconBellRinging
+                  className={`text-text-secondary h-[32px] w-[32px] cursor-pointer ${
                     notifications.length > 0 && shouldShake && isAuthenticated
                       ? "motion-preset-shake motion-duration-700"
                       : ""
                   } ${!isAuthenticated ? "cursor-not-allowed opacity-50" : ""}`}
                 />
                 {notifications.length > 0 && isAuthenticated && (
-                  <span className="absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full bg-status-danger p-2 text-[10px] font-medium text-white">
+                  <span className="bg-status-danger absolute -top-1 -right-1 flex h-3 w-3 items-center justify-center rounded-full p-2 text-[10px] font-medium text-white">
                     {notifications.length > 99 ? "99+" : notifications.length}
                   </span>
                 )}
@@ -306,7 +304,7 @@ const ExploreNav: React.FC<IExploreNavOptions> = ({
                 </div>
               </div>
             ) : (
-              <IconUser className="h-[32px] w-[32px] text-text-primary" />
+              <IconUser className="text-text-primary h-[32px] w-[32px]" />
             )}
           </div>
         </div>
