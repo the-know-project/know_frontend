@@ -11,6 +11,10 @@ import Spinner from "@/src/shared/components/spinner";
 import { toast } from "sonner";
 import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
+import { useRemoveFromCart } from "../hooks/use-remove-from-cart";
+import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
+import { formatCartItemAmount, formatCartTotal } from "../utils/cart-currency.utils";
+import { TCart } from "../types/cart.types";
 
 export interface ICartModalProps {
   isOpen: boolean;
@@ -21,15 +25,48 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
   const router = useRouter();
   const { data: cartOrdersData, isLoading: cartLoading } = useFetchUserCart();
   const { mutateAsync: clearCart, isPending: isClearing } = useClearCart();
+  const { mutateAsync: removeItem, isPending: isRemoving } =
+    useRemoveFromCart({ enabled: true });
+  const { data: currencyRates } = useCurrencyRates();
 
   if (!isOpen) return null;
 
   const cartItems = cartOrdersData?.data || [];
-  const cartMeta = cartOrdersData?.meta || {
-    subTotal: "#0.00",
-    totalQuantity: 0,
-    fixedShippingFee: "#0.00",
-    total: "#0.00",
+  const cartTotal = formatCartTotal(
+    cartOrdersData?.meta,
+    "USD",
+    currencyRates?.rates,
+  );
+
+  const handleRemoveItem = async (item: TCart) => {
+    const common = {
+      price: item.unitPrice ?? item.price.replace(/[^\d.-]/g, ""),
+      quantity: item.quantity,
+      url: item.url ?? "/placeholder-art.jpg",
+      currency: item.currency,
+      title: item.title,
+      artistId: item.artistId,
+      artistFirstName: item.artistFirstName,
+      artistLastName: item.artistLastName,
+      artistProfilePicture: item.artistProfilePicture,
+      viewCount: item.viewCount,
+      tags: item.tags,
+    };
+
+    try {
+      if (item.itemType === "collection") {
+        await removeItem({ ...common, collectionId: item.collectionId });
+      } else {
+        await removeItem({ ...common, fileId: item.fileId });
+      }
+    } catch {
+      toast.error("Failed to remove item", {
+        icon: <ToastIcon />,
+        description: (
+          <ToastDescription description="Could not remove this item. Please try again." />
+        ),
+      });
+    }
   };
 
   const handleClearCart = async () => {
@@ -144,13 +181,29 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                           {item.title || "Untitled"}
                         </h4>
                         <p className="text-caption text-text-muted">
-                          Qty: {item.quantity}
+                          {item.itemType === "collection"
+                            ? "Collection · quantity 1"
+                            : `Qty: ${item.quantity}`}
                         </p>
                       </div>
-                      <div className="text-right">
+                      <div className="flex items-center gap-2 text-right">
                         <span className="text-body-sm font-bold text-text-primary">
-                          {item.price}
+                          {formatCartItemAmount(
+                            item,
+                            "USD",
+                            true,
+                            currencyRates?.rates,
+                          )}
                         </span>
+                        <button
+                          type="button"
+                          onClick={() => handleRemoveItem(item)}
+                          disabled={isRemoving}
+                          aria-label={`Remove ${item.title} from cart`}
+                          className="text-status-danger transition-colors hover:text-status-danger/80 disabled:opacity-50"
+                        >
+                          <IconTrash className="h-4 w-4" />
+                        </button>
                       </div>
                     </div>
                   ))}
@@ -159,10 +212,10 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                 {/* Subtotal */}
                 <div className="font-body flex items-center justify-between border-t border-border-subtle pt-4">
                   <span className="text-body-sm font-semibold text-text-secondary">
-                    Subtotal:
+                    Total:
                   </span>
                   <span className="font-heading text-heading-4 font-bold text-text-primary">
-                    {cartMeta.subTotal}
+                    {cartTotal}
                   </span>
                 </div>
 
