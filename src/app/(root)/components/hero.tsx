@@ -11,26 +11,23 @@ export default function Hero() {
       <div className="relative flex w-full flex-col items-center justify-center lg:flex-row lg:justify-between">
         <div className="absolute z-20 flex w-full flex-col gap-10 pl-4 lg:relative lg:w-2/4 lg:gap-8 lg:pl-0">
           {/* Hero Text Wrapper */}
-          <div className="flex w-full flex-col items-start px-page-gutter">
+          <div className="px-page-gutter flex w-full flex-col items-start">
             <GradientText className="flex w-full p-0 lg:max-w-prose">
-              <h1 className="font-display text-display font-black">
+              <h1 className="font-display text-display font-black tracking-wider">
                 {`Discover, Showcase & Own Art`}
               </h1>
             </GradientText>
             <div className="flex w-full flex-col gap-[80px] lg:gap-[50px]">
               <GlowWave
                 text="Bridging Artists & Buyers Like Never before"
-                className="font-body text-body-sm font-medium text-white sm:text-body-lg md:text-heading-3 lg:text-heading-4"
+                className="font-body text-body-sm sm:text-body-lg md:text-heading-3 lg:text-heading-4 font-medium text-white"
                 as="p"
               />
               <NavbarButton
                 colors={["#FF5733", "#33FF57", "#3357FF", "#F1C40F"]}
                 className="w-fit"
               >
-                <Link
-                  href={`/role`}
-                  className="app-button-dark text-body-lg"
-                >
+                <Link href={`/role`} className="app-button-dark text-body-lg">
                   Join The Movement
                   <IconArrowRight
                     width={20}
