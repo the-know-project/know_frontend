@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useTokenStore } from "@/src/features/auth/state/store";
+import { useRoleStore, useTokenStore } from "@/src/features/auth/state/store";
 import {
   ArrowLeft,
   DollarSign,
@@ -28,6 +28,7 @@ import { CurrencySelector } from "@/src/features/currency/components/currency-se
 import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
 import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
 import CollectionNotificationPortal from "./collection-notification-portal";
+import CollectionAddToCartButton from "./collection-add-to-cart-button";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -54,6 +55,7 @@ export default function SharedCollectionView({
   const router = useRouter();
   const viewer = useTokenStore((state) => state.user);
   const isAuthenticated = useTokenStore((state) => state.isAuthenticated);
+  const activeRole = useRoleStore((state) => state.role);
   const toggleExploreContent = useToggleExploreContent();
   const collectionQuery = useSharedCollection(token);
   const collection = collectionQuery.data?.data;
@@ -362,6 +364,20 @@ export default function SharedCollectionView({
                 />
               </span>
             </p>
+            <CollectionAddToCartButton
+              collectionId={collection.id}
+              ownerId={collection.ownerId}
+              price={collection.price}
+              currency={collection.currency}
+              title={collection.title}
+              imageUrl={collection.imageUrl}
+              bannerUrl={collection.bannerUrl}
+              artistFirstName={collection.firstName}
+              artistLastName={collection.lastName}
+              activeRole={activeRole}
+              isAuthenticated={isAuthenticated}
+              viewerId={viewer?.id}
+            />
             <button
               type="button"
               onClick={requireLogin}

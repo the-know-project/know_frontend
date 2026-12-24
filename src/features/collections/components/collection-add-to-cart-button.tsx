@@ -86,7 +86,7 @@ export default function CollectionAddToCartButton({
           fontWeight: "var(--weight-display)",
         },
       });
-    } catch {
+    } catch (error) {
       toast.error(
         "Could not add this collection to your cart. Please try again.",
         {

@@ -46,6 +46,7 @@ import UploadCanvas, {
 import type { CollectionAsset } from "../types/collection.types";
 import CollectionPublicLinkDialog from "./collection-public-link-dialog";
 import CollectionNotificationPortal from "./collection-notification-portal";
+import CollectionAddToCartButton from "./collection-add-to-cart-button";
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
@@ -86,7 +87,7 @@ function CollectionAssetLikeButton({
       aria-pressed={isLiked}
       aria-label={`${isLiked ? "Unlike" : "Like"} ${artTitle}`}
       title={`${isLiked ? "Unlike" : "Like"} ${artTitle}`}
-      className="inline-flex items-center gap-1 rounded-pill px-2 py-1 text-text-secondary transition hover:text-action-surface focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-pill text-text-secondary hover:text-action-surface focus-visible:ring-action-surface inline-flex items-center gap-1 px-2 py-1 transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
     >
       {isLiked ? (
         <IconThumbUpFilled
@@ -168,7 +169,7 @@ function CollectionAssetActionsToggle({
         aria-label={isOpen ? "Close asset actions" : "Open asset actions"}
         aria-expanded={isOpen}
         aria-controls={menuId}
-        className="group flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border border-border-inverse bg-surface-inverse/85 text-text-inverse shadow-floating backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-surface-inverse focus-visible:ring-2 focus-visible:ring-text-inverse focus-visible:ring-offset-2 focus-visible:ring-offset-surface-inverse focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
+        className="group border-border-inverse bg-surface-inverse/85 text-text-inverse shadow-floating hover:bg-surface-inverse focus-visible:ring-text-inverse focus-visible:ring-offset-surface-inverse flex h-10 w-10 touch-manipulation items-center justify-center rounded-full border backdrop-blur-md transition duration-200 hover:scale-105 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none active:scale-95 disabled:cursor-not-allowed disabled:opacity-50"
       >
         <Ellipsis className="h-5 w-5 transition-transform group-hover:rotate-90" />
       </button>
@@ -181,32 +182,32 @@ function CollectionAssetActionsToggle({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.98 }}
             transition={{ duration: 0.16, ease: "easeOut" }}
-            className="absolute top-12 left-0 z-40 w-60 origin-top-left overflow-hidden rounded-panel border border-border-subtle bg-surface-raised/95 p-1.5 text-text-primary shadow-floating backdrop-blur-xl"
+            className="rounded-panel border-border-subtle bg-surface-raised/95 text-text-primary shadow-floating absolute top-12 left-0 z-40 w-60 origin-top-left overflow-hidden border p-1.5 backdrop-blur-xl"
           >
             <div className="flex items-center justify-between px-3 pt-2 pb-2">
               <div>
-                <p className="font-display text-caption tracking-[0.12em] text-text-muted uppercase">
+                <p className="font-display text-caption text-text-muted tracking-[0.12em] uppercase">
                   Collection asset
                 </p>
-                <p className="font-body mt-0.5 text-caption text-text-muted">
+                <p className="font-body text-caption text-text-muted mt-0.5">
                   Manage this asset
                 </p>
               </div>
             </div>
 
             {confirmDelete ? (
-              <div className="space-y-2 rounded-card bg-status-danger/10 p-3">
-                <p className="font-display text-caption font-semibold tracking-wider text-status-danger">
+              <div className="rounded-card bg-status-danger/10 space-y-2 p-3">
+                <p className="font-display text-caption text-status-danger font-semibold tracking-wider">
                   Remove this asset?
                 </p>
-                <p className="font-body text-caption leading-4 text-status-danger">
+                <p className="font-body text-caption text-status-danger leading-4">
                   “{assetTitle}” will be removed from this collection.
                 </p>
                 <div className="flex gap-2">
                   <button
                     type="button"
                     onClick={() => setConfirmDelete(false)}
-                    className="font-display flex min-h-9 flex-1 items-center justify-center gap-1 rounded-control border border-status-danger/30 bg-surface-raised text-caption font-semibold tracking-wider text-text-secondary transition-colors hover:bg-status-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-status-danger"
+                    className="font-display rounded-control border-status-danger/30 bg-surface-raised text-caption text-text-secondary hover:bg-status-danger/10 focus-visible:outline-status-danger flex min-h-9 flex-1 items-center justify-center gap-1 border font-semibold tracking-wider transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <X className="h-3.5 w-3.5" /> Keep it
                   </button>
@@ -216,7 +217,7 @@ function CollectionAssetActionsToggle({
                       onRemove();
                       closeMenu();
                     }}
-                    className="font-display flex min-h-9 flex-1 items-center justify-center gap-1 rounded-control bg-status-danger-surface text-caption font-semibold tracking-wider text-white transition-colors hover:bg-status-danger-surface/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-status-danger"
+                    className="font-display rounded-control bg-status-danger-surface text-caption hover:bg-status-danger-surface/90 focus-visible:outline-status-danger flex min-h-9 flex-1 items-center justify-center gap-1 font-semibold tracking-wider text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
                   >
                     <Trash2 className="h-3.5 w-3.5" /> Remove
                   </button>
@@ -230,15 +231,15 @@ function CollectionAssetActionsToggle({
                     onEdit();
                     closeMenu();
                   }}
-                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none"
+                  className="font-body rounded-control text-body-sm hover:bg-surface-subtle focus-visible:bg-surface-subtle flex min-h-10 w-full items-center gap-3 px-3 text-left font-medium capitalize transition-colors focus-visible:outline-none"
                 >
-                  <Pencil className="h-4 w-4 text-text-muted" />
+                  <Pencil className="text-text-muted h-4 w-4" />
                   <span>Edit asset</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-status-danger capitalize transition-colors hover:bg-status-danger/10 focus-visible:bg-status-danger/10 focus-visible:outline-none"
+                  className="font-body rounded-control text-body-sm text-status-danger hover:bg-status-danger/10 focus-visible:bg-status-danger/10 flex min-h-10 w-full items-center gap-3 px-3 text-left font-medium capitalize transition-colors focus-visible:outline-none"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Remove from collection</span>
@@ -411,7 +412,7 @@ export default function CollectionDetail({ collectionId }: Props) {
 
   if (collectionQuery.isError || !collection)
     return (
-      <main className="font-display flex items-center justify-center p-10 text-center tracking-wider text-text-secondary">
+      <main className="font-display text-text-secondary flex items-center justify-center p-10 text-center tracking-wider">
         Collection could not be loaded.
       </main>
     );
@@ -589,7 +590,7 @@ export default function CollectionDetail({ collectionId }: Props) {
 
   const tagsContent = (
     <div
-      className="mt-3 flex w-full flex-wrap items-center gap-2 rounded-card bg-surface-subtle px-3 py-3"
+      className="rounded-card bg-surface-subtle mt-3 flex w-full flex-wrap items-center gap-2 px-3 py-3"
       aria-label="Collection tags"
     >
       {displayedTags.map((tag, index) => (
@@ -603,9 +604,9 @@ export default function CollectionDetail({ collectionId }: Props) {
             delay: Math.min(index, 8) * 0.12,
             ease: "easeOut",
           }}
-          className="font-display inline-flex min-h-8 items-center gap-2 rounded-pill border border-border-subtle bg-surface-raised px-3 py-1 text-caption font-medium tracking-widest text-text-secondary"
+          className="font-display rounded-pill border-border-subtle bg-surface-raised text-caption text-text-secondary inline-flex min-h-8 items-center gap-2 border px-3 py-1 font-medium tracking-widest"
         >
-          <Tag className="h-4 w-4 text-text-muted" aria-hidden="true" />
+          <Tag className="text-text-muted h-4 w-4" aria-hidden="true" />
           {tag}
           {owner && collectionTags.includes(tag) && (
             <button
@@ -614,7 +615,7 @@ export default function CollectionDetail({ collectionId }: Props) {
               onClick={() =>
                 setTags(collectionTags.filter((item) => item !== tag))
               }
-              className="rounded-full p-1 text-text-muted transition hover:bg-border-subtle hover:text-text-primary"
+              className="text-text-muted hover:bg-border-subtle hover:text-text-primary rounded-full p-1 transition"
             >
               <X className="h-3 w-3" aria-hidden="true" />
             </button>
@@ -635,7 +636,7 @@ export default function CollectionDetail({ collectionId }: Props) {
               ease: "easeOut",
             }}
             onClick={() => setTagInputOpen((open) => !open)}
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed border-border-strong text-text-secondary hover:bg-surface-raised"
+            className="border-border-strong text-text-secondary hover:bg-surface-raised inline-flex h-8 w-8 items-center justify-center rounded-full border border-dashed"
           >
             <Plus className="h-4 w-4" aria-hidden="true" />
           </motion.button>
@@ -659,7 +660,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 type="button"
                 disabled={!tagInput.trim()}
                 onClick={addTag}
-                className="font-display rounded-control bg-action-surface px-3 text-caption tracking-wider text-white hover:bg-action-surface-hover disabled:opacity-50"
+                className="font-display rounded-control bg-action-surface text-caption hover:bg-action-surface-hover px-3 tracking-wider text-white disabled:opacity-50"
               >
                 Add
               </button>
@@ -671,8 +672,8 @@ export default function CollectionDetail({ collectionId }: Props) {
   );
 
   return (
-    <main className="min-h-screen bg-surface-raised text-text-primary">
-      <div className="group relative h-56 bg-border-subtle sm:h-72">
+    <main className="bg-surface-raised text-text-primary min-h-screen">
+      <div className="group bg-border-subtle relative h-56 sm:h-72">
         {(bannerPreview || collection.bannerUrl) && (
           <Image
             src={bannerPreview || collection.bannerUrl!}
@@ -733,11 +734,11 @@ export default function CollectionDetail({ collectionId }: Props) {
           )}
         </div>
       </div>
-      <section className="page-container relative z-10 pb-section-compact">
+      <section className="page-container pb-section-compact relative z-10">
         <div
           className={`relative -mt-12 ${owner ? "flex items-end gap-4" : ""}`}
         >
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-card border-4 border-white bg-border-strong shadow-sm">
+          <div className="rounded-card bg-border-strong relative h-24 w-24 shrink-0 overflow-hidden border-4 border-white shadow-sm">
             {(profilePreview || collection.imageUrl) && (
               <Image
                 src={profilePreview || collection.imageUrl!}
@@ -777,7 +778,8 @@ export default function CollectionDetail({ collectionId }: Props) {
                   {collection.username ? ` · @${collection.username}` : ""}
                 </p>
                 <p className="font-body text-caption text-text-muted uppercase">
-                  Published {new Date(collection.createdAt).toLocaleDateString()}
+                  Published{" "}
+                  {new Date(collection.createdAt).toLocaleDateString()}
                 </p>
               </div>
               <CollectionNotificationPortal
@@ -795,7 +797,8 @@ export default function CollectionDetail({ collectionId }: Props) {
                   {collection.username ? ` · @${collection.username}` : ""}
                 </p>
                 <p className="font-body text-caption text-text-muted uppercase">
-                  Published {new Date(collection.createdAt).toLocaleDateString()}
+                  Published{" "}
+                  {new Date(collection.createdAt).toLocaleDateString()}
                 </p>
               </div>
               <motion.button
@@ -818,13 +821,13 @@ export default function CollectionDetail({ collectionId }: Props) {
                     ? "Unlike collection"
                     : "Like collection"
                 }
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-status-danger transition hover:text-status-danger/80 focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:outline-none disabled:opacity-60"
+                className="text-status-danger hover:text-status-danger/80 focus-visible:ring-status-danger inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 transition focus-visible:ring-2 focus-visible:outline-none disabled:opacity-60"
               >
                 <Heart
                   aria-hidden="true"
                   className={`h-5 w-5 ${collection.isLikedByUser ? "fill-status-danger text-status-danger" : "text-status-danger"}`}
                 />
-                <span className="font-body text-caption font-bold uppercase sm:text-body-sm">
+                <span className="font-body text-caption sm:text-body-sm font-bold uppercase">
                   {formatMetricCount(collection.numOfLikes, "like")}
                 </span>
               </motion.button>
@@ -857,7 +860,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
                 {tagsContent}
                 {isFiatCurrency(collection.currency) && (
-                  <label className="font-heading block items-center gap-2 rounded-control border border-border-subtle p-3 text-body-sm text-text-secondary">
+                  <label className="font-heading rounded-control border-border-subtle text-body-sm text-text-text-primary block items-center gap-2 border p-3">
                     Collection currency
                     <select
                       value={collectionCurrency}
@@ -872,13 +875,13 @@ export default function CollectionDetail({ collectionId }: Props) {
                       <option value="NGN">NGN</option>
                       <option value="EUR">EUR</option>
                     </select>
-                    <span className="font-body mt-1 block text-caption text-text-muted">
+                    <span className="font-body text-caption text-text-muted mt-1 block">
                       Sets the default display currency for this collection and
                       its assets.
                     </span>
                   </label>
                 )}
-                <div className="grid gap-3 rounded-control bg-surface-subtle p-3 sm:grid-cols-2">
+                <div className="rounded-control bg-surface-subtle grid gap-3 p-3 sm:grid-cols-2">
                   <label className="font-body text-caption text-text-secondary uppercase">
                     Horizontal banner position:{" "}
                     {bannerPositionX ?? collection.bannerPositionX ?? 50}%
@@ -918,8 +921,8 @@ export default function CollectionDetail({ collectionId }: Props) {
                     />
                   </label>
                 </div>
-                <div className="rounded-control border border-border-subtle p-3">
-                  <label className="font-heading flex items-center gap-2 text-body-sm text-text-secondary">
+                <div className="rounded-control border-border-subtle border p-3">
+                  <label className="font-heading text-body-sm text-text-primary flex items-center gap-2">
                     <input
                       type="checkbox"
                       checked={collection.isPrivacyToggled}
@@ -927,12 +930,12 @@ export default function CollectionDetail({ collectionId }: Props) {
                       onChange={(event) =>
                         handlePrivacyToggle(event.target.checked)
                       }
-                      className="h-5 w-5 accent-action-surface"
+                      className="accent-action-surface h-5 w-5"
                       aria-label="Keep this collection private"
                     />
                     Keep this collection private
                   </label>
-                  <p className="font-body mt-1 text-caption leading-5 text-text-muted">
+                  <p className="font-body text-caption text-text-muted mt-1 leading-5">
                     Private collections are hidden from public listings and
                     detail. Each asset keeps its own visibility setting.
                   </p>
@@ -951,17 +954,17 @@ export default function CollectionDetail({ collectionId }: Props) {
               </form>
             ) : (
               <>
-                <h1 className="font-heading text-heading-2 font-bold text-text-primary">
+                <h1 className="font-heading text-heading-2 text-text-primary font-bold">
                   {collection.title}
                 </h1>
-                <p className="font-body mt-3 text-body-sm font-light whitespace-pre-wrap text-text-secondary">
+                <p className="font-body text-body-sm text-text-secondary mt-3 font-light whitespace-pre-wrap">
                   {collection.description}
                 </p>
                 {tagsContent}
               </>
             )}
           </div>
-          <aside className="rounded-card bg-surface-subtle p-4 text-body-sm font-medium">
+          <aside className="rounded-card bg-surface-subtle text-body-sm p-4 font-medium">
             <motion.div
               initial="hidden"
               whileInView="visible"
@@ -970,7 +973,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 hidden: {},
                 visible: { transition: { staggerChildren: 0.12 } },
               }}
-              className="flex flex-wrap items-center gap-2 text-text-secondary"
+              className="text-text-secondary flex flex-wrap items-center gap-2"
             >
               <motion.div
                 variants={{
@@ -980,8 +983,11 @@ export default function CollectionDetail({ collectionId }: Props) {
                 transition={{ duration: 0.35, ease: "easeOut" }}
                 className="flex items-center gap-2"
               >
-                <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
-                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
+                <Images
+                  aria-hidden="true"
+                  className="text-action-surface h-4 w-4"
+                />
+                <span className="font-body text-caption text-text-secondary sm:text-body-sm uppercase">
                   {formatMetricCount(collection.numOfArt, "asset")}
                 </span>
               </motion.div>
@@ -996,8 +1002,8 @@ export default function CollectionDetail({ collectionId }: Props) {
                 transition={{ duration: 0.35, ease: "easeOut" }}
                 className="flex items-center gap-2"
               >
-                <Eye aria-hidden="true" className="h-4 w-4 text-status-info" />
-                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
+                <Eye aria-hidden="true" className="text-status-info h-4 w-4" />
+                <span className="font-body text-caption text-text-secondary sm:text-body-sm uppercase">
                   {formatMetricCount(collection.numOfViews, "view")}
                 </span>
               </motion.div>
@@ -1013,8 +1019,11 @@ export default function CollectionDetail({ collectionId }: Props) {
                   transition={{ duration: 0.35, ease: "easeOut" }}
                   className="flex items-center gap-2"
                 >
-                  <Heart aria-hidden="true" className="h-4 w-4 text-status-danger" />
-                  <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
+                  <Heart
+                    aria-hidden="true"
+                    className="text-status-danger h-4 w-4"
+                  />
+                  <span className="font-body text-caption text-text-secondary sm:text-body-sm uppercase">
                     {formatMetricCount(collection.numOfLikes, "like")}
                   </span>
                 </motion.div>
@@ -1023,7 +1032,7 @@ export default function CollectionDetail({ collectionId }: Props) {
             {collectionLike.isError && (
               <p
                 role="alert"
-                className="font-display mt-2 text-caption tracking-wider text-status-danger"
+                className="font-display text-caption text-status-danger mt-2 tracking-wider"
               >
                 Could not update the collection like. Please try again.
               </p>
@@ -1031,9 +1040,9 @@ export default function CollectionDetail({ collectionId }: Props) {
             <p className="mt-5 flex items-center gap-2 lg:mt-10">
               <DollarSign
                 aria-hidden="true"
-                className="h-4 w-4 text-status-success"
+                className="text-status-success h-4 w-4"
               />
-              <span className="font-heading text-body-sm text-text-secondary capitalize">
+              <span className="font-heading text-body-sm text-text-primary capitalize">
                 Collection price:{" "}
                 <CurrencyPrice
                   amount={collection.price}
@@ -1044,9 +1053,26 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
               </span>
             </p>
+            <CollectionAddToCartButton
+              collectionId={collection.id}
+              ownerId={collection.ownerId}
+              price={collection.price}
+              currency={collection.currency}
+              title={collection.title}
+              imageUrl={collection.imageUrl}
+              bannerUrl={collection.bannerUrl}
+              artistFirstName={collection.firstName}
+              artistLastName={collection.lastName}
+              activeRole={role}
+              isAuthenticated={isAuthenticated}
+              viewerId={viewerId}
+            />
             <p className="mt-2 flex items-center gap-2">
-              <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
-              <span className="font-heading text-body-sm text-text-secondary capitalize">
+              <Images
+                aria-hidden="true"
+                className="text-action-surface h-4 w-4"
+              />
+              <span className="font-heading text-body-sm text-text-primary capitalize">
                 Asset price total:{" "}
                 {displayAssetPriceTotal === null ? (
                   <span className="font-medium normal-case">
@@ -1066,9 +1092,9 @@ export default function CollectionDetail({ collectionId }: Props) {
             <p className="mt-2 flex items-center gap-2">
               <TrendingUp
                 aria-hidden="true"
-                className="h-4 w-4 text-status-warning"
+                className="text-status-warning h-4 w-4"
               />
-              <span className="font-heading text-body-sm text-text-secondary capitalize">
+              <span className="font-heading text-body-sm text-text-primary capitalize">
                 Completed sales:{" "}
                 <CurrencyPrice
                   amount={collection.completedSalesVolume}
@@ -1083,7 +1109,7 @@ export default function CollectionDetail({ collectionId }: Props) {
         </div>
         <section
           aria-label="Filter collection assets"
-          className="relative mt-section-compact flex w-full flex-col gap-2 lg:mt-section"
+          className="mt-section-compact lg:mt-section relative flex w-full flex-col gap-2"
         >
           <div
             className={
@@ -1096,7 +1122,7 @@ export default function CollectionDetail({ collectionId }: Props) {
               <button
                 type="button"
                 onClick={() => setAssetPickerOpen(true)}
-                className="font-display col-start-1 row-start-1 inline-flex min-h-9 w-fit items-center justify-center gap-1 rounded-control bg-action-surface px-2 py-1 text-body-sm font-normal tracking-wider whitespace-nowrap text-white transition-transform duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 lg:px-3 lg:py-2 lg:text-body"
+                className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover lg:text-body col-start-1 row-start-1 inline-flex min-h-9 w-fit items-center justify-center gap-1 px-2 py-1 font-normal tracking-wider whitespace-nowrap text-white transition-transform duration-300 hover:scale-105 active:scale-95 lg:px-3 lg:py-2"
               >
                 <ImagePlus className="h-3.5 w-3.5 lg:h-5 lg:w-5" />
                 Add assets
@@ -1120,14 +1146,14 @@ export default function CollectionDetail({ collectionId }: Props) {
                             : [...current, category],
                         )
                       }
-                      className={`font-display group inline-flex w-fit flex-shrink-0 rounded-control border border-border-strong px-2 py-1 text-body-sm font-normal tracking-wider text-nowrap capitalize transition-all duration-300 hover:scale-105 active:scale-95 lg:px-3 lg:py-2 lg:text-body ${selected ? "border-action-surface bg-action-surface text-white" : "text-text-secondary"}`}
+                      className={`font-display group rounded-control border-border-strong text-body-sm lg:text-body inline-flex w-fit flex-shrink-0 border px-2 py-1 font-normal tracking-wider text-nowrap capitalize transition-all duration-300 hover:scale-105 active:scale-95 lg:px-3 lg:py-2 ${selected ? "border-action-surface bg-action-surface text-white" : "text-text-secondary"}`}
                     >
                       {category}
                     </button>
                   );
                 })}
                 {categoriesQuery.isError && (
-                  <p className="font-display text-body-sm tracking-wider text-status-danger">
+                  <p className="font-display text-body-sm text-status-danger tracking-wider">
                     Categories could not be loaded.
                   </p>
                 )}
@@ -1149,7 +1175,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     setDateSort(null);
                     setPriceTier(null);
                   }}
-                  className="font-display min-h-9 rounded-control px-2 text-body-sm tracking-wider text-action-strong underline underline-offset-2 hover:text-action-hover"
+                  className="font-display rounded-control text-body-sm text-action-strong hover:text-action-hover min-h-9 px-2 tracking-wider underline underline-offset-2"
                 >
                   Clear all
                 </button>
@@ -1158,7 +1184,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 type="button"
                 aria-expanded={filtersOpen}
                 onClick={() => setFiltersOpen((open) => !open)}
-                className={`font-display inline-flex min-h-9 w-fit items-center justify-center gap-1 rounded-control bg-action-surface px-2 py-1 text-body-sm font-normal tracking-wider whitespace-nowrap text-white transition-transform duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 lg:px-3 lg:py-2 lg:text-body ${owner ? "" : "ml-auto"}`}
+                className={`font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover lg:text-body inline-flex min-h-9 w-fit items-center justify-center gap-1 px-2 py-1 font-normal tracking-wider whitespace-nowrap text-white transition-transform duration-300 hover:scale-105 active:scale-95 lg:px-3 lg:py-2 ${owner ? "" : "ml-auto"}`}
               >
                 <SlidersHorizontal
                   className="h-3.5 w-3.5 text-white lg:h-5 lg:w-5"
@@ -1178,7 +1204,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                   setDateSort(null);
                   setPriceTier(null);
                 }}
-                className="font-display min-h-9 rounded-control px-2 text-body-sm tracking-wider text-action-strong underline underline-offset-2 hover:text-action-hover"
+                className="font-display rounded-control text-body-sm text-action-strong hover:text-action-hover min-h-9 px-2 tracking-wider underline underline-offset-2"
               >
                 Clear all
               </button>
@@ -1210,7 +1236,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     }}
                     className="flex flex-shrink-0 flex-col items-start"
                   >
-                    <legend className="font-body mb-2 text-body-sm font-semibold text-text-primary">
+                    <legend className="font-body text-body-sm text-text-primary mb-2 font-semibold">
                       Availability
                     </legend>
                     <div className="flex items-center gap-[3px] sm:gap-2">
@@ -1227,7 +1253,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                               current === value ? null : value,
                             )
                           }
-                          className={`font-display flex flex-shrink-0 items-center rounded-control px-2.5 py-2 text-caption tracking-wider whitespace-nowrap transition-all duration-300 sm:text-body-sm ${availabilityFilter === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
+                          className={`font-display rounded-control text-caption sm:text-body-sm flex flex-shrink-0 items-center px-2.5 py-2 tracking-wider whitespace-nowrap transition-all duration-300 ${availabilityFilter === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
                         >
                           {label}
                         </button>
@@ -1247,7 +1273,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     }}
                     className="flex flex-shrink-0 flex-col items-start"
                   >
-                    <legend className="font-body mb-2 text-body-sm font-semibold text-text-primary">
+                    <legend className="font-body text-body-sm text-text-primary mb-2 font-semibold">
                       Date added
                     </legend>
                     <div className="flex items-center gap-[3px] sm:gap-2">
@@ -1266,7 +1292,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                                 : (value as "latest" | "oldest"),
                             )
                           }
-                          className={`font-display flex flex-shrink-0 items-center rounded-control px-2.5 py-2 text-caption tracking-wider whitespace-nowrap transition-all duration-300 sm:text-body-sm ${dateSort === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
+                          className={`font-display rounded-control text-caption sm:text-body-sm flex flex-shrink-0 items-center px-2.5 py-2 tracking-wider whitespace-nowrap transition-all duration-300 ${dateSort === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
                         >
                           {label}
                         </button>
@@ -1286,7 +1312,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     }}
                     className="flex flex-shrink-0 flex-col items-start"
                   >
-                    <legend className="font-body mb-2 text-body-sm font-semibold text-text-primary">
+                    <legend className="font-body text-body-sm text-text-primary mb-2 font-semibold">
                       Price
                     </legend>
                     <div className="flex items-center gap-[3px] sm:gap-2">
@@ -1306,7 +1332,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                                 : (value as "middle" | "high" | "premium"),
                             )
                           }
-                          className={`font-display flex flex-shrink-0 items-center rounded-control px-2.5 py-2 text-caption tracking-wider whitespace-nowrap transition-all duration-300 sm:text-body-sm ${priceTier === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
+                          className={`font-display rounded-control text-caption sm:text-body-sm flex flex-shrink-0 items-center px-2.5 py-2 tracking-wider whitespace-nowrap transition-all duration-300 ${priceTier === value ? "bg-action-surface text-white" : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"}`}
                         >
                           {label}
                         </button>
@@ -1320,7 +1346,7 @@ export default function CollectionDetail({ collectionId }: Props) {
         </section>
 
         {isFiatCurrency(collection.currency) && (
-          <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-card border border-border-subtle bg-surface-subtle px-4 py-3">
+          <div className="rounded-card border-border-subtle bg-surface-subtle mt-5 flex flex-wrap items-center justify-between gap-3 border px-4 py-3">
             <p className="font-body text-caption text-text-secondary sm:text-body-sm">
               Choose how prices appear across this collection.
             </p>
@@ -1332,7 +1358,7 @@ export default function CollectionDetail({ collectionId }: Props) {
             {currencyRatesQuery.isError && (
               <p
                 role="status"
-                className="font-body w-full text-caption text-status-warning"
+                className="font-body text-caption text-status-warning w-full"
               >
                 Exchange rates are unavailable; prices remain in their listed
                 currencies.
@@ -1344,7 +1370,7 @@ export default function CollectionDetail({ collectionId }: Props) {
         {removeAsset.isError && (
           <p
             role="alert"
-            className="font-display mt-4 text-body-sm tracking-wider text-status-danger"
+            className="font-display text-body-sm text-status-danger mt-4 tracking-wider"
           >
             Could not remove this asset from the collection. Please try again.
           </p>
@@ -1372,7 +1398,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                   type="button"
                   onClick={() => openAssetDetails(asset)}
                   aria-label={`View details for ${asset.artTitle}`}
-                  className="artwork-oak-frame group relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none active:scale-[0.99]"
+                  className="artwork-oak-frame group focus-visible:ring-action-surface relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99]"
                 >
                   <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
                     {asset.assetUrl && (
@@ -1388,10 +1414,10 @@ export default function CollectionDetail({ collectionId }: Props) {
                 </button>
                 <div className="flex items-center justify-between gap-3 p-3">
                   <div>
-                    <h2 className="font-heading text-body-lg font-semibold text-text-primary">
+                    <h2 className="font-heading text-body-lg text-text-primary font-semibold">
                       {asset.artTitle}
                     </h2>
-                    <p className="font-body text-caption font-light text-text-muted uppercase">
+                    <p className="font-body text-caption text-text-muted font-light uppercase">
                       <CurrencyPrice
                         amount={asset.artPrice}
                         sourceCurrency={asset.artCurrency ?? "NGN"}
