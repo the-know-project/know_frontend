@@ -167,7 +167,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
                     showEditControls && isEditProfileToggled ? "blur-xs" : ""
                   }`}
                 />
-                <span className="font-grotesk pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pt-8 pb-3 text-left text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+                <span className="font-body pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-3 pt-8 pb-3 text-left text-xs font-medium text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   View artwork
                 </span>
               </button>
