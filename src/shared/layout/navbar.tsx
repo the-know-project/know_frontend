@@ -56,7 +56,7 @@ export default function Nav() {
           <NavbarLogo />
           <NavItems
             items={INavItems}
-            className="font-body text-body font-medium text-text-inverse"
+            className="font-display text-display text-text-inverse font-medium tracking-wider"
             onSmoothScroll={handleSmoothScroll}
           />
 
@@ -83,15 +83,16 @@ export default function Nav() {
           <MobileNavMenu
             isOpen={isMobileMenuOpen}
             onClose={() => setIsMobileMenuOpen(false)}
+            className="mt-5"
           >
             {INavItems.map((item, idx) => (
               <a
                 key={`mobile-link-${idx}`}
                 href={item.link}
                 onClick={(e) => handleSmoothScroll(e, item.link)}
-                className="relative text-text-inverse"
+                className="text-text-inverse relative"
               >
-                <span className="font-grotesk block">{item.name}</span>
+                <span className="font-display block">{item.name}</span>
               </a>
             ))}
 
