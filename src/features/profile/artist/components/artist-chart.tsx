@@ -42,15 +42,15 @@ const ArtistChart = () => {
       <Card>
         <CardHeader>
           <div className="flex items-center justify-between">
-            <div className="h-8 w-32 animate-pulse rounded bg-gray-200" />
+            <div className="h-8 w-32 animate-pulse rounded-control bg-border-subtle" />
             <div className="flex gap-2">
-              <div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />
-              <div className="h-9 w-20 animate-pulse rounded-md bg-gray-200" />
+              <div className="h-9 w-20 animate-pulse rounded-control bg-border-subtle" />
+              <div className="h-9 w-20 animate-pulse rounded-control bg-border-subtle" />
             </div>
           </div>
         </CardHeader>
         <CardContent>
-          <div className="h-64 animate-pulse rounded bg-gray-100" />
+          <div className="h-64 animate-pulse rounded-control bg-surface-subtle" />
         </CardContent>
       </Card>
     );
@@ -60,7 +60,7 @@ const ArtistChart = () => {
     return (
       <Card>
         <CardHeader>
-          <CardTitle className="text-red-500">Failed to load stats</CardTitle>
+          <CardTitle className="text-status-danger">Failed to load stats</CardTitle>
           <CardDescription>
             {error instanceof Error ? error.message : "An error occurred"}
           </CardDescription>
@@ -75,7 +75,7 @@ const ArtistChart = () => {
         <div className="flex items-center justify-between">
           <div>
             <div className="mb-2 flex items-center gap-2">
-              <CardTitle className="font-grotesk text-[20px] text-neutral-800 capitalize md:text-[24px]">
+              <CardTitle className="font-heading text-stat text-text-primary capitalize">
                 ${totalRevenue.toLocaleString()}
               </CardTitle>
             </div>
@@ -89,20 +89,20 @@ const ArtistChart = () => {
           <div className="flex gap-2">
             <button
               onClick={() => setPeriod("monthly")}
-              className={`font-bebas rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+              className={`font-display rounded-control px-4 py-2 text-body-sm font-medium transition-colors ${
                 period === "monthly"
-                  ? "bg-black text-white"
-                  : "bg-gray-100 text-neutral-600 hover:bg-gray-200"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"
               }`}
             >
               Monthly
             </button>
             <button
               onClick={() => setPeriod("yearly")}
-              className={`font-bebas rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+              className={`font-display rounded-control px-4 py-2 text-body-sm font-medium transition-colors ${
                 period === "yearly"
-                  ? "bg-black text-white"
-                  : "bg-gray-100 text-neutral-600 hover:bg-gray-200"
+                  ? "bg-primary text-primary-foreground"
+                  : "bg-surface-subtle text-text-secondary hover:bg-border-subtle"
               }`}
             >
               Yearly
@@ -128,7 +128,7 @@ const ArtistChart = () => {
                 tickLine={false}
                 axisLine={false}
                 tickMargin={8}
-                className="font-bricolage font-medium text-[#666666]"
+                className="font-data font-medium text-text-secondary"
                 tickFormatter={(value) => value.slice(0, 3)}
               />
               <ChartTooltip
@@ -145,7 +145,7 @@ const ArtistChart = () => {
             </LineChart>
           </ChartContainer>
         ) : (
-          <div className="font-grotesk flex h-64 items-center justify-center text-sm font-light text-[#666666] capitalize sm:text-[16px]">
+          <div className="body-copy-muted flex h-64 items-center justify-center text-center capitalize sm:text-body">
             No revenue data available for this period
           </div>
         )}
@@ -153,20 +153,20 @@ const ArtistChart = () => {
 
       {percentageChange !== 0 && (
         <CardFooter>
-          <div className="flex w-full items-start gap-2 text-sm">
+          <div className="flex w-full items-start gap-2 text-body-sm">
             <div className="grid gap-2">
               <div className="flex items-center gap-2 leading-none font-medium">
                 {isPositive ? (
                   <>
                     Trending up by {Math.abs(percentageChange).toFixed(1)}% this
                     period
-                    <TrendingUp className="h-4 w-4 text-green-500" />
+                    <TrendingUp className="h-4 w-4 text-status-success" />
                   </>
                 ) : (
                   <>
                     Trending down by {Math.abs(percentageChange).toFixed(1)}%
                     this period
-                    <TrendingDown className="h-4 w-4 text-red-500" />
+                    <TrendingDown className="h-4 w-4 text-status-danger" />
                   </>
                 )}
               </div>

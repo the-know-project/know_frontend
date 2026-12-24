@@ -10,8 +10,8 @@ import {
 
 export default function Footer() {
   return (
-    <footer className="flex w-full flex-col bg-black text-neutral-200">
-      <div className="flex w-full flex-col items-center justify-center px-6 py-10">
+    <footer className="flex w-full flex-col bg-black text-text-inverse-muted">
+      <div className="page-container section-spacing-compact flex w-full flex-col items-center justify-center">
         <div className="h-[50px]">
           <TextEffectWithExit text="Powered by stellar" />
         </div>
@@ -27,7 +27,7 @@ export default function Footer() {
             />
           </div>
 
-          <div className="font-grotesk flex flex-col gap-2 text-sm font-light text-neutral-200 capitalize lg:text-lg">
+          <div className="font-body flex flex-col gap-2 text-body-sm font-light capitalize lg:text-body-lg">
             {INavItems.map((item, index) => (
               <a key={index} href={item.link}>
                 {item.name}
@@ -40,34 +40,34 @@ export default function Footer() {
               <IconBrandInstagram
                 width={30}
                 height={30}
-                className="text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
+                className="text-text-inverse-muted transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
               />
             </a>
             <a href={SOCIALS.X} target="_blank">
               <IconBrandX
                 width={30}
                 height={30}
-                className="text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
+                className="text-text-inverse-muted transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
               />
             </a>
             <a href={SOCIALS.LINKEDIN} target="_blank">
               <IconBrandLinkedin
                 width={30}
                 height={30}
-                className="text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
+                className="text-text-inverse-muted transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
               />
             </a>
             <a href={SOCIALS.TIKTOK} target="_blank">
               <IconBrandTiktok
                 width={30}
                 height={30}
-                className="text-neutral-200 transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
+                className="text-text-inverse-muted transition-all duration-200 hover:scale-105 active:scale-95 lg:h-[50px] lg:w-[50px]"
               />
             </a>
           </div>
         </div>
 
-        <div className="font-grotesk mt-6 text-center text-sm font-light text-neutral-200 capitalize">
+        <div className="font-body mt-6 text-center text-body-sm font-light capitalize">
           &copy; {new Date().getFullYear()} All rights reserved.
         </div>
       </div>

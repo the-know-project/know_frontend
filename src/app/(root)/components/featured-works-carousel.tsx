@@ -122,7 +122,7 @@ export function FeaturedWorksCarousel() {
                             >
                               <Link
                                 href={`/login`}
-                                className="font-bebas relative inline-flex w-fit items-center gap-1 rounded-lg bg-black p-1 text-sm font-medium tracking-wider text-white capitalize outline outline-[#fff2f21f] transition-all duration-200"
+                                className="font-display relative inline-flex w-fit items-center gap-1 rounded-control bg-black p-1 text-body-sm font-medium tracking-wider text-white capitalize outline outline-white/10 transition-all duration-200"
                               >
                                 <IconShoppingCart className="text-white" />
                               </Link>

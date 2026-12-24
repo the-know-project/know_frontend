@@ -78,11 +78,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   const handleUnlistAsset = async () => {
     const unListingToastId = toast.loading("Unlisting Asset", {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -96,11 +96,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
           <ToastDescription description="Your asset has been unlisted successfully." />
         ),
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     } else {
@@ -111,11 +111,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
           <ToastDescription description="There was an error unlisting your asset. Please try again." />
         ),
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
     }
@@ -132,11 +132,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
       makePrivate ? "Making artwork private" : "Making artwork public",
       {
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "12px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast-compact)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       },
     );
@@ -150,11 +150,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
         id: toastId,
         icon: <ToastIcon />,
         style: {
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
 
@@ -170,11 +170,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
   const handleDeleteAsset = async () => {
     const deletingToastId = toast.loading("Deleting Asset", {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -188,11 +188,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
           <ToastDescription description="There was an error deleting your asset. Please try again." />
         ),
         style: {
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          fontFamily: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "600",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
         },
       });
       return;
@@ -205,11 +205,11 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
         <ToastDescription description="Your asset has been deleted successfully." />
       ),
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "15px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
   };
@@ -268,7 +268,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
           }
           aria-expanded={editToggled}
           aria-controls={`artwork-actions-${id}`}
-          className="group flex h-7 w-7 touch-manipulation items-center justify-center rounded-full border border-white/70 bg-neutral-950/75 text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-neutral-900 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/20 focus-visible:outline-none active:scale-95"
+          className="group flex h-7 w-7 touch-manipulation items-center justify-center rounded-full border border-border-inverse bg-surface-inverse/85 text-text-inverse shadow-floating backdrop-blur-md transition duration-200 hover:scale-105 hover:bg-surface-inverse focus-visible:ring-2 focus-visible:ring-text-inverse focus-visible:ring-offset-2 focus-visible:ring-offset-surface-inverse focus-visible:outline-none active:scale-95"
         >
           <MoreHorizontal className="h-5 w-5" />
         </button>
@@ -281,22 +281,22 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 6, scale: 0.98 }}
               transition={{ duration: 0.16, ease: "easeOut" }}
-              className="absolute top-12 left-0 z-40 w-60 origin-top-left overflow-hidden rounded-2xl border border-neutral-200/80 bg-white/95 p-1.5 text-neutral-900 shadow-2xl shadow-black/20 backdrop-blur-xl"
+              className="absolute top-12 left-0 z-40 w-60 origin-top-left overflow-hidden rounded-panel border border-border-subtle bg-surface-raised/95 p-1.5 text-text-primary shadow-floating backdrop-blur-xl"
             >
               <div className="flex items-center justify-between px-3 pt-2 pb-2">
                 <div>
-                  <p className="font-bebas text-xs tracking-[0.12em] text-neutral-500 uppercase">
+                  <p className="font-display text-caption tracking-[0.12em] text-text-muted uppercase">
                     Artwork actions
                   </p>
-                  <p className="font-grotesk mt-0.5 text-[11px] text-neutral-400">
+                  <p className="font-body mt-0.5 text-caption text-text-muted">
                     Manage your artwork
                   </p>
                 </div>
                 <span
                   className={`font-bebas rounded-full px-2 py-1 text-[10px] tracking-wider ${
                     isListed
-                      ? "bg-emerald-50 text-emerald-700"
-                      : "bg-neutral-100 text-neutral-500"
+                      ? "bg-status-success/10 text-status-success"
+                      : "bg-surface-subtle text-text-muted"
                   }`}
                 >
                   {isListed ? "Listed" : "Unlisted"}
@@ -309,12 +309,12 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                   disabled={isAssetUpdating}
                   aria-pressed={isPrivacyToggled}
                   onClick={() => void handlePrivacyToggle()}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:text-sm"
+                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isPrivacyToggled ? (
-                    <Eye className="h-4 w-4 text-neutral-500" />
+                    <Eye className="h-4 w-4 text-text-muted" />
                   ) : (
-                    <EyeOff className="h-4 w-4 text-neutral-500" />
+                    <EyeOff className="h-4 w-4 text-text-muted" />
                   )}
                   <span>
                     {isAssetUpdating
@@ -330,9 +330,9 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     onEditPost?.();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
+                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none"
                 >
-                  <Pencil className="h-4 w-4 text-neutral-500" />
+                  <Pencil className="h-4 w-4 text-text-muted" />
                   <span>Edit artwork</span>
                 </button>
                 <button
@@ -341,18 +341,18 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     onAddToCollection?.();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
+                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none"
                 >
-                  <FolderPlus className="h-4 w-4 text-neutral-500" />
+                  <FolderPlus className="h-4 w-4 text-text-muted" />
                   <span>Add to collection</span>
                 </button>
                 {isListed &&
                   currency !== "XLM" &&
                   (currencyEditorOpen ? (
-                    <div className="space-y-2 rounded-xl bg-neutral-50 p-3">
+                    <div className="space-y-2 rounded-card bg-surface-subtle p-3">
                       <label
                         htmlFor={`listing-currency-${id}`}
-                        className="font-grotesk block text-xs font-medium text-neutral-800"
+                        className="font-body block text-caption font-medium text-text-primary"
                       >
                         Listing currency
                       </label>
@@ -364,7 +364,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                             event.target.value as FiatCurrency,
                           )
                         }
-                        className="font-grotesk min-h-10 w-full rounded-lg border border-neutral-200 bg-white px-2 text-sm focus:border-neutral-500 focus:outline-none"
+                        className="font-body min-h-10 w-full rounded-control border border-border-subtle bg-surface-raised px-2 text-body-sm text-text-primary focus:border-action focus:outline-none"
                       >
                         <option value="USD">USD</option>
                         <option value="NGN">NGN</option>
@@ -374,7 +374,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                         <button
                           type="button"
                           onClick={() => setCurrencyEditorOpen(false)}
-                          className="font-bebas min-h-9 flex-1 rounded-lg border border-neutral-200 bg-white text-xs font-medium tracking-wider text-neutral-700 hover:bg-neutral-100"
+                          className="font-display min-h-9 flex-1 rounded-control border border-border-subtle bg-surface-raised text-caption font-medium tracking-wider text-text-secondary hover:bg-surface-subtle"
                         >
                           Cancel
                         </button>
@@ -382,7 +382,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                           type="button"
                           disabled={isAssetUpdating}
                           onClick={() => void handleSaveCurrency()}
-                          className="font-bebas min-h-9 flex-1 rounded-lg bg-[#1E3A8A] text-xs font-medium tracking-wider text-white transition-all hover:scale-105 active:scale-95 disabled:opacity-50"
+                          className="app-button-action min-h-9 flex-1 text-caption transition-transform hover:scale-105 active:scale-95 disabled:opacity-50"
                         >
                           Update
                         </button>
@@ -392,9 +392,9 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     <button
                       type="button"
                       onClick={() => setCurrencyEditorOpen(true)}
-                      className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
+                      className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none"
                     >
-                      <Store className="h-4 w-4 text-neutral-500" />
+                      <Store className="h-4 w-4 text-text-muted" />
                       <span>Change listing currency</span>
                     </button>
                   ))}
@@ -405,31 +405,31 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                     else handleListToggle();
                     closeMenu();
                   }}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium capitalize transition-colors hover:bg-neutral-100 focus-visible:bg-neutral-100 focus-visible:outline-none sm:text-sm"
+                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-text-secondary capitalize transition-colors hover:bg-surface-subtle focus-visible:bg-surface-subtle focus-visible:outline-none"
                 >
-                  <Store className="h-4 w-4 text-neutral-500" />
+                  <Store className="h-4 w-4 text-text-muted" />
                   <span>{isListed ? "Unlist from sale" : "List for sale"}</span>
                   {isListed && (
-                    <Check className="ml-auto h-3.5 w-3.5 text-emerald-600" />
+                    <Check className="ml-auto h-3.5 w-3.5 text-status-success" />
                   )}
                 </button>
               </div>
 
-              <div className="my-1.5 border-t border-neutral-100" />
+              <div className="my-1.5 border-t border-border-subtle" />
 
               {confirmDelete ? (
-                <div className="space-y-2 rounded-xl bg-red-50 p-3">
-                  <p className="font-bebas text-xs font-semibold tracking-wider text-red-800">
+                <div className="space-y-2 rounded-card bg-status-danger/10 p-3">
+                  <p className="font-display text-caption font-semibold tracking-wider text-status-danger">
                     Delete this artwork?
                   </p>
-                  <p className="font-grotesk text-[11px] leading-4 text-red-700">
+                  <p className="font-body text-caption leading-4 text-status-danger">
                     This action cannot be undone.
                   </p>
                   <div className="flex gap-2">
                     <button
                       type="button"
                       onClick={() => setConfirmDelete(false)}
-                      className="font-bebas flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg border border-red-200 bg-white text-xs font-semibold tracking-wider text-neutral-700 transition-colors hover:bg-red-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
+                      className="font-display flex min-h-9 flex-1 items-center justify-center gap-1 rounded-control border border-status-danger/30 bg-surface-raised text-caption font-semibold tracking-wider text-text-secondary transition-colors hover:bg-status-danger/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-status-danger"
                     >
                       <X className="h-3.5 w-3.5" /> Keep it
                     </button>
@@ -439,7 +439,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                         void handleDeleteAsset();
                         closeMenu();
                       }}
-                      className="font-bebas flex min-h-9 flex-1 items-center justify-center gap-1 rounded-lg bg-red-600 text-xs font-semibold tracking-wider text-white transition-colors hover:bg-red-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600"
+                      className="font-display flex min-h-9 flex-1 items-center justify-center gap-1 rounded-control bg-status-danger-surface text-caption font-semibold tracking-wider text-white transition-colors hover:bg-status-danger-surface/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-status-danger"
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Delete
                     </button>
@@ -449,7 +449,7 @@ const ProfileEditToggle: React.FC<IProfileEditToggle> = ({
                 <button
                   type="button"
                   onClick={() => setConfirmDelete(true)}
-                  className="font-grotesk flex min-h-10 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-medium text-red-600 transition-colors hover:bg-red-50 focus-visible:bg-red-50 focus-visible:outline-none sm:text-sm"
+                  className="font-body flex min-h-10 w-full items-center gap-3 rounded-control px-3 text-left text-body-sm font-medium text-status-danger transition-colors hover:bg-status-danger/10 focus-visible:bg-status-danger/10 focus-visible:outline-none"
                 >
                   <Trash2 className="h-4 w-4" />
                   <span>Delete artwork</span>

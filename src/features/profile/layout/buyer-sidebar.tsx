@@ -29,7 +29,7 @@ const Sidebar = () => {
 
   return (
     <>
-      <aside className="w-full border-b border-gray-200 p-4 sm:w-72 sm:border-r sm:border-b-0 lg:p-6">
+      <aside className="w-full border-b border-border-subtle p-4 sm:w-72 sm:border-r sm:border-b-0 lg:p-6">
         <div className="flex items-center gap-4 sm:flex-col">
           <div className="flex flex-col items-start sm:items-center sm:text-center">
             {profilePicture && profilePicture !== "" ? (
@@ -42,32 +42,32 @@ const Sidebar = () => {
                 unoptimized={!profilePicture.startsWith("http")}
               />
             ) : (
-              <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 sm:h-18 sm:w-18">
-                <span className="font-helvetica text-xl font-bold text-neutral-800 sm:text-2xl">
+              <div className="mb-2 flex h-16 w-16 items-center justify-center rounded-full bg-surface-subtle sm:h-18 sm:w-18">
+                <span className="font-heading text-heading-3 font-bold text-text-primary">
                   {user?.firstName?.[0]?.toUpperCase() || "U"}
                 </span>
               </div>
             )}
 
             <div className="flex flex-col items-start sm:items-center">
-              <h2 className="font-helvetica text-lg font-bold text-neutral-800 capitalize">
+              <h2 className="font-heading text-heading-4 font-bold text-text-primary capitalize">
                 {user?.firstName || "User"}
               </h2>
-              <p className="font-grotesk text-sm font-medium text-neutral-600 capitalize">
+              <p className="font-body text-body-sm font-medium text-text-secondary capitalize">
                 {role?.toLowerCase() || "buyer"}
               </p>
             </div>
 
-            <div className="mt-2 flex gap-1.5 text-sm text-neutral-700 sm:gap-2">
+            <div className="mt-2 flex gap-1.5 text-body-sm text-text-secondary sm:gap-2">
               <IconLocation className="h-4 w-4 sm:h-5 sm:w-5" />
-              <p className="font-grotesk text-sm font-medium capitalize sm:text-sm">
+              <p className="font-body text-body-sm font-medium capitalize">
                 Nigeria
               </p>
             </div>
 
             <button
               onClick={handleEditProfile}
-              className="font-bebas relative mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#1E3A8A] px-4 py-2.5 text-xs font-medium tracking-wide text-white outline outline-[#fff2f21f] transition-all duration-200 hover:bg-[#1a3474] active:scale-95 sm:mt-5 sm:w-fit sm:text-sm"
+              className="font-display relative mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-control bg-action-surface px-4 py-2.5 text-body-sm font-medium tracking-wide text-white outline outline-white/10 transition-all duration-200 hover:bg-action-surface-hover active:scale-95 sm:mt-5 sm:w-fit sm:text-body"
             >
               Edit profile information
             </button>

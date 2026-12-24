@@ -73,23 +73,23 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
   return (
     <section
       aria-label="Artwork comments"
-      className="w-full rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5 lg:p-6"
+      className="app-card w-full"
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2.5">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-indigo-50 text-[#1E3A8A]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-control bg-action-soft text-action-soft-foreground">
             <MessageCircle className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="font-helvetica text-lg font-bold text-neutral-900">
+            <h2 className="font-heading text-body-lg font-bold text-text-primary">
               Comments
             </h2>
-            <p className="font-grotesk text-xs text-neutral-500">
+            <p className="font-body text-caption text-text-muted">
               Join the conversation about this artwork.
             </p>
           </div>
         </div>
-        <span className="font-grotesk shrink-0 rounded-full bg-neutral-100 px-2.5 py-1 text-xs font-semibold text-neutral-600 tabular-nums">
+        <span className="font-body shrink-0 rounded-pill bg-surface-subtle px-2.5 py-1 text-caption font-semibold text-text-secondary tabular-nums">
           {comments.length}
         </span>
       </div>
@@ -100,26 +100,26 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
             <img
               src={currentUser?.imageUrl || BlankProfilePicture}
               alt="Your avatar"
-              className="h-10 w-10 shrink-0 rounded-full border border-neutral-200 bg-neutral-100 object-cover"
+              className="h-10 w-10 shrink-0 rounded-full border border-border-subtle bg-surface-subtle object-cover"
             />
             <div className="min-w-0 flex-1">
               <Textarea
                 aria-label="Write a comment"
                 placeholder="Share a thoughtful comment…"
                 maxLength={MAX_COMMENT_LENGTH}
-                className="font-grotesk min-h-24 resize-y rounded-xl border-neutral-200 bg-neutral-50 text-sm leading-6 text-neutral-800 placeholder:text-neutral-400 focus-visible:border-indigo-400 focus-visible:ring-indigo-100"
+                className="font-body min-h-24 resize-y rounded-control border-border-subtle bg-surface-subtle text-body-sm leading-6 text-text-primary placeholder:text-text-muted focus-visible:border-action focus-visible:ring-action/20"
                 value={commentText}
                 onChange={(event) => setCommentText(event.target.value)}
                 disabled={isAdding}
               />
               <div className="mt-2 flex items-center justify-between gap-3">
-                <span className="font-grotesk text-[11px] text-neutral-400 tabular-nums">
+                <span className="font-body text-caption text-text-muted tabular-nums">
                   {commentText.length}/{MAX_COMMENT_LENGTH}
                 </span>
                 <button
                   type="submit"
                   disabled={isAdding || !commentText.trim()}
-                  className="font-bebas inline-flex min-h-10 items-center justify-center gap-2 rounded-xl bg-[#1E3A8A] px-4 text-sm tracking-wider text-white transition-colors focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                  className="app-button-action min-h-10 focus-visible:ring-2 focus-visible:ring-action focus-visible:ring-offset-2 focus-visible:outline-none"
                 >
                   {isAdding ? (
                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -133,13 +133,13 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
           </div>
         </form>
       ) : (
-        <div className="mb-6 flex items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 p-3 sm:p-4">
-          <p className="font-grotesk text-sm text-neutral-600">
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-card border border-border-subtle bg-surface-subtle p-3 sm:p-4">
+          <p className="font-body text-body-sm text-text-secondary">
             Sign in to join the conversation.
           </p>
           <Link
             href="/login"
-            className="font-grotesk inline-flex min-h-10 shrink-0 items-center rounded-lg bg-neutral-900 px-4 text-sm font-semibold text-white transition-colors hover:bg-neutral-700"
+            className="font-body inline-flex min-h-10 shrink-0 items-center rounded-control bg-primary px-4 text-body-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Sign in
           </Link>
@@ -149,7 +149,7 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
       {error && (
         <p
           role="alert"
-          className="font-grotesk mb-4 rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700"
+          className="font-body mb-4 rounded-control bg-status-danger/10 px-3 py-2 text-caption text-status-danger"
         >
           {error}
         </p>
@@ -163,29 +163,29 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
         >
           {Array.from({ length: 3 }).map((_, index) => (
             <div key={index} className="flex animate-pulse items-start gap-3">
-              <div className="h-10 w-10 shrink-0 rounded-full bg-neutral-200" />
+              <div className="h-10 w-10 shrink-0 rounded-full bg-border-subtle" />
               <div className="flex-1 space-y-2 pt-1">
-                <div className="h-3 w-32 rounded bg-neutral-200" />
-                <div className="h-3 w-full rounded bg-neutral-100" />
-                <div className="h-3 w-2/3 rounded bg-neutral-100" />
+                <div className="h-3 w-32 rounded-control bg-border-subtle" />
+                <div className="h-3 w-full rounded-control bg-surface-subtle" />
+                <div className="h-3 w-2/3 rounded-control bg-surface-subtle" />
               </div>
             </div>
           ))}
         </div>
       ) : comments.length === 0 ? (
-        <div className="flex flex-col items-center rounded-xl bg-neutral-50 px-4 py-8 text-center">
-          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white text-neutral-500 shadow-sm ring-1 ring-neutral-200">
+        <div className="flex flex-col items-center rounded-card bg-surface-subtle px-4 py-8 text-center">
+          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-surface-raised text-text-muted shadow-sm ring-1 ring-border-subtle">
             <MessageCircle className="h-5 w-5" />
           </span>
-          <p className="font-grotesk mt-3 text-sm font-semibold text-neutral-800">
+          <p className="font-body mt-3 text-body-sm font-semibold text-text-primary">
             Start the conversation
           </p>
-          <p className="font-grotesk mt-1 max-w-xs text-xs leading-5 text-neutral-500">
+          <p className="font-body mt-1 max-w-xs text-caption leading-5 text-text-muted">
             Be the first to share what you think about this piece.
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-neutral-100">
+        <div className="divide-y divide-border-subtle">
           <AnimatePresence initial={false}>
             {comments.map((comment: Comment, index) => (
               <motion.article
@@ -202,21 +202,21 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
                 <img
                   src={comment.profilePicture || BlankProfilePicture}
                   alt={`${comment.firstName}'s avatar`}
-                  className="h-10 w-10 shrink-0 rounded-full border border-neutral-200 bg-neutral-100 object-cover"
+                  className="h-10 w-10 shrink-0 rounded-full border border-border-subtle bg-surface-subtle object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
-                    <span className="font-helvetica text-sm text-neutral-900 capitalize">
+                    <span className="font-heading text-body-sm text-text-primary capitalize">
                       {comment.firstName} {comment.lastName}
                     </span>
                     <time
                       dateTime={formatDateTime(comment.createdAt)}
-                      className="font-grotesk text-[11px] text-neutral-400"
+                      className="font-body text-caption text-text-muted"
                     >
                       {formatTimeAgo(comment.createdAt)}
                     </time>
                     {comment.isOptimistic && (
-                      <span className="font-grotesk text-[10px] text-neutral-400">
+                      <span className="font-body text-caption text-text-muted">
                         Sending…
                       </span>
                     )}
@@ -227,14 +227,14 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
                           onClick={() => void handleDelete(comment.id)}
                           disabled={isDeleting}
                           aria-label={`Delete your comment by ${comment.firstName}`}
-                          className="font-grotesk ml-auto inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-[11px] font-medium text-neutral-400 transition-colors hover:bg-red-50 hover:text-red-700 focus-visible:ring-2 focus-visible:ring-red-300 focus-visible:outline-none disabled:opacity-50"
+                          className="font-body ml-auto inline-flex min-h-8 items-center gap-1 rounded-control px-2 text-caption font-medium text-text-muted transition-colors hover:bg-status-danger/10 hover:text-status-danger focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:outline-none disabled:opacity-50"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
                           Delete
                         </button>
                       )}
                   </div>
-                  <p className="font-grotesk mt-1 text-sm leading-6 break-words whitespace-pre-wrap text-neutral-700">
+                  <p className="font-body mt-1 text-body-sm leading-6 break-words whitespace-pre-wrap text-text-secondary">
                     {comment.comment}
                   </p>
                 </div>
@@ -246,10 +246,10 @@ const ExploreCommentSection = ({ fileId }: ExploreCommentSectionProps) => {
 
       {isLoadingMore && (
         <div
-          className="font-grotesk flex items-center justify-center gap-2 py-4 text-xs text-neutral-500"
+          className="font-body flex items-center justify-center gap-2 py-4 text-caption text-text-muted"
           role="status"
         >
-          <span className="h-4 w-4 animate-spin rounded-full border-2 border-indigo-500/30 border-t-indigo-600" />
+          <span className="h-4 w-4 animate-spin rounded-full border-2 border-action/30 border-t-action" />
           Loading more comments…
         </div>
       )}

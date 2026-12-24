@@ -4,8 +4,8 @@ import ExploreContainer from "@/src/features/explore/components/explore-containe
 const Page = () => {
   return (
     <PageGuard>
-      <section className="flex w-full flex-col px-6">
-        <div className="mt-5 flex w-full flex-col gap-[50px]">
+      <section className="page-container flex w-full flex-col">
+        <div className="mt-5 flex w-full flex-col gap-section-compact">
           <ExploreContainer enableServerSync={true} />
         </div>
       </section>

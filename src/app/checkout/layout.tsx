@@ -9,13 +9,13 @@ export default function CheckoutLayout({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <ExploreNav />
 
-      <div className="mt-16 flex flex-1">
+      <div className="mt-section flex flex-1">
         {/* Hide sidebar on mobile, show on sm and up */}
         <div className="hidden lg:block">
           <Sidebar />
         </div>
 
-        <div className="flex-1 px-3 py-4 sm:max-w-3xl sm:px-4 sm:py-8">
+        <div className="mx-auto w-full max-w-3xl flex-1 px-page-gutter py-section-compact">
           <CheckoutStepper />
           {children}
         </div>

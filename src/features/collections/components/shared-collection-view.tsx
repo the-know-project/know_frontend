@@ -83,10 +83,10 @@ export default function SharedCollectionView({
 
   if (collectionQuery.isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-neutral-50 px-4">
+      <main className="flex min-h-screen items-center justify-center bg-surface-subtle px-page-gutter">
         <TextEffectWithExit
           text="loading collection"
-          style="!font-bebas items-center !text-neutral-600 tracking-wider"
+          style="!font-display items-center !text-text-secondary tracking-wider"
         />
       </main>
     );
@@ -94,16 +94,16 @@ export default function SharedCollectionView({
 
   if (isNotFound) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-neutral-50 px-4 text-center">
-        <h1 className="font-bebas text-2xl font-semibold tracking-wider text-neutral-900">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-surface-subtle px-page-gutter text-center">
+        <h1 className="font-display text-heading-3 font-semibold tracking-wider text-text-primary">
           Collection not found
         </h1>
-        <p className="font-grotesk max-w-md text-sm text-neutral-600">
+        <p className="body-copy-muted max-w-md">
           This public link may have been removed or replaced.
         </p>
         <Link
           href="/"
-          className="font-bebas mt-2 inline-flex min-h-11 items-center rounded-lg bg-[#1E3A8A] px-4 text-sm tracking-wider text-white"
+          className="app-button-action mt-2 py-2"
         >
           Go to Know
         </Link>
@@ -113,17 +113,17 @@ export default function SharedCollectionView({
 
   if (collectionQuery.isError || !collection) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-neutral-50 px-4 text-center">
+      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-subtle px-page-gutter text-center">
         <p
           role="alert"
-          className="font-bebas text-sm tracking-wider text-red-600"
+          className="font-display text-body-sm tracking-wider text-status-danger"
         >
           Could not load this shared collection.
         </p>
         <button
           type="button"
           onClick={() => void collectionQuery.refetch()}
-          className="font-bebas inline-flex min-h-11 items-center rounded-lg border border-neutral-300 px-4 text-sm tracking-wider text-neutral-700"
+          className="font-display inline-flex min-h-11 items-center rounded-control border border-border-subtle bg-surface-raised px-4 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
         >
           Try again
         </button>
@@ -171,12 +171,12 @@ export default function SharedCollectionView({
   };
 
   return (
-    <main className="min-h-screen bg-white text-neutral-900">
+    <main className="min-h-screen bg-surface-raised text-text-primary">
       <ArtDetails readOnly />
-      <header className="flex min-h-16 items-center justify-between border-b border-neutral-200 bg-white px-4 sm:px-8">
+      <header className="flex min-h-16 items-center justify-between border-b border-border-subtle bg-surface-raised px-page-gutter">
         <Link
           href="/"
-          className="font-helvetica text-lg font-bold tracking-wide"
+          className="font-heading text-body-lg font-bold tracking-wide text-text-primary"
         >
           <Image
             src="/Know-Logo.png"
@@ -190,14 +190,14 @@ export default function SharedCollectionView({
           <button
             type="button"
             onClick={requireLogin}
-            className="font-bebas min-h-10 rounded-lg border border-neutral-300 px-4 text-sm tracking-wider hover:bg-neutral-50"
+            className="font-display min-h-10 rounded-control border border-border-subtle bg-surface-raised px-4 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
           >
             Sign in to interact
           </button>
         )}
       </header>
 
-      <div className="group relative h-56 bg-neutral-200 sm:h-72">
+      <div className="group relative h-56 bg-border-subtle sm:h-72">
         {collection.bannerUrl && (
           <Image
             src={collection.bannerUrl}
@@ -221,9 +221,9 @@ export default function SharedCollectionView({
         </Link>
       </div>
 
-      <section className="relative z-10 mx-auto max-w-6xl px-5 pb-12">
+      <section className="page-container relative z-10 pb-section-compact">
         <div className="relative -mt-12">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-2xl border-4 border-white bg-neutral-300 shadow-sm">
+          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-card border-4 border-white bg-border-strong shadow-sm">
             {collection.imageUrl && (
               <Image
                 src={collection.imageUrl}
@@ -236,11 +236,11 @@ export default function SharedCollectionView({
           </div>
           <div className="mt-3 flex min-h-11 flex-wrap items-center gap-2">
             <div className="min-w-0 flex-1">
-              <p className="font-grotesk text-sm text-neutral-500 capitalize">
+              <p className="font-body text-body-sm text-text-muted capitalize">
                 By {creatorName}
                 {collection.username ? ` · @${collection.username}` : ""}
               </p>
-              <p className="font-grotesk text-xs text-neutral-500 uppercase">
+              <p className="font-body text-caption text-text-muted uppercase">
                 Published {new Date(collection.createdAt).toLocaleDateString()}
               </p>
             </div>
@@ -248,10 +248,10 @@ export default function SharedCollectionView({
               type="button"
               onClick={requireLogin}
               aria-label="Sign in to like collection"
-              className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-rose-600 transition hover:text-rose-700 focus-visible:ring-2 focus-visible:ring-rose-500 focus-visible:outline-none"
+              className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-status-danger transition hover:text-status-danger/80 focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:outline-none"
             >
-              <Heart aria-hidden="true" className="h-5 w-5 text-rose-500" />
-              <span className="font-grotesk text-xs font-bold uppercase lg:text-sm">
+              <Heart aria-hidden="true" className="h-5 w-5 text-status-danger" />
+              <span className="font-body text-caption font-bold uppercase sm:text-body-sm">
                 {formatMetricCount(collection.numOfLikes, "like")}
               </span>
             </button>
@@ -266,24 +266,24 @@ export default function SharedCollectionView({
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_280px]">
           <div>
-            <h1 className="font-helvetica text-3xl font-bold">
+            <h1 className="font-heading text-heading-1 font-bold text-text-primary">
               {collection.title}
             </h1>
-            <p className="font-grotesk mt-3 text-xs font-light whitespace-pre-wrap text-neutral-600 sm:text-sm">
+            <p className="font-body mt-3 text-body-sm font-light whitespace-pre-wrap text-text-secondary">
               {collection.description}
             </p>
             {collection.tags?.length ? (
               <div
-                className="mt-3 flex w-full flex-wrap items-center gap-2 rounded-xl bg-neutral-100 px-3 py-3"
+                className="mt-3 flex w-full flex-wrap items-center gap-2 rounded-card bg-surface-subtle px-3 py-3"
                 aria-label="Collection tags"
               >
                 {collection.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-bebas inline-flex min-h-8 items-center gap-2 rounded-full border border-neutral-200 bg-neutral-50 px-3 py-1 text-xs font-medium tracking-widest text-neutral-700"
+                    className="font-display inline-flex min-h-8 items-center gap-2 rounded-pill border border-border-subtle bg-surface-raised px-3 py-1 text-caption font-medium tracking-widest text-text-secondary"
                   >
                     <Tag
-                      className="h-4 w-4 text-neutral-500"
+                      className="h-4 w-4 text-text-muted"
                       aria-hidden="true"
                     />
                     {tag}
@@ -293,20 +293,20 @@ export default function SharedCollectionView({
             ) : null}
           </div>
 
-          <aside className="rounded-xl bg-neutral-100 p-4 text-sm font-medium">
-            <div className="flex flex-wrap items-center gap-2 text-neutral-700">
+          <aside className="rounded-card bg-surface-subtle p-4 text-body-sm font-medium">
+            <div className="flex flex-wrap items-center gap-2 text-text-secondary">
               <div className="flex items-center gap-2">
-                <Images aria-hidden="true" className="h-4 w-4 text-blue-600" />
-                <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
+                <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
+                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
                   {formatMetricCount(collection.numOfArt, "asset")}
                 </span>
               </div>
-              <span aria-hidden="true" className="text-neutral-300">
+              <span aria-hidden="true" className="text-text-muted">
                 ·
               </span>
               <div className="flex items-center gap-2">
-                <Eye aria-hidden="true" className="h-4 w-4 text-sky-600" />
-                <span className="font-grotesk text-xs text-neutral-700 uppercase lg:text-sm">
+                <Eye aria-hidden="true" className="h-4 w-4 text-status-info" />
+                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
                   {formatMetricCount(collection.numOfViews, "view")}
                 </span>
               </div>
@@ -314,9 +314,9 @@ export default function SharedCollectionView({
             <p className="mt-5 flex items-center gap-2 lg:mt-10">
               <DollarSign
                 aria-hidden="true"
-                className="h-4 w-4 text-emerald-600"
+                className="h-4 w-4 text-status-success"
               />
-              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+              <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Collection price:{" "}
                 <CurrencyPrice
                   amount={collection.price ?? 0}
@@ -328,8 +328,8 @@ export default function SharedCollectionView({
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
-              <Images aria-hidden="true" className="h-4 w-4 text-violet-600" />
-              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+              <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
+              <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Asset price total:{" "}
                 {displayAssetPriceTotal === null ? (
                   <span className="font-medium normal-case">
@@ -349,9 +349,9 @@ export default function SharedCollectionView({
             <p className="mt-2 flex items-center gap-2">
               <TrendingUp
                 aria-hidden="true"
-                className="h-4 w-4 text-amber-600"
+                className="h-4 w-4 text-status-warning"
               />
-              <span className="font-helvetica text-xs text-neutral-700 capitalize lg:text-sm">
+              <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Completed sales:{" "}
                 <CurrencyPrice
                   amount={collection.completedSalesVolume}
@@ -365,7 +365,7 @@ export default function SharedCollectionView({
             <button
               type="button"
               onClick={requireLogin}
-              className="font-bebas mt-5 w-full rounded-lg bg-[#1E3A8A] px-3 py-2.5 text-sm tracking-wider text-white hover:bg-blue-900"
+              className="app-button-action mt-5 w-full py-2"
             >
               Sign in to view artist profile
             </button>
@@ -377,19 +377,19 @@ export default function SharedCollectionView({
           aria-label="Collection artwork"
         >
           {isFiatCurrency(collection.currency) && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-neutral-200 bg-neutral-50 px-4 py-3">
-              <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-card border border-border-subtle bg-surface-subtle px-4 py-3">
+              <p className="font-body text-caption text-text-secondary sm:text-body-sm">
                 Choose how prices appear across this collection.
               </p>
               <CurrencySelector
                 value={displayCurrency}
                 onChange={setDisplayCurrency}
-                className="font-helvetica text-sm text-neutral-800"
+                className="font-heading text-body-sm text-text-primary"
               />
               {currencyRatesQuery.isError && (
                 <p
                   role="status"
-                  className="font-grotesk w-full text-xs text-amber-700"
+                  className="font-body w-full text-caption text-status-warning"
                 >
                   Exchange rates are unavailable; prices remain in their listed
                   currencies.
@@ -408,7 +408,7 @@ export default function SharedCollectionView({
                     type="button"
                     onClick={() => openAssetDetails(asset)}
                     aria-label={`View details for ${asset.artTitle}`}
-                    className="artwork-oak-frame group relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none active:scale-[0.99]"
+                    className="artwork-oak-frame group relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none active:scale-[0.99]"
                   >
                     <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
                       {asset.assetUrl && (
@@ -424,10 +424,10 @@ export default function SharedCollectionView({
                   </button>
                   <div className="flex items-center justify-between gap-3 p-3">
                     <div>
-                      <h2 className="font-helvetica font-semibold">
+                      <h2 className="font-heading text-body-lg font-semibold text-text-primary">
                         {asset.artTitle}
                       </h2>
-                      <p className="font-grotesk text-xs font-light text-neutral-500 uppercase">
+                      <p className="font-body text-caption font-light text-text-muted uppercase">
                         <CurrencyPrice
                           amount={asset.artPrice ?? 0}
                           sourceCurrency={asset.artCurrency ?? "NGN"}
@@ -444,11 +444,11 @@ export default function SharedCollectionView({
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <div
-                        className="font-grotesk inline-flex items-center gap-1 text-xs text-neutral-500"
+                        className="font-body inline-flex items-center gap-1 text-caption text-text-muted"
                         aria-label={`${formatCount(asset.artViewCount)} views`}
                       >
                         <Eye
-                          className="h-3.5 w-3.5 text-neutral-500"
+                          className="h-3.5 w-3.5 text-text-muted"
                           aria-hidden="true"
                         />
                         {formatCount(asset.artViewCount)}
@@ -457,13 +457,13 @@ export default function SharedCollectionView({
                         type="button"
                         onClick={requireLogin}
                         aria-label={`Sign in to like ${asset.artTitle}`}
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-neutral-600 transition hover:text-[#1E3A8A] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none"
+                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-text-secondary transition hover:text-action-surface focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none"
                       >
                         <IconThumbUp
-                          className="h-3.5 w-3.5 text-neutral-500"
+                          className="h-3.5 w-3.5 text-text-muted"
                           aria-hidden="true"
                         />
-                        <span className="font-grotesk text-xs text-neutral-500">
+                        <span className="font-body text-caption text-text-muted">
                           {formatCount(asset.numOfLikes)}
                         </span>
                       </button>
@@ -473,7 +473,7 @@ export default function SharedCollectionView({
               ))}
             </div>
           ) : (
-            <p className="font-bebas py-16 text-center tracking-wider text-neutral-500">
+            <p className="body-copy-muted py-16 text-center">
               This collection has no assets yet.
             </p>
           )}

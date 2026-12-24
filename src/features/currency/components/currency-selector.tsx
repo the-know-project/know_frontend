@@ -34,7 +34,7 @@ export function CurrencySelector({
 
   return (
     <label
-      className={`font-grotesk inline-flex items-center gap-2 text-xs ${className}`}
+      className={`font-body inline-flex items-center gap-2 text-body-sm text-text-secondary ${className}`}
     >
       <span>{label}</span>
       <select
@@ -43,7 +43,7 @@ export function CurrencySelector({
         onChange={handleChange}
         className={
           selectClassName ||
-          "font-grotesk min-h-9 rounded-lg border border-neutral-300 bg-white px-2 text-xs text-neutral-800 focus:border-neutral-500 focus:outline-none"
+          "app-form-control app-form-control-compact app-form-control-auto"
         }
       >
         <option value="USD">USD</option>

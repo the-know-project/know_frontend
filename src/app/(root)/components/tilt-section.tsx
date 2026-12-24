@@ -24,16 +24,16 @@ export default function TiltSection({
   const { ref, isVisible } = useIsVisible();
   return (
     <section
-      className={`z-50 flex flex-col items-center justify-between gap-10 bg-transparent px-6 py-12 text-black md:flex-row ${
+      className={`page-container section-spacing-compact z-50 flex flex-col items-center justify-between gap-10 bg-transparent text-text-primary md:flex-row ${
         reverse ? "md:flex-row-reverse" : ""
       }`}
     >
       <div className="flex flex-col items-start">
         <TitleText textStyles={`w-full max-w-prose`}>
-          <p className="font-bebas text-lg text-neutral-400 uppercase">
+          <p className="font-display text-body-lg text-text-muted uppercase">
             {role}
           </p>
-          <h2 className="font-helvetica mb-4 text-2xl font-medium capitalize md:text-3xl">
+          <h2 className="font-heading text-heading-2 mb-4 font-medium capitalize text-text-primary">
             {title}
           </h2>
           <p className="about_content_text">{subtitle}</p>

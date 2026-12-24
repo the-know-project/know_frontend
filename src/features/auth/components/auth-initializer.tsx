@@ -54,7 +54,7 @@ export function AuthInitializer({ children }: { children: React.ReactNode }) {
       <div className="flex h-screen items-center justify-center">
         <TextEffectWithExit
           text="Are you in the know"
-          style="!font-bebas !text-3xl !text-gray-600 !capitalize"
+          style="!font-display !text-heading-3 !text-text-secondary !capitalize"
         />
       </div>
     );

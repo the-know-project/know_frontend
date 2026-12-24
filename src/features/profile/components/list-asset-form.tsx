@@ -97,7 +97,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
     <Form {...form}>
       <form
         onSubmit={form.handleSubmit(onSubmit)}
-        className="w-full space-y-6 font-sans text-neutral-800"
+        className="w-full space-y-6 font-body text-text-primary"
       >
         <div className="space-y-4">
           {/* Price Input Field */}
@@ -106,11 +106,11 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
             name="price"
             render={({ field }) => (
               <FormItem className="flex flex-col gap-1.5">
-                <FormLabel className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+                <FormLabel className="text-caption font-semibold tracking-wider text-text-muted uppercase">
                   Asset Price
                 </FormLabel>
                 <FormControl>
-                  <div className="flex items-center rounded-2xl border border-neutral-200/50 bg-neutral-100/70 p-1.5 transition-all duration-300 focus-within:border-[#1E3A8A]/80 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10">
+                  <div className="flex items-center rounded-card border border-border-subtle bg-surface-subtle p-1.5 transition-all duration-300 focus-within:border-action/80 focus-within:bg-surface-raised focus-within:ring-4 focus-within:ring-action/10">
                     {/* Currency Selector integrated into the left side */}
                     <FormField
                       control={form.control}
@@ -118,7 +118,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                       render={({ field: currencyField }) => (
                         <select
                           {...currencyField}
-                          className="font-grotesk cursor-pointer border-r border-neutral-300/60 bg-transparent py-2 pr-2 pl-3 text-sm font-semibold text-neutral-700 transition-colors hover:text-[#1E3A8A] focus:outline-none"
+                          className="font-body cursor-pointer border-r border-border-strong bg-transparent py-2 pr-2 pl-3 text-body-sm font-semibold text-text-secondary transition-colors hover:text-action-strong focus:outline-none"
                         >
                           <option value="NGN">NGN</option>
                           <option value="USD">USD</option>
@@ -134,15 +134,15 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                       type="text"
                       inputMode="decimal"
                       placeholder="0.00"
-                      className="font-grotesk placeholder:font-grotesk w-full min-w-0 border-0 bg-transparent px-3 py-2 text-base font-semibold text-neutral-800 placeholder:text-neutral-400 focus:ring-0 focus:outline-none"
+                      className="font-body placeholder:font-body w-full min-w-0 border-0 bg-transparent px-3 py-2 text-body font-semibold text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none"
                     />
 
                     {/* Stepper controls (Apple-style segmented design) */}
-                    <div className="mr-1 flex items-center divide-x divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200/60 bg-white shadow-xs">
+                    <div className="mr-1 flex items-center divide-x divide-border-subtle overflow-hidden rounded-control border border-border-subtle bg-surface-raised shadow-xs">
                       <button
                         type="button"
                         onClick={decrementPrice}
-                        className="flex cursor-pointer items-center justify-center p-2 text-neutral-500 transition-all hover:bg-neutral-50 hover:text-neutral-800 active:bg-neutral-100"
+                        className="flex cursor-pointer items-center justify-center p-2 text-text-muted transition-all hover:bg-surface-subtle hover:text-text-primary active:bg-border-subtle"
                         title="Decrement Price"
                       >
                         <IconMinus className="h-4 w-4 stroke-[2.5]" />
@@ -150,7 +150,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                       <button
                         type="button"
                         onClick={incrementPrice}
-                        className="flex cursor-pointer items-center justify-center p-2 text-neutral-500 transition-all hover:bg-neutral-50 hover:text-neutral-800 active:bg-neutral-100"
+                        className="flex cursor-pointer items-center justify-center p-2 text-text-muted transition-all hover:bg-surface-subtle hover:text-text-primary active:bg-border-subtle"
                         title="Increment Price"
                       >
                         <IconPlus className="h-4 w-4 stroke-[2.5]" />
@@ -158,7 +158,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                     </div>
                   </div>
                 </FormControl>
-                <FormMessage className="font-bebas mt-1 self-center text-xs font-medium tracking-wider text-red-500" />
+                <FormMessage className="font-display mt-1 self-center text-caption font-medium tracking-wider text-status-danger" />
               </FormItem>
             )}
           />
@@ -169,18 +169,18 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
             name="quantity"
             render={({ field }) => (
               <FormItem className="flex flex-col gap-1.5">
-                <FormLabel className="text-xs font-semibold tracking-wider text-neutral-500 uppercase">
+                <FormLabel className="text-caption font-semibold tracking-wider text-text-muted uppercase">
                   Quantity
                 </FormLabel>
                 <FormControl>
-                  <div className="flex items-center rounded-2xl border border-neutral-200/50 bg-neutral-100/70 p-1.5 transition-all duration-300 focus-within:border-[#1E3A8A]/80 focus-within:bg-white focus-within:ring-4 focus-within:ring-blue-500/10">
+                  <div className="flex items-center rounded-card border border-border-subtle bg-surface-subtle p-1.5 transition-all duration-300 focus-within:border-action/80 focus-within:bg-surface-raised focus-within:ring-4 focus-within:ring-action/10">
                     {/* No currency selector for quantity */}
                     <input
                       {...field}
                       type="number" // Use type="number" for quantity
                       inputMode="numeric"
                       placeholder="1"
-                      className="font-grotesk placeholder:font-grotesk w-full min-w-0 border-0 bg-transparent px-3 py-2 text-base font-semibold text-neutral-800 placeholder:text-neutral-400 focus:ring-0 focus:outline-none"
+                      className="font-body placeholder:font-body w-full min-w-0 border-0 bg-transparent px-3 py-2 text-body font-semibold text-text-primary placeholder:text-text-muted focus:ring-0 focus:outline-none"
                       onChange={(e) => {
                         // Ensure the value is a number and at least 1
                         const value = Math.max(1, Number(e.target.value));
@@ -189,11 +189,11 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                     />
 
                     {/* Stepper controls for quantity */}
-                    <div className="mr-1 flex items-center divide-x divide-neutral-200 overflow-hidden rounded-xl border border-neutral-200/60 bg-white shadow-xs">
+                    <div className="mr-1 flex items-center divide-x divide-border-subtle overflow-hidden rounded-control border border-border-subtle bg-surface-raised shadow-xs">
                       <button
                         type="button"
                         onClick={decrementQuantity}
-                        className="flex cursor-pointer items-center justify-center p-2 text-neutral-500 transition-all hover:bg-neutral-50 hover:text-neutral-800 active:bg-neutral-100"
+                        className="flex cursor-pointer items-center justify-center p-2 text-text-muted transition-all hover:bg-surface-subtle hover:text-text-primary active:bg-border-subtle"
                         title="Decrement Quantity"
                       >
                         <IconMinus className="h-4 w-4 stroke-[2.5]" />
@@ -201,7 +201,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                       <button
                         type="button"
                         onClick={incrementQuantity}
-                        className="flex cursor-pointer items-center justify-center p-2 text-neutral-500 transition-all hover:bg-neutral-50 hover:text-neutral-800 active:bg-neutral-100"
+                        className="flex cursor-pointer items-center justify-center p-2 text-text-muted transition-all hover:bg-surface-subtle hover:text-text-primary active:bg-border-subtle"
                         title="Increment Quantity"
                       >
                         <IconPlus className="h-4 w-4 stroke-[2.5]" />
@@ -209,7 +209,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
                     </div>
                   </div>
                 </FormControl>
-                <FormMessage className="font-bebas mt-1 self-center text-xs font-medium tracking-wider text-red-500" />
+                <FormMessage className="font-display mt-1 self-center text-caption font-medium tracking-wider text-status-danger" />
               </FormItem>
             )}
           />
@@ -218,7 +218,7 @@ export const ListAssetForm: React.FC<ListAssetFormProps> = ({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="font-bebas flex w-full cursor-pointer items-center justify-center rounded-2xl bg-[#1E3A8A] px-4 py-3.5 text-sm font-semibold tracking-wider text-white shadow-sm shadow-blue-500/10 transition-all duration-300 select-none hover:bg-blue-500 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
+          className="font-display flex min-h-11 w-full cursor-pointer items-center justify-center rounded-control bg-action-surface px-4 py-3.5 text-body-sm font-semibold tracking-wider text-white shadow-sm shadow-action-surface/10 transition-all duration-300 select-none hover:bg-action-surface-hover active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50"
         >
           {isSubmitting ? "Processing..." : "List Asset"}
         </button>

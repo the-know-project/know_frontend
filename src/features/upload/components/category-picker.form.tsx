@@ -38,12 +38,12 @@ const CategoryPickerForm: React.FC<CategoryPickerFormProps> = ({
 
   if (isLoading) {
     return (
-      <section className="px-4 py-4 sm:px-5">
+      <section className="px-page-gutter py-card">
         <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
           {Array.from({ length: 12 }).map((_, index) => (
             <div
               key={index}
-              className="h-11 animate-pulse rounded-xl bg-neutral-100"
+              className="h-11 animate-pulse rounded-control bg-surface-subtle"
             />
           ))}
         </div>
@@ -54,7 +54,7 @@ const CategoryPickerForm: React.FC<CategoryPickerFormProps> = ({
   const categories = data?.data || [];
 
   return (
-    <section className="px-4 py-4 sm:px-5">
+    <section className="px-page-gutter py-card">
       <div className="grid grid-cols-2 gap-2 sm:gap-2.5">
         {categories.map((category: string) => {
           const selected = isCategorySelected(category);
@@ -66,17 +66,17 @@ const CategoryPickerForm: React.FC<CategoryPickerFormProps> = ({
               role="checkbox"
               aria-checked={selected}
               onClick={() => handleCategoryToggle(category)}
-              className={`font-grotesk flex min-h-11 min-w-0 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-medium capitalize transition focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:outline-none sm:text-sm ${
+              className={`font-body flex min-h-11 min-w-0 items-center gap-2 rounded-control border px-3 py-2 text-left text-body-sm font-medium capitalize transition focus-visible:ring-2 focus-visible:ring-action/20 focus-visible:outline-none ${
                 selected
-                  ? "bg-[#1E3A8A] text-white shadow-sm"
-                  : "border-neutral-200 bg-white text-neutral-700 hover:border-indigo-300 hover:bg-indigo-50"
+                  ? "border-action-surface bg-action-surface text-white shadow-sm"
+                  : "border-border-subtle bg-surface-raised text-text-secondary hover:border-action-soft-border hover:bg-action-soft"
               }`}
             >
               <span
                 className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                   selected
-                    ? "border-white bg-white text-indigo-700"
-                    : "border-neutral-300 bg-white"
+                    ? "border-white bg-white text-action-surface"
+                    : "border-border-strong bg-surface-raised"
                 }`}
               >
                 {selected && <Check className="h-3 w-3" />}
@@ -87,7 +87,7 @@ const CategoryPickerForm: React.FC<CategoryPickerFormProps> = ({
         })}
       </div>
       {categories.length === 0 && !isLoading && (
-        <p className="font-grotesk text-sm text-neutral-500">
+        <p className="body-copy-muted">
           No categories yet. Add the first one below.
         </p>
       )}

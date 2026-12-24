@@ -11,13 +11,13 @@ const ArtSelectionSkeleton = () => {
         {predefinedWidths.map((width, index) => (
           <div
             key={index}
-            className="inline-flex w-fit animate-pulse rounded-md bg-gray-200 px-2 py-1 shadow-md"
+            className="inline-flex w-fit animate-pulse rounded-control bg-surface-subtle px-2 py-1 shadow-md"
             style={{
               animationDelay: `${index * 100}ms`,
             }}
           >
             <div
-              className={`h-5 rounded bg-gray-300`}
+              className="h-5 rounded-control bg-border-subtle"
               style={{
                 width: `${width}px`,
               }}
@@ -28,11 +28,11 @@ const ArtSelectionSkeleton = () => {
 
       <NavbarButton
         colors={["#FF5733", "#33FF57", "#3357FF", "#F1C40F"]}
-        className="mt-[150px] flex w-full items-center justify-center self-center"
+        className="mt-section-large flex w-full items-center justify-center self-center"
       >
-        <div className="relative inline-flex w-full animate-pulse items-center justify-center gap-1 self-center rounded-lg bg-gray-200 px-2.5 py-1.5">
-          <div className="h-5 w-24 rounded bg-gray-300" />
-          <div className="h-5 w-5 rounded bg-gray-300" />
+        <div className="relative inline-flex w-full animate-pulse items-center justify-center gap-1 self-center rounded-control bg-surface-subtle px-2.5 py-1.5">
+          <div className="h-5 w-24 rounded-control bg-border-subtle" />
+          <div className="h-5 w-5 rounded-control bg-border-subtle" />
         </div>
       </NavbarButton>
     </section>

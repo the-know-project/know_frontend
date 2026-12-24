@@ -15,17 +15,17 @@ const ArtistSalesStats = () => {
   return (
     <section className="flex w-full flex-col overflow-x-hidden py-14">
       <div className="mb-6 flex items-center gap-8">
-        <div className="rounded-full bg-orange-100 p-2">
-          <Coins className="h-5 w-5 text-orange-500" />
+        <div className="rounded-pill bg-brand-soft p-2">
+          <Coins className="h-5 w-5 text-brand" />
         </div>
         <div className="flex w-full flex-row items-center justify-between">
-          <h2 className="font-helvetica text-[20px] text-neutral-800 capitalize md:text-[24px]">
+          <h2 className="font-heading text-heading-4 text-text-primary capitalize">
             Earnings
           </h2>
         </div>
         <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
           <PopoverTrigger>
-            <div className="font-grotesk flex items-center gap-1 rounded-[15px] border border-gray-300 px-4 py-1 text-sm font-light text-[#666666] capitalize sm:text-[16px]">
+            <div className="font-body flex items-center gap-1 rounded-control border border-border-subtle bg-surface-raised px-4 py-1 text-body-sm font-light text-text-secondary capitalize sm:text-body">
               <p
                 key={selectedPeriod}
                 className="motion-preset-expand motion-duration-300"
@@ -34,13 +34,13 @@ const ArtistSalesStats = () => {
               </p>
 
               <FaCaretDown
-                className={`ml-2 h-4 w-4 text-[#666666] transition-transform duration-200 ${isPopoverOpen ? "rotate-180" : ""}`}
+                className={`ml-2 h-4 w-4 text-text-secondary transition-transform duration-200 ${isPopoverOpen ? "rotate-180" : ""}`}
               />
             </div>
           </PopoverTrigger>
           <PopoverContent className="flex w-fit flex-col items-center gap-2 px-4 py-2">
             <p
-              className="font-grotesk text-sm font-light text-[#666666] capitalize transition-all duration-200 hover:scale-105 active:scale-95"
+              className="font-body text-body-sm font-light text-text-secondary capitalize transition-all duration-200 hover:scale-105 active:scale-95"
               onClick={() => {
                 setSelectedPeriod("Monthly");
                 setIsPopoverOpen(false);
@@ -49,7 +49,7 @@ const ArtistSalesStats = () => {
               Monthly
             </p>
             <p
-              className="font-grotesk text-sm font-light text-[#666666] capitalize transition-all duration-200 hover:scale-105 active:scale-95"
+              className="font-body text-body-sm font-light text-text-secondary capitalize transition-all duration-200 hover:scale-105 active:scale-95"
               onClick={() => {
                 setSelectedPeriod("Yearly");
                 setIsPopoverOpen(false);

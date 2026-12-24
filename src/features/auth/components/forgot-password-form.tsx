@@ -44,11 +44,11 @@ const ForgotPasswordForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       router.push("/reset-password")
@@ -59,11 +59,11 @@ const ForgotPasswordForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     } else {
@@ -73,11 +73,11 @@ const ForgotPasswordForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -89,7 +89,7 @@ const ForgotPasswordForm = () => {
   };
   return (
     <div className="relative z-50 grid min-h-screen grid-cols-1 md:grid-cols-2">
-      <div className="flex flex-col bg-transparent px-8 py-12 md:px-16">
+      <div className="flex flex-col bg-transparent px-page-gutter py-section-compact">
         <div className="mb-10 flex items-center justify-between">
           <Link href="/">
             <Image
@@ -100,11 +100,11 @@ const ForgotPasswordForm = () => {
               quality={100}
             />
           </Link>
-          <p className="font-bricolage text-sm font-medium text-neutral-600">
+          <p className="font-bricolage text-body-sm font-medium text-text-secondary">
             {" "}
             <Link
               href="/login"
-              className="font-semibold text-blue-600 transition-colors hover:text-blue-700 hover:underline"
+              className="font-semibold text-action-strong transition-colors hover:text-action-hover hover:underline"
             >
               Back to Log In
             </Link>
@@ -113,11 +113,11 @@ const ForgotPasswordForm = () => {
 
         <div className="mb-8 flex max-w-prose flex-col gap-2">
           <TitleText textStyles={`w-full`}>
-            <h1 className="font-helvetica text-3xl font-semibold text-black capitalize">
+            <h1 className="heading-2 capitalize">
               Forgot Password?
             </h1>
           </TitleText>
-          <p className="font-bricolage motion-preset-expand motion-duration-700 text-sm text-neutral-500">
+          <p className="font-bricolage motion-preset-expand text-body-sm text-text-muted">
             A mail will be sent to your mail to reset your password
           </p>
         </div>
@@ -149,7 +149,7 @@ const ForgotPasswordForm = () => {
             </div>
             <div>
               <button
-                className="font-bebas text-md group relative mt-10 inline-flex h-9 w-full items-center justify-center gap-1 self-center rounded-lg bg-blue-500 px-2.5 py-1.5 font-medium text-nowrap text-white capitalize outline outline-[#fff2f21f] transition-all duration-200"
+                className="app-button-action group mt-10 w-full py-1.5"
                 type="submit"
               >
                 {isPending ? (

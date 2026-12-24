@@ -95,17 +95,17 @@ const UploadEditor = () => {
 
   return (
     <div className="mx-auto w-full max-w-2xl space-y-5 pb-8 sm:space-y-6">
-      <div className="rounded-2xl bg-gradient-to-br from-neutral-900 via-neutral-800 to-indigo-950 p-5 text-white shadow-lg sm:p-6">
-        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-white/10 text-amber-300">
+      <div className="rounded-panel bg-gradient-to-br from-neutral-900 via-neutral-800 to-indigo-950 p-5 text-white shadow-floating sm:p-6">
+        <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-control bg-white/10 text-status-warning">
           <Sparkles className="h-5 w-5" />
         </div>
-        <p className="font-grotesk text-xs font-semibold tracking-[0.18em] text-white/55 uppercase">
+        <p className="font-body text-caption font-semibold tracking-[0.18em] text-white/55 uppercase">
           Make it yours
         </p>
-        <h2 className="font-helvetica mt-1 text-2xl font-bold sm:text-3xl">
+        <h2 className="font-heading text-heading-2 mt-1 font-bold">
           Add the finishing touches
         </h2>
-        <p className="font-grotesk mt-2 max-w-md text-sm leading-6 text-white/70">
+        <p className="font-body mt-2 max-w-md text-body-sm leading-6 text-white/70">
           A little detail helps the right people find and appreciate your work.
         </p>
       </div>
@@ -113,26 +113,26 @@ const UploadEditor = () => {
       {sections.map(({ number, title, detail, icon: Icon, content }) => (
         <section
           key={number}
-          className={`rounded-2xl border border-neutral-200/80 bg-white shadow-sm ${
+          className={`rounded-card border border-border-subtle bg-surface-raised shadow-card ${
             number === "03"
               ? "relative z-10 overflow-visible"
               : "overflow-hidden"
           }`}
         >
           <div className="flex items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
-            <span className="font-grotesk mt-0.5 text-xs font-semibold tracking-widest text-neutral-400">
+            <span className="font-body mt-0.5 text-caption font-semibold tracking-widest text-text-muted">
               {number}
             </span>
             <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
               <div>
-                <h3 className="font-helvetica text-lg font-bold text-neutral-900">
+                <h3 className="font-heading text-body-lg font-bold text-text-primary">
                   {title}
                 </h3>
-                <p className="font-grotesk mt-1 text-xs leading-5 text-neutral-500 sm:text-sm">
+                <p className="font-body mt-1 text-caption leading-5 text-text-muted sm:text-body-sm">
                   {detail}
                 </p>
               </div>
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-neutral-700">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-surface-subtle text-text-secondary">
                 <Icon className="h-4 w-4" />
               </span>
             </div>
@@ -141,21 +141,21 @@ const UploadEditor = () => {
         </section>
       ))}
 
-      <section className="overflow-hidden rounded-2xl border border-indigo-200 bg-white shadow-sm">
+      <section className="overflow-hidden rounded-card border border-action-soft-border bg-surface-raised shadow-card">
         <div className="flex items-start gap-3 px-4 pt-4 sm:px-5 sm:pt-5">
-          <span className="font-grotesk mt-0.5 text-xs font-semibold tracking-widest text-indigo-400">
+          <span className="font-body mt-0.5 text-caption font-semibold tracking-widest text-action-strong">
             04
           </span>
           <div className="flex min-w-0 flex-1 items-start justify-between gap-3">
             <div>
-              <h3 className="font-helvetica text-lg font-bold text-neutral-900">
+              <h3 className="font-heading text-body-lg font-bold text-text-primary">
                 Category
               </h3>
-              <p className="font-grotesk mt-1 text-xs leading-5 text-neutral-500 sm:text-sm">
+              <p className="font-body mt-1 text-caption leading-5 text-text-muted sm:text-body-sm">
                 Choose a category, or add one if it is missing.
               </p>
             </div>
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-[#1E3A8A]">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-control bg-action-soft text-action-soft-foreground">
               <Shapes className="h-4 w-4" />
             </span>
           </div>
@@ -165,11 +165,11 @@ const UploadEditor = () => {
 
         <form
           onSubmit={handleAddCategory}
-          className="mx-4 mb-4 rounded-xl border border-dashed border-indigo-200 bg-indigo-50/60 p-3 sm:mx-5 sm:mb-5 sm:p-4"
+          className="mx-4 mb-4 rounded-card border border-dashed border-action-soft-border bg-action-soft/60 p-3 sm:mx-5 sm:mb-5 sm:p-4"
         >
           <label
             htmlFor="new-upload-category"
-            className="font-grotesk mb-2 block text-xs font-semibold text-neutral-700"
+            className="font-body mb-2 block text-caption font-semibold text-text-secondary"
           >
             Missing a category?
           </label>
@@ -180,12 +180,12 @@ const UploadEditor = () => {
               onChange={(event) => setNewCategory(event.target.value)}
               placeholder="e.g. ceramic sculpture"
               maxLength={50}
-              className="font-grotesk min-w-0 flex-1 rounded-lg border border-neutral-200 bg-white px-3 py-2.5 text-sm text-neutral-900 transition outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+              className="app-form-control app-form-control-compact min-w-0 flex-1"
             />
             <button
               type="submit"
               disabled={!newCategory.trim() || addCategories.isPending}
-              className="font-grotesk inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-lg bg-[#1E3A8A] px-3 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50 sm:px-4"
+              className="app-button-action shrink-0 py-2 disabled:opacity-50"
             >
               {addCategories.isPending ? (
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white" />
@@ -198,8 +198,8 @@ const UploadEditor = () => {
           {categoryFeedback && (
             <p
               role={categoryFeedbackIsError ? "alert" : "status"}
-              className={`font-grotesk mt-2 flex items-start gap-1.5 text-xs ${
-                categoryFeedbackIsError ? "text-red-600" : "text-emerald-700"
+              className={`font-body mt-2 flex items-start gap-1.5 text-caption ${
+                categoryFeedbackIsError ? "text-status-danger" : "text-status-success"
               }`}
             >
               {!categoryFeedbackIsError && (
@@ -211,23 +211,23 @@ const UploadEditor = () => {
         </form>
       </section>
 
-      <section className="rounded-2xl border border-neutral-200/80 bg-white p-4 shadow-sm sm:p-5">
+      <section className="app-card">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h3 className="font-helvetica text-lg font-bold text-neutral-900">
+            <h3 className="font-heading text-body-lg font-bold text-text-primary">
               Privacy
             </h3>
-            <p className="font-grotesk mt-1 text-sm leading-5 text-neutral-500">
+            <p className="font-body mt-1 text-body-sm leading-5 text-text-muted">
               Private artworks are hidden from public listings until you make
               them public again.
             </p>
           </div>
-          <label className="font-grotesk flex shrink-0 items-center gap-2 text-sm font-medium text-neutral-800">
+          <label className="font-body flex shrink-0 items-center gap-2 text-body-sm font-medium text-text-secondary">
             <input
               type="checkbox"
               checked={uploadData.isPrivacyToggled}
               onChange={(event) => updatePrivacy(event.target.checked)}
-              className="h-5 w-5 accent-[#1E3A8A]"
+              className="h-5 w-5 accent-action-surface"
               aria-label="Keep this artwork private"
             />
             Private

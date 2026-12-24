@@ -2,23 +2,23 @@ const ExploreCardSkeleton: React.FC = () => {
   return (
     <div className="explore_card_wrapper">
       <div className="artwork-oak-frame relative flex w-full flex-col shadow-lg">
-        <div className="artwork-oak-mat aspect-[3/4] w-full animate-pulse bg-gray-200" />
+        <div className="artwork-oak-mat aspect-[3/4] w-full animate-pulse bg-border-subtle" />
       </div>
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="explore_logo_wrapper">
-            <div className="h-[30px] w-[30px] animate-pulse rounded-full bg-gray-200" />
+            <div className="h-[30px] w-[30px] animate-pulse rounded-full bg-border-subtle" />
           </div>
 
           <div className="flex flex-col items-start gap-1">
-            <div className="h-4 w-20 animate-pulse rounded bg-gray-200" />
-            <div className="h-4 w-16 animate-pulse rounded bg-gray-200" />
+            <div className="h-4 w-20 animate-pulse rounded-control bg-border-subtle" />
+            <div className="h-4 w-16 animate-pulse rounded-control bg-border-subtle" />
           </div>
         </div>
 
         <div className="explore_logo_wrapper flex items-center gap-2">
-          <div className="h-[30px] w-[30px] animate-pulse rounded bg-gray-200" />
-          <div className="h-4 w-6 animate-pulse rounded bg-gray-200" />
+          <div className="h-[30px] w-[30px] animate-pulse rounded-control bg-border-subtle" />
+          <div className="h-4 w-6 animate-pulse rounded-control bg-border-subtle" />
         </div>
       </div>
     </div>

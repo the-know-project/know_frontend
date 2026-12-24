@@ -18,11 +18,11 @@ interface AuthErrorState {
 }
 
 const DefaultFallback: React.FC<{ retry: () => void }> = ({ retry }) => (
-  <div className="flex min-h-screen items-center justify-center bg-gray-50">
+  <div className="flex min-h-screen items-center justify-center bg-surface-subtle">
     <div className="text-center">
       <div className="mb-4">
         <svg
-          className="mx-auto h-12 w-12 text-gray-400"
+          className="mx-auto h-12 w-12 text-text-muted"
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -35,15 +35,15 @@ const DefaultFallback: React.FC<{ retry: () => void }> = ({ retry }) => (
           />
         </svg>
       </div>
-      <h2 className="mb-2 text-lg font-semibold text-gray-900">
+      <h2 className="mb-2 font-heading text-heading-4 font-semibold text-text-primary">
         Session Expired
       </h2>
-      <p className="mb-4 text-sm text-gray-600">
+      <p className="body-copy-muted mb-4">
         Your session has expired. Please log in again to continue.
       </p>
       <button
         onClick={retry}
-        className="inline-flex items-center rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white shadow-sm hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none"
+        className="app-button-action focus:ring-2 focus:ring-action focus:ring-offset-2 focus:outline-none"
       >
         Try Again
       </button>
@@ -174,9 +174,9 @@ export const AuthErrorBoundary: React.FC<AuthErrorBoundaryProps> = ({
       <div className="flex min-h-screen items-center justify-center">
         <div className="text-center">
           <div className="mb-4">
-            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-gray-300 border-t-blue-600"></div>
+            <div className="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-border-subtle border-t-action-strong"></div>
           </div>
-          <p className="text-sm text-gray-600">Verifying authentication...</p>
+          <p className="body-copy-muted">Verifying authentication...</p>
         </div>
       </div>
     );

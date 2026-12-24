@@ -14,7 +14,7 @@ export const ProfileGrid = () => {
     return (
       <div className="flex items-center justify-center py-20">
         <div className="animate-pulse">
-          <div className="h-4 w-32 rounded bg-gray-200"></div>
+          <div className="h-4 w-32 rounded-control bg-border-subtle"></div>
         </div>
       </div>
     );
@@ -31,7 +31,7 @@ export const ProfileGrid = () => {
       ) : (
         <div className="flex items-center justify-center py-20">
           <div className="text-center">
-            <p className="font-bricolage text-gray-500">
+            <p className="font-bricolage text-text-muted">
               Invalid user role or access denied
             </p>
           </div>

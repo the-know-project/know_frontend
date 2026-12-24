@@ -40,13 +40,13 @@ const NewPasswordForm = () => {
       style: {
         backdropFilter: "-moz-initial",
         opacity: "-moz-initial",
-        backgroundColor: success 
-          ? "oklch(62.7% 0.194 149.214)" 
-          : "oklch(62.8% 0.258 29.234)",
-        fontSize: "15px",
-        font: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "bolder",
+        backgroundColor: success
+          ? "var(--status-success-surface)"
+          : "var(--status-danger-surface)",
+        fontSize: "var(--font-size-toast)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-display)",
       },
     });
   };
@@ -67,13 +67,13 @@ const NewPasswordForm = () => {
   return (
     <div className="relative grid min-h-screen grid-cols-1 md:grid-cols-2">
       {/* Left Form Side */}
-      <div className="flex flex-col px-8 py-12 md:px-16">
+      <div className="flex flex-col px-page-gutter py-section-compact">
         {/* Logo and Back link */}
         <div className="mb-10 flex items-center justify-between">
           <Image src="/Know-Logo.png" alt="Logo" width={60} height={60} />
           <Link
             href="/login"
-            className="text-sm font-medium text-blue-600 hover:underline"
+            className="text-body-sm font-medium text-action-strong hover:text-action-hover hover:underline"
           >
             Back to Login
           </Link>
@@ -81,10 +81,10 @@ const NewPasswordForm = () => {
 
         {/* Title */}
         <div className="mb-8 max-w-sm">
-          <h1 className="text-2xl font-semibold text-black">
+          <h1 className="heading-3">
             Set new password
           </h1>
-          <p className="mt-1 text-sm text-gray-600">
+          <p className="body-copy-muted mt-1">
             Must be at least 8 characters
           </p>
         </div>
@@ -137,7 +137,7 @@ const NewPasswordForm = () => {
             <div>
               <button
                 type="submit"
-                className="w-full rounded-lg bg-blue-600 py-2 font-medium text-white transition hover:bg-blue-700"
+                className="app-button-action w-full py-2"
               >
                 {isPending ? (
                   <div className="flex w-full items-center justify-center">

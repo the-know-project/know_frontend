@@ -56,7 +56,7 @@ export default function Nav() {
           <NavbarLogo />
           <NavItems
             items={INavItems}
-            className="font-grotesk text-md font-medium text-neutral-50"
+            className="font-body text-body font-medium text-text-inverse"
             onSmoothScroll={handleSmoothScroll}
           />
 
@@ -89,7 +89,7 @@ export default function Nav() {
                 key={`mobile-link-${idx}`}
                 href={item.link}
                 onClick={(e) => handleSmoothScroll(e, item.link)}
-                className="relative text-white"
+                className="relative text-text-inverse"
               >
                 <span className="font-grotesk block">{item.name}</span>
               </a>
@@ -115,7 +115,7 @@ export default function Nav() {
 
               <NavbarButton
                 className="mt-5 flex w-full items-center justify-center"
-                colors={["#1E3A8A"]}
+                colors={["var(--action-surface)"]}
               >
                 <button
                   onClick={handleLogin}

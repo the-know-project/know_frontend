@@ -22,7 +22,7 @@ const InfiniteLoadingIndicator: React.FC<InfiniteLoadingIndicatorProps> = ({
         <IconLoader2
           width={20}
           height={20}
-          className="animate-spin text-gray-500"
+          className="animate-spin text-text-muted"
         />
       </div>
     </div>

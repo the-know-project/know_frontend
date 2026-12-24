@@ -18,7 +18,6 @@ import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rat
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
 import type { FiatCurrency } from "@/src/features/currency/types/currency.types";
-import { logger } from "@/src/utils/logger";
 
 interface IProfileCard {
   id: number | string;
@@ -64,24 +63,24 @@ const ProfileCardLikeButton = ({
       aria-pressed={isLiked}
       aria-label={`${isLiked ? "Unlike" : "Like"} ${title}`}
       title={`${isLiked ? "Unlike" : "Like"} ${title}`}
-      className="inline-flex items-center gap-1 rounded-full text-neutral-600 transition hover:text-[#1E3A8A] focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+      className="rounded-pill text-text-secondary hover:text-action-surface focus-visible:ring-action-surface inline-flex items-center gap-1 transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
     >
       {isLiked ? (
         <IconThumbUpFilled
           width={15}
           height={15}
-          className="text-[#1E3A8A]"
+          className="text-action-surface"
           aria-hidden="true"
         />
       ) : (
         <IconThumbUp
           width={15}
           height={15}
-          className="text-neutral-500"
+          className="text-text-muted"
           aria-hidden="true"
         />
       )}
-      <span className="font-grotesk text-xs font-light text-neutral-600">
+      <span className="font-body text-caption text-text-secondary font-light">
         {formatViewCount(likeCount)}
       </span>
     </button>
@@ -142,8 +141,8 @@ const ProfileCard: React.FC<IProfileCard> = ({
             <CurrencySelector
               value={displayCurrency}
               onChange={setDisplayCurrency}
-              className="font-bold text-white"
-              selectClassName="font-grotesk min-h-9 rounded-lg border border-white/70 bg-neutral-950/75 px-2 text-xs text-white shadow-lg shadow-black/20 backdrop-blur-md transition duration-200 hover:bg-neutral-900 focus:border-white focus:outline-none"
+              className="text-text-inverse font-bold"
+              selectClassName="font-body min-h-9 rounded-control border border-border-inverse bg-surface-inverse/85 px-2 text-caption text-text-inverse shadow-floating backdrop-blur-md transition duration-200 hover:bg-surface-inverse focus:border-text-inverse focus:outline-none"
             />
           </div>
         )}
@@ -155,7 +154,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
                 type="button"
                 onClick={onClick}
                 aria-label={`View details for ${title}`}
-                className="absolute inset-0 z-0 block h-full w-full focus-visible:ring-4 focus-visible:ring-indigo-500 focus-visible:outline-none focus-visible:ring-inset"
+                className="focus-visible:ring-action-surface absolute inset-0 z-0 block h-full w-full focus-visible:ring-4 focus-visible:outline-none focus-visible:ring-inset"
               >
                 <Image
                   src={image || BlankProfilePicture}
@@ -189,10 +188,10 @@ const ProfileCard: React.FC<IProfileCard> = ({
         </div>
         <div className="mt-3 flex w-full min-w-0 items-center justify-between gap-3">
           <div className="flex min-w-0 flex-col items-start">
-            <h3 className="font-helvetica w-full truncate text-neutral-900 capitalize">
+            <h3 className="font-heading text-body text-text-primary w-full truncate font-semibold capitalize">
               {title}
             </h3>
-            <p className="font-grotesk mt-0.5 text-xs font-light text-neutral-500">
+            <p className="font-body text-caption text-text-muted mt-0.5 font-light">
               {createdAt}
             </p>
             {isListed && price !== undefined && (
@@ -202,7 +201,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
                   sourceCurrency={currency ?? "NGN"}
                   targetCurrency={displayCurrency}
                   rates={ratesQuery.data?.rates}
-                  className="font-grotesk text-sm font-medium text-neutral-800"
+                  className="font-body text-body-sm text-text-primary font-medium"
                 />
               </div>
             )}
@@ -210,8 +209,8 @@ const ProfileCard: React.FC<IProfileCard> = ({
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <div className="flex items-center gap-1">
               <div className="flex items-center gap-1">
-                <IconEye width={15} height={15} className="text-neutral-500" />
-                <p className="font-grotesk text-xs font-light text-neutral-600">
+                <IconEye width={15} height={15} className="text-text-muted" />
+                <p className="font-body text-caption text-text-secondary font-light">
                   {formatViewCount(views)}
                 </p>
               </div>
@@ -229,14 +228,14 @@ const ProfileCard: React.FC<IProfileCard> = ({
                 type="button"
                 onClick={onEditPost}
                 aria-label={`Edit ${title}`}
-                className="font-grotesk inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-xs font-medium text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-neutral-900 focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:outline-none"
+                className="font-body rounded-control text-caption text-text-secondary hover:bg-surface-subtle hover:text-text-primary focus-visible:ring-action-surface inline-flex min-h-9 items-center gap-1 px-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <IconPencil
                   width={15}
                   height={15}
-                  className="text-neutral-500"
+                  className="text-text-muted"
                 />
-                <span className="font-grotesk font-light">Edit</span>
+                <span className="font-body font-light">Edit</span>
               </button>
             )}
           </div>

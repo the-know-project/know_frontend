@@ -63,11 +63,11 @@ export function ShippingInfo() {
   const onSubmit = async (values: ShippingFormValues) => {
     const shippingToastId = toast.loading(`Saving shipping information`, {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -90,11 +90,11 @@ export function ShippingInfo() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
 
@@ -107,24 +107,24 @@ export function ShippingInfo() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl space-y-5 px-3 py-4 sm:space-y-6 sm:px-6 sm:py-8 md:px-0">
+    <div className="mx-auto w-full max-w-xl space-y-5 px-page-gutter py-card sm:space-y-6 sm:py-section-compact md:px-0">
       {/* Heading */}
       <div className="space-y-1">
-        <h2 className="font-helvetica text-base font-semibold text-neutral-900 capitalize sm:text-lg">
+        <h2 className="font-heading text-body font-semibold text-text-primary capitalize sm:text-body-lg">
           Shipping Information
         </h2>
-        <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+        <p className="body-copy-muted">
           Enter the correct details to ensure successful delivery to this
           address.
         </p>
@@ -140,21 +140,21 @@ export function ShippingInfo() {
             <button
               type="button"
               onClick={() => form.setValue("deliveryMethod", "delivery")}
-              className={`font-bebas flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg border px-2 py-2 tracking-wider transition-colors active:scale-95 sm:gap-1.5 sm:px-3 sm:py-2.5 md:gap-2 md:px-4 md:py-3 ${
+              className={`font-display flex min-h-11 flex-1 items-center justify-center gap-1 rounded-control border px-2 py-2 text-body-sm tracking-wider transition-colors active:scale-95 sm:gap-1.5 sm:px-3 sm:py-2.5 md:gap-2 md:px-4 md:py-3 md:text-body ${
                 deliveryMethod === "delivery"
-                  ? "border-orange-500 bg-orange-50"
-                  : "border-gray-300 bg-white"
+                  ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                  : "border-border-subtle bg-surface-raised text-text-secondary"
               }`}
             >
               <div
                 className={`flex h-[18px] w-[18px] flex-shrink-0 items-center justify-center rounded-full border-2 sm:h-4 sm:w-4 md:h-5 md:w-5 ${
                   deliveryMethod === "delivery"
-                    ? "border-orange-500"
-                    : "border-gray-400"
+                    ? "border-brand"
+                    : "border-border-strong"
                 }`}
               >
                 {deliveryMethod === "delivery" && (
-                  <div className="h-[10px] w-[10px] rounded-full bg-orange-500 sm:h-2 sm:w-2 md:h-3 md:w-3" />
+                  <div className="h-[10px] w-[10px] rounded-full bg-brand sm:h-2 sm:w-2 md:h-3 md:w-3" />
                 )}
               </div>
               <svg
@@ -171,7 +171,7 @@ export function ShippingInfo() {
                 <circle cx="5.5" cy="18.5" r="2.5"></circle>
                 <circle cx="18.5" cy="18.5" r="2.5"></circle>
               </svg>
-              <span className="text-[11px] font-medium sm:text-xs md:text-sm">
+              <span className="font-body text-caption font-medium sm:text-body-sm md:text-body">
                 Delivery
               </span>
             </button>
@@ -179,21 +179,21 @@ export function ShippingInfo() {
             <button
               type="button"
               onClick={() => form.setValue("deliveryMethod", "pickup")}
-              className={`font-bebas flex min-h-[44px] flex-1 items-center justify-center gap-1 rounded-lg border px-2 py-2 tracking-wider transition-colors active:scale-95 sm:gap-1.5 sm:px-3 sm:py-2.5 md:gap-2 md:px-4 md:py-3 ${
+              className={`font-display flex min-h-11 flex-1 items-center justify-center gap-1 rounded-control border px-2 py-2 text-body-sm tracking-wider transition-colors active:scale-95 sm:gap-1.5 sm:px-3 sm:py-2.5 md:gap-2 md:px-4 md:py-3 md:text-body ${
                 deliveryMethod === "pickup"
-                  ? "border-orange-500 bg-orange-50"
-                  : "border-gray-300 bg-white"
+                  ? "border-brand bg-brand-soft text-brand-soft-foreground"
+                  : "border-border-subtle bg-surface-raised text-text-secondary"
               }`}
             >
               <div
                 className={`flex h-[18px] w-[18px] flex-shrink-0 items-center justify-center rounded-full border-2 sm:h-4 sm:w-4 md:h-5 md:w-5 ${
                   deliveryMethod === "pickup"
-                    ? "border-orange-500"
-                    : "border-gray-400"
+                    ? "border-brand"
+                    : "border-border-strong"
                 }`}
               >
                 {deliveryMethod === "pickup" && (
-                  <div className="h-[10px] w-[10px] rounded-full bg-orange-500 sm:h-2 sm:w-2 md:h-3 md:w-3" />
+                  <div className="h-[10px] w-[10px] rounded-full bg-brand sm:h-2 sm:w-2 md:h-3 md:w-3" />
                 )}
               </div>
               <svg
@@ -208,7 +208,7 @@ export function ShippingInfo() {
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
                 <polyline points="9 22 9 12 15 12 15 22"></polyline>
               </svg>
-              <span className="text-[11px] font-medium sm:text-xs md:text-sm">
+              <span className="font-body text-caption font-medium sm:text-body-sm md:text-body">
                 Pickup
               </span>
             </button>
@@ -285,7 +285,7 @@ export function ShippingInfo() {
                   <FormLabel className="signup_form_label">Country</FormLabel>
                   <FormControl>
                     <select
-                      className="border-input bg-background ring-offset-background placeholder:text-muted-foreground focus-visible:ring-ring font-grotesk flex h-11 w-full rounded-md border px-3 py-2 text-sm text-[13px] font-medium text-neutral-600 file:border-0 file:bg-transparent file:text-sm file:font-medium focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50 sm:h-10 sm:text-sm md:h-11 md:text-base"
+                      className="app-form-control app-form-control-responsive"
                       {...field}
                     >
                       <option value="" className="signup_form_input">
@@ -403,7 +403,7 @@ export function ShippingInfo() {
           <div className="pt-2 sm:pt-3 md:pt-4">
             <Button
               type="submit"
-              className="font-bebas min-h-[48px] w-full bg-[#1E3A8A] text-[14px] font-semibold tracking-wider text-white transition-transform hover:bg-[#1a3474] active:scale-98 sm:min-h-[44px] sm:text-sm md:min-h-[48px] md:text-base"
+              className="app-button-action w-full py-3"
             >
               Make payment
             </Button>

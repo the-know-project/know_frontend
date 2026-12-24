@@ -45,11 +45,11 @@ const DescriptionForm: React.FC<DescriptionFormProps> = ({ onSaveDraft }) => {
             value={localDescription}
             onChange={(e) => handleDescriptionChange(e.target.value)}
             placeholder={`Add description (max ${maxWords} words)`}
-            className="font-grotesk min-h-[160px] w-full min-w-0 resize-y rounded-xl border border-neutral-200 bg-white px-3 py-3 pb-8 text-sm leading-6 font-light text-neutral-700 placeholder-neutral-500 placeholder:font-light focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100 focus:outline-none sm:min-h-[190px]"
+            className="app-form-control app-form-control-compact min-h-[160px] min-w-0 resize-y py-3 pb-8 leading-6 font-light placeholder:font-light sm:min-h-[190px]"
           />
 
           {/* Word count indicator */}
-          <div className="font-bebas absolute right-3 bottom-2 text-xs text-neutral-500">
+          <div className="font-display absolute right-3 bottom-2 text-caption text-text-muted">
             {wordCount}/{maxWords} words
           </div>
         </div>

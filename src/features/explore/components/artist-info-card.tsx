@@ -29,24 +29,24 @@ const ArtistInfoCard = ({
 
   if (artist.isLoading) {
     return (
-      <section className="animate-pulse rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
-        <div className="mb-4 h-4 w-20 rounded bg-neutral-200"></div>
+      <section className="app-card animate-pulse">
+        <div className="mb-4 h-4 w-20 rounded-control bg-border-subtle"></div>
         <div className="mb-4 flex items-center gap-3">
-          <div className="h-14 w-14 rounded-full bg-neutral-200"></div>
+          <div className="h-14 w-14 rounded-full bg-border-subtle"></div>
           <div className="space-y-2">
-            <div className="h-4 w-32 rounded bg-neutral-200"></div>
-            <div className="h-3 w-24 rounded bg-neutral-100"></div>
+            <div className="h-4 w-32 rounded-control bg-border-subtle"></div>
+            <div className="h-3 w-24 rounded-control bg-surface-subtle"></div>
           </div>
         </div>
-        <div className="h-11 w-full rounded-xl bg-neutral-100"></div>
+        <div className="h-11 w-full rounded-control bg-surface-subtle"></div>
       </section>
     );
   }
 
   if (!artist.hasProfile) {
     return (
-      <section className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
-        <p className="font-grotesk text-sm text-neutral-500">
+      <section className="app-card">
+        <p className="body-copy-muted">
           Artist information is unavailable.
         </p>
       </section>
@@ -54,17 +54,17 @@ const ArtistInfoCard = ({
   }
 
   return (
-    <section className="rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm sm:p-5">
+    <section className="app-card">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="font-grotesk text-xs font-semibold tracking-[0.1em] text-neutral-400 uppercase">
+          <p className="font-body text-caption font-semibold tracking-[0.1em] text-text-muted uppercase">
             Artist
           </p>
-          <p className="font-grotesk mt-0.5 text-xs text-neutral-500">
+          <p className="font-body text-caption mt-0.5 text-text-muted">
             Meet the creator
           </p>
         </div>
-        <span className="font-grotesk rounded-full bg-indigo-50 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#1E3A8A] uppercase">
+        <span className="font-body rounded-pill bg-action-soft px-2.5 py-1 text-caption font-semibold tracking-wide text-action-soft-foreground uppercase">
           Know creator
         </span>
       </div>
@@ -74,7 +74,7 @@ const ArtistInfoCard = ({
           type="button"
           onClick={() => openArtistPortal(artistId)}
           aria-label={`Open ${artist.name}'s profile`}
-          className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-neutral-100 shadow-sm ring-2 ring-white outline outline-neutral-200"
+          className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-surface-subtle shadow-sm ring-2 ring-surface-raised outline outline-border-subtle"
         >
           <img
             src={artist.imageUrl}
@@ -86,11 +86,11 @@ const ArtistInfoCard = ({
           <button
             type="button"
             onClick={() => openArtistPortal(artistId)}
-            className="font-helvetica block max-w-full truncate text-left text-base font-bold text-neutral-900 capitalize hover:underline"
+            className="font-heading block max-w-full truncate text-left text-body font-bold text-text-primary capitalize hover:underline"
           >
             {artist.name}
           </button>
-          <p className="font-grotesk mt-1 truncate text-xs text-neutral-500 capitalize">
+          <p className="font-body text-caption mt-1 truncate text-text-muted capitalize">
             {artist.country || "Creator on Know"}
           </p>
         </div>
@@ -102,12 +102,12 @@ const ArtistInfoCard = ({
         ) : !user ? (
           <Link
             href="/login"
-            className="font-grotesk flex min-h-11 w-full items-center justify-center rounded-xl border border-neutral-200 bg-neutral-50 px-4 text-sm font-semibold text-neutral-700 transition-colors hover:bg-neutral-100"
+            className="font-body flex min-h-11 w-full items-center justify-center rounded-control border border-border-subtle bg-surface-subtle px-4 text-body-sm font-semibold text-text-secondary transition-colors hover:bg-surface-raised"
           >
             Sign in to follow
           </Link>
         ) : (
-          <p className="font-grotesk rounded-xl bg-neutral-50 px-3 py-2.5 text-center text-xs text-neutral-500">
+          <p className="font-body rounded-control bg-surface-subtle px-3 py-2.5 text-center text-caption text-text-muted">
             This is your artist profile.
           </p>
         )}

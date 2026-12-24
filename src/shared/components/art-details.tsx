@@ -226,13 +226,13 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                         )}
                         <div className="min-w-0 flex-1">
                           <div className="flex items-center justify-between gap-3">
-                            <h1 className="font-helvetica min-w-0 flex-1 text-lg font-bold text-white capitalize">
+                            <h1 className="font-heading text-body-lg min-w-0 flex-1 font-bold text-text-inverse capitalize">
                               {exploreContent?.artName}
                             </h1>
                           </div>
-                          <div className="font-grotesk flex gap-1 text-xs tracking-wide text-neutral-300 capitalize sm:text-sm">
+                          <div className="font-body flex gap-1 text-caption tracking-wide text-text-inverse-muted capitalize sm:text-body-sm">
                             {readOnly ? (
-                              <span className="font-grotesk text-sm capitalize">
+                              <span className="font-body text-body-sm text-text-inverse capitalize">
                                 {exploreContent?.creatorName}
                               </span>
                             ) : (
@@ -242,7 +242,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                   exploreContent?.userId &&
                                   openArtistPortal(exploreContent.userId)
                                 }
-                                className="font-grotesk text-sm capitalize hover:text-white"
+                                className="font-body text-body-sm text-text-inverse-muted capitalize hover:text-text-inverse"
                               >
                                 {exploreContent?.creatorName}
                               </button>
@@ -253,7 +253,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                 onClick={() =>
                                   handleFollowUser(exploreContent?.userId || "")
                                 }
-                                className="font-grotesk text-xs font-light tracking-wide text-neutral-400 hover:text-blue-300"
+                                className="font-body text-caption font-light tracking-wide text-text-inverse-muted hover:text-action-inverse"
                               >
                                 {isFollowing === true ? "Unfollow" : "Follow"}
                               </button>
@@ -265,32 +265,32 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                         onClick={() =>
                           toggleExploreContent(toggledContentId as string, null)
                         }
-                        className="flex h-8 w-8 max-w-fit items-center justify-center rounded-full bg-white p-2"
+                        className="flex h-8 w-8 max-w-fit items-center justify-center rounded-full bg-surface-raised p-2"
                       >
-                        <IconX width={20} height={20} className="text-black" />
+                        <IconX width={20} height={20} className="text-text-primary" />
                       </button>
                     </div>
 
                     {/* Content */}
-                    <div className="custom-scrollbar flex-1 overflow-auto bg-[#141414]">
+                    <div className="custom-scrollbar flex-1 overflow-auto bg-surface-inverse">
                       <div className="space-y-6">
                         <div className="p-6">
                           <div className="flex w-full items-center justify-between">
-                            <h2 className="font-helvetica text-2xl font-bold text-white capitalize">
+                            <h2 className="font-heading text-heading-3 font-bold text-text-inverse capitalize">
                               {exploreContent?.artName}
                             </h2>
 
                             {exploreContent && readOnly && (
                               <div
                                 aria-label={`${formatViewCount(exploreContent.numOfLikes)} likes`}
-                                className="inline-flex shrink-0 items-center gap-1 text-neutral-300"
+                                className="inline-flex shrink-0 items-center gap-1 text-text-inverse-muted"
                               >
                                 <IconThumbUp
                                   width={22}
                                   height={22}
                                   aria-hidden="true"
                                 />
-                                <span className="font-grotesk text-xs font-semibold text-white">
+                                <span className="font-body text-caption font-semibold text-text-inverse">
                                   {formatViewCount(exploreContent.numOfLikes)}
                                 </span>
                               </div>
@@ -303,13 +303,13 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                 aria-pressed={isLiked}
                                 aria-label={`${isLiked ? "Unlike" : "Like"} ${exploreContent.artName}`}
                                 title={`${isLiked ? "Unlike" : "Like"} ${exploreContent.artName}`}
-                                className="inline-flex shrink-0 items-center gap-1 text-neutral-300 transition hover:text-blue-300 focus-visible:ring-2 focus-visible:ring-blue-300 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
+                                className="inline-flex shrink-0 items-center gap-1 text-text-inverse-muted transition hover:text-action-inverse focus-visible:ring-2 focus-visible:ring-action-inverse focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                               >
                                 {isLiked ? (
                                   <IconThumbUpFilled
                                     width={22}
                                     height={22}
-                                    className="text-blue-300"
+                                    className="text-action-inverse"
                                     aria-hidden="true"
                                   />
                                 ) : (
@@ -319,13 +319,13 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                     aria-hidden="true"
                                   />
                                 )}
-                                <span className="font-grotesk text-xs font-semibold text-white">
+                                <span className="font-body text-caption font-semibold text-text-inverse">
                                   {formatViewCount(likeCount)}
                                 </span>
                               </button>
                             )}
                           </div>
-                          <p className="font-grotesk max-w-prose text-xs font-light text-neutral-300 sm:text-sm">
+                          <p className="font-body max-w-prose text-body-sm font-light text-text-inverse-muted sm:text-body-sm">
                             {exploreContent?.description === null
                               ? "Brought to you by Know, The ultimate partner for creatives."
                               : exploreContent?.description}
@@ -336,7 +336,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                             {exploreContent?.tags?.map((tag, index) => (
                               <span
                                 key={index}
-                                className="font-bebas motion-duration-500 motion-preset-expand flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-neutral-600/50 px-2 py-1 text-xs font-medium tracking-wider text-white lowercase shadow-sm"
+                                className="font-display motion-duration-500 motion-preset-expand flex shrink-0 items-center gap-1 whitespace-nowrap rounded-pill border border-border-inverse bg-white/10 px-2 py-1 text-caption font-medium tracking-wider text-text-inverse lowercase shadow-sm"
                                 style={{
                                   animationDelay: `${index * 150}ms`,
                                 }}
@@ -358,7 +358,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                                 key={index}
                                 className="relative w-full flex-shrink-0 snap-center"
                               >
-                                <div className="relative flex h-[60vh] max-h-[900px] min-h-[320px] w-full items-center justify-center overflow-hidden bg-neutral-900 md:h-[72vh]">
+                                <div className="relative flex h-[60vh] max-h-[900px] min-h-[320px] w-full items-center justify-center overflow-hidden bg-surface-inverse md:h-[72vh]">
                                   <Image
                                     src={url}
                                     unoptimized={isImageKitUrl(url)}
@@ -392,7 +392,7 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                         </div>
 
                         {!readOnly && (
-                          <div className="grid w-full grid-cols-1 gap-8 bg-[#FAFAFA] lg:grid-cols-3">
+                          <div className="grid w-full grid-cols-1 gap-8 bg-surface-subtle lg:grid-cols-3">
                             {/* Left side for comments */}
                             <div className="lg:col-span-2">
                               <ExploreCommentSection
@@ -415,12 +415,12 @@ const ArtDetails = ({ readOnly = false }: ArtDetailsProps) => {
                     </div>
 
                     {/* Categories */}
-                    <div className="max-h-[15%] shrink-0 overflow-y-auto border-t border-neutral-700 bg-[#141414] px-4 py-3">
+                    <div className="max-h-[15%] shrink-0 overflow-y-auto border-t border-border-inverse bg-surface-inverse px-4 py-3">
                       <div className="flex flex-wrap gap-2">
                         {exploreContent?.categories?.map((category, index) => (
                           <span
                             key={index}
-                            className="font-bebas motion-duration-500 motion-preset-expand whitespace-nowrap rounded-md bg-neutral-600/50 px-3 py-1 text-xs font-medium tracking-wider text-white lowercase"
+                            className="font-display motion-duration-500 motion-preset-expand whitespace-nowrap rounded-control border border-border-inverse bg-white/10 px-3 py-1 text-caption font-medium tracking-wider text-text-inverse lowercase"
                             style={{
                               animationDelay: `${index * 150}ms`,
                             }}

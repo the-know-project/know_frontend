@@ -156,26 +156,26 @@ const SemanticSearchDialog = ({
             role="dialog"
             aria-modal="true"
             aria-label={`${mode} search results for ${query}`}
-            className="max-h-[84vh] w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-[0_24px_100px_rgba(0,0,0,0.35)] ring-1 ring-black/10"
+            className="max-h-[84vh] w-full max-w-4xl overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.22, ease: "easeOut" }}
           >
-            <header className="border-b px-5 py-4">
+            <header className="border-b border-border-subtle px-5 py-4">
               <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
-                  <p className="font-bebas text-xs tracking-widest text-neutral-500 uppercase">
+                  <p className="font-display text-caption tracking-widest text-text-muted uppercase">
                     {modeName} search
                   </p>
-                  <h2 className="font-grotesk max-w-full truncate text-lg font-semibold text-neutral-900 capitalize">
+                  <h2 className="font-heading text-body-lg max-w-full truncate font-semibold text-text-primary capitalize">
                     “{query}”
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={onClose}
-                  className="rounded-full px-3 py-1 text-sm text-neutral-600 hover:bg-neutral-100"
+                  className="rounded-full px-3 py-1 text-body-sm text-text-secondary hover:bg-surface-subtle"
                   aria-label="Close search results"
                 >
                   <X className="h-4 w-4" />
@@ -193,10 +193,10 @@ const SemanticSearchDialog = ({
                     aria-label={`Search ${label.toLowerCase()}`}
                     aria-pressed={mode === id}
                     onClick={() => onModeChange(id)}
-                    className={`font-bebas inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm tracking-wider transition-colors focus-visible:ring-2 focus-visible:ring-neutral-700 focus-visible:outline-none ${
+                    className={`font-display inline-flex items-center gap-2 rounded-pill border px-3 py-1.5 text-body-sm tracking-wider transition-colors focus-visible:ring-2 focus-visible:ring-action focus-visible:outline-none ${
                       mode === id
-                        ? "border-neutral-50 bg-[#1E3A8A] text-white shadow-sm"
-                        : "border-neutral-200 text-neutral-600 hover:border-neutral-400 hover:bg-neutral-50"
+                        ? "border-action-surface/25 bg-action-surface text-white shadow-sm"
+                        : "border-border-subtle text-text-secondary hover:border-border-strong hover:bg-surface-subtle"
                     }`}
                   >
                     <Icon className="h-4 w-4" aria-hidden="true" />
@@ -208,27 +208,27 @@ const SemanticSearchDialog = ({
             <div className="max-h-[calc(84vh-76px)] overflow-x-hidden overflow-y-auto p-4 sm:p-5">
               {isLoading ? (
                 <p
-                  className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500"
+                  className="body-copy-muted py-12 text-center"
                   role="status"
                 >
                   {loadingMessage}
                 </p>
               ) : error ? (
                 <div className="py-12 text-center">
-                  <p className="font-bebas text-sm tracking-wider text-red-600">
+                  <p className="font-display text-body-sm tracking-wider text-status-danger">
                     {errorMessage}
                   </p>
                   <button
                     type="button"
                     onClick={onClose}
-                    className="mt-3 text-sm underline"
+                    className="mt-3 text-body-sm text-action-strong underline hover:text-action-hover"
                   >
                     Close
                   </button>
                 </div>
               ) : mode === "semantic" || mode === "asset" ? (
                 activeAssetResults.length === 0 ? (
-                  <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
+                  <p className="body-copy-muted py-12 text-center">
                     {emptyMessage}
                   </p>
                 ) : (
@@ -241,21 +241,21 @@ const SemanticSearchDialog = ({
                         <button
                           type="button"
                           onClick={() => openDetails(asset)}
-                          className="flex w-full min-w-0 gap-3 overflow-hidden rounded-xl border border-neutral-200 p-2 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+                          className="flex w-full min-w-0 gap-3 overflow-hidden rounded-card border border-border-subtle bg-surface-raised p-2 text-left transition hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                         >
                           <img
                             src={asset.highResUrl || asset.url}
                             alt=""
-                            className="h-24 w-24 shrink-0 rounded-lg bg-neutral-100 object-cover"
+                            className="h-24 w-24 shrink-0 rounded-control bg-surface-subtle object-cover"
                           />
                           <span className="min-w-0 flex-1 overflow-hidden py-1">
-                            <span className="font-helvetica block truncate text-neutral-900 capitalize">
+                            <span className="font-heading block truncate text-body-sm text-text-primary capitalize">
                               {asset.fileName}
                             </span>
-                            <span className="font-grotesk mt-1 block text-sm text-neutral-700 uppercase">
+                            <span className="font-body mt-1 block text-body-sm text-text-secondary uppercase">
                               {asset.formattedPrice ?? "Price unavailable"}
                             </span>
-                            <span className="font-bebas mt-1 block max-w-full truncate text-xs tracking-wider text-neutral-500">
+                            <span className="font-display mt-1 block max-w-full truncate text-caption tracking-wider text-text-muted">
                               {[
                                 ...(asset.categories || []),
                                 ...(asset.tags || []),
@@ -263,7 +263,7 @@ const SemanticSearchDialog = ({
                             </span>
                             {mode === "semantic" &&
                               asset.similarity != null && (
-                                <span className="font-grotesk mt-1 block text-xs text-neutral-400 uppercase">
+                                <span className="font-body mt-1 block text-caption text-text-muted uppercase">
                                   {Math.round(asset.similarity * 100)}%
                                   relevance
                                 </span>
@@ -276,7 +276,7 @@ const SemanticSearchDialog = ({
                 )
               ) : mode === "people" ? (
                 artistResults.length === 0 ? (
-                  <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
+                  <p className="body-copy-muted py-12 text-center">
                     {emptyMessage}
                   </p>
                 ) : (
@@ -286,15 +286,15 @@ const SemanticSearchDialog = ({
                         <button
                           type="button"
                           onClick={() => openArtist(artist)}
-                          className="flex w-full min-w-0 items-center gap-3 rounded-xl border border-neutral-200 p-3 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+                          className="flex w-full min-w-0 items-center gap-3 rounded-card border border-border-subtle bg-surface-raised p-3 text-left transition hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                         >
                           <img
                             src={artist.imageUrl || BlankProfilePicture}
                             alt=""
-                            className="h-14 w-14 shrink-0 rounded-full bg-neutral-100 object-cover"
+                            className="h-14 w-14 shrink-0 rounded-full bg-surface-subtle object-cover"
                           />
                           <span className="min-w-0">
-                            <span className="font-helvetica block truncate text-neutral-900">
+                            <span className="font-heading block truncate text-body-sm text-text-primary">
                               {[artist.firstName, artist.lastName]
                                 .filter(Boolean)
                                 .join(" ") ||
@@ -302,12 +302,12 @@ const SemanticSearchDialog = ({
                                 "Artist"}
                             </span>
                             {artist.username && (
-                              <span className="font-grotesk mt-1 block truncate text-sm text-neutral-500">
+                              <span className="font-body mt-1 block truncate text-body-sm text-text-muted">
                                 @{artist.username}
                               </span>
                             )}
                             {artist.description && (
-                              <span className="font-grotesk mt-1 line-clamp-2 block text-xs text-neutral-600">
+                              <span className="font-body mt-1 line-clamp-2 block text-caption text-text-secondary">
                                 {artist.description}
                               </span>
                             )}
@@ -318,7 +318,7 @@ const SemanticSearchDialog = ({
                   </ul>
                 )
               ) : collectionResults.length === 0 ? (
-                <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
+                <p className="body-copy-muted py-12 text-center">
                   {emptyMessage}
                 </p>
               ) : (
@@ -328,7 +328,7 @@ const SemanticSearchDialog = ({
                       <button
                         type="button"
                         onClick={() => openCollection(collection)}
-                        className="flex w-full min-w-0 gap-3 overflow-hidden rounded-xl border border-neutral-200 p-2 text-left transition hover:border-neutral-400 hover:bg-neutral-50 focus-visible:outline-2 focus-visible:outline-offset-2"
+                        className="flex w-full min-w-0 gap-3 overflow-hidden rounded-card border border-border-subtle bg-surface-raised p-2 text-left transition hover:border-border-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-action"
                       >
                         <img
                           src={
@@ -337,13 +337,13 @@ const SemanticSearchDialog = ({
                             BlankProfilePicture
                           }
                           alt=""
-                          className="h-24 w-24 shrink-0 rounded-lg bg-neutral-100 object-cover"
+                          className="h-24 w-24 shrink-0 rounded-control bg-surface-subtle object-cover"
                         />
                         <span className="min-w-0 flex-1 overflow-hidden py-1">
-                          <span className="font-helvetica block truncate text-neutral-900">
+                          <span className="font-heading block truncate text-body-sm text-text-primary">
                             {collection.title}
                           </span>
-                          <span className="font-grotesk mt-1 block truncate text-sm text-neutral-700">
+                          <span className="font-body mt-1 block truncate text-body-sm text-text-secondary">
                             {[collection.firstName, collection.lastName]
                               .filter(Boolean)
                               .join(" ") ||
@@ -352,7 +352,7 @@ const SemanticSearchDialog = ({
                                 : "Collection")}
                           </span>
                           {collection.description && (
-                            <span className="font-bebas mt-1 line-clamp-2 block text-xs tracking-wider text-neutral-500">
+                            <span className="font-display mt-1 line-clamp-2 block text-caption tracking-wider text-text-muted">
                               {collection.description}
                             </span>
                           )}

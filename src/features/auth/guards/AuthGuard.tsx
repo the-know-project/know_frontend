@@ -68,8 +68,8 @@ export const AuthGuard: React.FC<AuthGuardProps> = ({
 const AuthLoadingFallback: React.FC = () => (
   <div className="flex min-h-screen items-center justify-center">
     <div className="flex flex-col items-center space-y-4">
-      <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-blue-600"></div>
-      <p className="text-gray-600">Checking authentication...</p>
+      <div className="h-12 w-12 animate-spin rounded-full border-b-2 border-action-strong"></div>
+      <p className="body-copy-muted">Checking authentication...</p>
     </div>
   </div>
 );
@@ -82,13 +82,13 @@ const AuthUnauthorizedFallback: React.FC<{
   return (
     <div className="flex min-h-screen items-center justify-center">
       <div className="text-center">
-        <h1 className="mb-4 text-2xl font-bold text-gray-800">Access Denied</h1>
-        <p className="mb-4 text-gray-600">
+        <h1 className="heading-3 mb-4">Access Denied</h1>
+        <p className="body-copy-muted mb-4">
           {result?.reason || "You do not have permission to access this page."}
         </p>
         <button
           onClick={() => router.back()}
-          className="rounded bg-blue-600 px-4 py-2 text-white hover:bg-blue-700"
+          className="app-button-action py-2"
         >
           Go Back
         </button>

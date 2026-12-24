@@ -44,11 +44,11 @@ const ArtSelection = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       router.push("/explore");
@@ -59,11 +59,11 @@ const ArtSelection = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     } else {
@@ -73,11 +73,11 @@ const ArtSelection = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -93,7 +93,7 @@ const ArtSelection = () => {
   }
 
   if (error) {
-    return <div className="text-red-500">Error fetching categories</div>;
+    return <div className="font-body text-body-sm text-status-danger">Error fetching categories</div>;
   }
 
   const artPreferences = data ? data.data.slice(0, 35) : DummyArtPreferences;
@@ -104,7 +104,7 @@ const ArtSelection = () => {
         {artPreferences?.map((pref, index) => (
           <button
             key={index}
-            className="motion-duration-500 motion-preset-expand font-bebas relative z-10 rounded-lg bg-[#1E3A8A] px-2 py-1 text-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 active:scale-95 sm:px-4 sm:py-2"
+            className={`motion-duration-500 motion-preset-expand font-display relative z-10 rounded-control bg-action-surface px-2 py-1 text-body-sm font-normal tracking-wider text-white shadow-sm transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:px-4 sm:py-2 sm:text-body ${isItemSelected(pref) ? "bg-action-surface-hover" : ""}`}
             style={{
               animationDelay: `${index * 100}ms`,
             }}
@@ -113,7 +113,7 @@ const ArtSelection = () => {
             <p
               className={cn(
                 "transition-all duration-200 group-hover:scale-105 group-active:scale-95",
-                isItemSelected(pref) && "text-neutral-700",
+                isItemSelected(pref) && "text-white",
               )}
             >
               {pref}
@@ -124,10 +124,10 @@ const ArtSelection = () => {
 
       <NavbarButton
         colors={["#FF5733", "#33FF57", "#3357FF", "#F1C40F"]}
-        className="mt-[150px] flex w-full items-center justify-center self-center"
+        className="mt-section-large flex w-full items-center justify-center self-center"
       >
         <button
-          className="font-bebas group relative inline-flex w-full items-center justify-center gap-1 self-center rounded-lg bg-[#1E3A8A] px-2.5 py-1.5 text-[16px] font-medium text-nowrap text-white capitalize outline outline-[#fff2f21f] transition-all duration-300 hover:scale-110 active:scale-95"
+          className="app-button-action group w-full py-2 transition-transform hover:scale-105 active:scale-95"
           onClick={handlePersonalizeExp}
           disabled={isPending || selectedArt.length === 0}
         >

@@ -19,7 +19,7 @@
 }
 
 @theme inline {
-  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-grotesk: var(--font-family-body);
   --font-marker: "Permanent Marker", cursive;
   --font-bricolage: "Bricolage Grotesque", sans-serif;
   --font-azeret: "Azeret Mono", monospace;
@@ -27,6 +27,81 @@
   --font-mono: var(--font-geist-mono);
   --font-bebas: var(--bebas-neue);
   --font-helvetica: var(--helvetica);
+  --font-body: var(--font-grotesk);
+  --font-heading: var(--font-helvetica);
+  --font-display: var(--font-bebas);
+  --font-data: var(--font-azeret);
+  --text-display: clamp(4.5rem, 15vw, 6rem);
+  --text-display--line-height: 0.95;
+  --text-heading-1: clamp(2.25rem, 4vw, 3.75rem);
+  --text-heading-1--line-height: 1.1;
+  --text-heading-2: clamp(1.875rem, 3vw, 2.75rem);
+  --text-heading-2--line-height: 1.15;
+  --text-heading-3: clamp(1.5rem, 2.2vw, 2rem);
+  --text-heading-3--line-height: 1.2;
+  --text-heading-4: clamp(1.25rem, 1.8vw, 1.5rem);
+  --text-heading-4--line-height: 1.25;
+  --text-stat: clamp(1.25rem, 2.2vw, 2rem);
+  --text-stat--line-height: 1.2;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.5;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.4;
+  --spacing-page-gutter: var(--page-gutter);
+  --spacing-section: var(--section-space);
+  --spacing-section-compact: var(--section-space-compact);
+  --spacing-section-large: var(--section-space-large);
+  --spacing-card: var(--card-space);
+  --container-content: 80rem;
+  --container-card: 32rem;
+  --container-copy: 65ch;
+  --radius-control: calc(var(--radius) - 2px);
+  --radius-card: calc(var(--radius) + 4px);
+  --radius-panel: calc(var(--radius) + 8px);
+  --radius-pill: 9999px;
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-surface-inverse: var(--surface-inverse);
+  --color-surface-glass: var(--surface-glass);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-muted: var(--text-muted);
+  --color-text-inverse: var(--text-inverse);
+  --color-text-inverse-muted: var(--text-inverse-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+  --color-border-inverse: var(--border-inverse);
+  --color-brand: var(--brand);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-soft-foreground: var(--brand-soft-foreground);
+  --color-brand-action: var(--brand-action);
+  --color-brand-action-hover: var(--brand-action-hover);
+  --color-action: var(--action);
+  --color-action-strong: var(--action-strong);
+  --color-action-hover: var(--action-hover);
+  --color-action-surface: var(--action-surface);
+  --color-action-surface-hover: var(--action-surface-hover);
+  --color-action-soft: var(--action-soft);
+  --color-action-soft-foreground: var(--action-soft-foreground);
+  --color-action-soft-border: var(--action-soft-border);
+  --color-action-inverse: var(--action-inverse);
+  --color-status-success: var(--status-success);
+  --color-status-warning: var(--status-warning);
+  --color-status-danger: var(--status-danger);
+  --color-status-info: var(--status-info);
+  --color-status-success-surface: var(--status-success-surface);
+  --color-status-warning-surface: var(--status-warning-surface);
+  --color-status-danger-surface: var(--status-danger-surface);
+  --color-status-info-surface: var(--status-info-surface);
+  --shadow-card: var(--elevation-card);
+  --shadow-floating: var(--elevation-floating);
+  --shadow-glass: var(--elevation-glass);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -80,7 +155,69 @@
 }
 
 :root {
+  color-scheme: light;
+
   --radius: 0.625rem;
+  --font-family-body: "Space Grotesk", sans-serif;
+  --page-gutter: clamp(1.25rem, 5vw, 2.5rem);
+  --section-space: clamp(3rem, 7vw, 6rem);
+  --section-space-compact: clamp(2rem, 4vw, 3rem);
+  --section-space-large: clamp(6rem, 11vw, 9.375rem);
+  --card-space: clamp(1rem, 2vw, 1.5rem);
+
+  --weight-body: 400;
+  --weight-ui: 500;
+  --weight-heading: 600;
+  --weight-display: 700;
+  --font-size-toast: 0.9375rem;
+  --font-size-toast-compact: 0.75rem;
+
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --surface: var(--background);
+  --surface-raised: var(--card);
+  --surface-subtle: var(--muted);
+  --surface-inverse: #141414;
+  --surface-glass: rgb(0 0 0 / 5%);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: oklch(0.45 0 0);
+  --text-inverse: #fff;
+  --text-inverse-muted: rgb(255 255 255 / 72%);
+  --border-subtle: var(--border);
+  --border-strong: oklch(0.82 0 0);
+  --border-inverse: rgb(255 255 255 / 20%);
+  --grid-line-light: #e4e4e7;
+  --grid-line-dark: #404040;
+  --grid-line: var(--grid-line-light);
+
+  --brand: #f97316;
+  --brand-strong: #ea580c;
+  --brand-soft: #fff7ed;
+  --brand-soft-foreground: #9a3412;
+  --brand-action: #c2410c;
+  --brand-action-hover: #9a3412;
+  --action: #2563eb;
+  --action-strong: #1d4ed8;
+  --action-hover: #1e40af;
+  --action-surface: #1e3a8a;
+  --action-surface-hover: #172f70;
+  --action-soft: #eef2ff;
+  --action-soft-foreground: #1e3a8a;
+  --action-soft-border: #e0e7ff;
+  --action-inverse: #93c5fd;
+  --status-foreground: #fff;
+  --status-success: #16a34a;
+  --status-warning: #d97706;
+  --status-danger: #dc2626;
+  --status-info: #2563eb;
+  --status-success-surface: #15803d;
+  --status-warning-surface: #b45309;
+  --status-danger-surface: #b91c1c;
+  --status-info-surface: #1d4ed8;
+  --elevation-card: 0 1px 3px rgb(15 23 42 / 0.08), 0 8px 24px rgb(15 23 42 / 0.06);
+  --elevation-floating: 0 12px 32px rgb(15 23 42 / 0.14);
+  --elevation-glass: inset 0 1px 0 rgb(255 255 255 / 0.4), inset 0 -1px 0 rgb(0 0 0 / 0.2), 0 4px 12px rgb(0 0 0 / 0.15);
 
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -114,8 +251,44 @@
 }
 
 .dark {
+  color-scheme: dark;
+
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
+  --surface-glass: rgb(255 255 255 / 5%);
+  --surface: var(--background);
+  --surface-raised: var(--card);
+  --surface-subtle: var(--muted);
+  --text-primary: var(--foreground);
+  --text-secondary: var(--muted-foreground);
+  --text-muted: oklch(0.708 0 0);
+  --border-subtle: var(--border);
+  --border-strong: oklch(1 0 0 / 22%);
+  --grid-line: var(--grid-line-dark);
+  --brand: #f97316;
+  --brand-strong: #fb923c;
+  --brand-soft: #431407;
+  --brand-soft-foreground: #ffedd5;
+  --brand-action: #c2410c;
+  --brand-action-hover: #9a3412;
+  --action: #93c5fd;
+  --action-strong: #bfdbfe;
+  --action-hover: #dbeafe;
+  --action-surface: #1e3a8a;
+  --action-surface-hover: #172f70;
+  --action-soft: #172554;
+  --action-soft-foreground: #dbeafe;
+  --action-soft-border: #1e40af;
+  --status-success: #4ade80;
+  --status-warning: #fbbf24;
+  --status-danger: #f87171;
+  --status-info: #60a5fa;
+  --status-success-surface: #166534;
+  --status-warning-surface: #92400e;
+  --status-danger-surface: #991b1b;
+  --status-info-surface: #1e40af;
+  --elevation-card: 0 1px 3px rgb(0 0 0 / 0.24), 0 8px 24px rgb(0 0 0 / 0.2);
+  --elevation-floating: 0 12px 32px rgb(0 0 0 / 0.4);
   --card: oklch(0.205 0 0);
   --card-foreground: oklch(0.985 0 0);
   --popover: oklch(0.205 0 0);
@@ -160,15 +333,137 @@
 }
 
 @layer utilities {
-  .c-space {
-    @apply px-5 sm:px-10;
+  .page-container {
+    @apply mx-auto w-full max-w-content px-page-gutter;
   }
-  .button_base {
-    @apply font-grotesk relative inline-flex items-center gap-1 rounded-md bg-zinc-950 px-2.5 font-medium text-white outline outline-[#fff2f21f] transition-all duration-200;
+
+  .grid-background-lines {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  }
+
+  .grid-background-lines-dark {
+    --grid-line: var(--grid-line-dark);
+  }
+
+  .grid-background-lines-light {
+    --grid-line: var(--grid-line-light);
+  }
+
+  .page-container-narrow {
+    @apply mx-auto w-full max-w-copy px-page-gutter;
+  }
+
+  .section-spacing {
+    @apply py-section;
+  }
+
+  .section-spacing-compact {
+    @apply py-section-compact;
+  }
+
+  .section-spacing-large {
+    @apply py-section-large;
+  }
+
+  .heading-display {
+    @apply font-display text-display text-text-primary;
+    font-weight: var(--weight-display);
+  }
+
+  .heading-1 {
+    @apply font-heading text-heading-1 text-text-primary;
+    font-weight: var(--weight-heading);
+  }
+
+  .heading-2 {
+    @apply font-heading text-heading-2 text-text-primary;
+    font-weight: var(--weight-heading);
+  }
+
+  .heading-3,
+  .title_text {
+    @apply font-heading text-heading-3 text-text-primary;
+    font-weight: var(--weight-heading);
   }
 
   .title_text {
-    @apply font-helvetica text-3xl font-semibold text-neutral-800 capitalize;
+    text-transform: capitalize;
+  }
+
+  .heading-4,
+  .stats_title {
+    @apply font-heading text-heading-4 text-text-primary;
+    font-weight: var(--weight-heading);
+  }
+
+  .body-copy {
+    @apply font-body text-body text-text-secondary;
+    font-weight: var(--weight-body);
+  }
+
+  .body-copy-muted {
+    @apply font-body text-body-sm text-text-muted;
+    font-weight: var(--weight-body);
+  }
+
+  .app-form-control {
+    @apply font-body min-h-11 w-full rounded-control border border-border-subtle bg-surface-raised px-3 py-2 text-body text-text-primary placeholder:text-text-muted transition-colors focus-visible:border-action focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action/20 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .app-form-control-compact {
+    @apply text-body-sm;
+  }
+
+  .app-form-control-responsive {
+    @apply text-body-sm sm:text-body;
+  }
+
+  .app-form-control-icon {
+    padding-left: 2.5rem;
+  }
+
+  .app-form-control-auto {
+    width: auto;
+  }
+
+  .app-form-control-heading {
+    @apply font-heading text-heading-2 font-bold;
+  }
+
+  .app-button-action {
+    @apply font-display relative inline-flex min-h-9 items-center justify-center gap-1 rounded-control bg-action-surface px-2.5 text-body text-nowrap text-white capitalize outline outline-white/10 transition-colors hover:bg-action-surface-hover disabled:cursor-not-allowed disabled:opacity-50;
+    font-weight: var(--weight-ui);
+  }
+
+  .app-button-provider {
+    @apply font-display relative inline-flex min-h-9 w-full items-center justify-center gap-1 rounded-control bg-card px-2.5 text-body text-nowrap text-card-foreground capitalize shadow-sm outline outline-white/10 transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50;
+    font-weight: var(--weight-ui);
+  }
+
+  .app-button-dark {
+    @apply font-display relative inline-flex min-h-9 w-fit items-center gap-1 rounded-control bg-zinc-950 px-2.5 py-1.5 tracking-wider text-white capitalize outline outline-white/10 transition-all duration-200;
+    font-weight: var(--weight-ui);
+  }
+
+  .app-button {
+    @apply font-body inline-flex min-h-11 items-center justify-center gap-2 rounded-control bg-brand-action px-4 py-2 text-body-sm text-white transition-colors hover:bg-brand-action-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-action disabled:cursor-not-allowed disabled:opacity-50;
+    font-weight: var(--weight-ui);
+  }
+
+  .app-card {
+    @apply rounded-card border border-border-subtle bg-surface-raised p-card shadow-card;
+  }
+
+  .c-space {
+    @apply px-page-gutter;
+  }
+
+  .button_base {
+    @apply font-body relative inline-flex items-center gap-1 rounded-control bg-zinc-950 px-2.5 text-white transition-all duration-200;
+    font-weight: var(--weight-ui);
+    outline: 1px solid rgb(255 242 242 / 0.12);
   }
 
   .button_icon {
@@ -176,43 +471,43 @@
   }
 
   .accordion_title {
-    @apply font-helvetica ml-2 font-medium text-nowrap text-neutral-800 capitalize sm:text-lg lg:text-xl dark:text-neutral-50;
+    @apply font-heading ml-2 font-medium text-nowrap text-text-primary capitalize sm:text-lg lg:text-xl;
   }
 
   .accordion_content {
-    @apply font-grotesk max-w-prose pr-2 pl-6 text-neutral-600 dark:text-neutral-400;
+    @apply font-body max-w-copy pr-2 pl-6 text-text-secondary;
   }
 
   .about_content_text {
-    @apply font-grotesk max-w-prose text-sm text-neutral-600 md:text-[16px] lg:text-[18px] dark:text-gray-200;
+    @apply font-body max-w-copy text-body-sm text-text-secondary md:text-body lg:text-body-lg;
   }
 
   .signup_form_label {
-    @apply font-grotesk text-sm font-bold tracking-wide text-neutral-600 uppercase;
+    @apply font-body text-body-sm font-bold tracking-wide text-text-secondary uppercase;
   }
 
   .signup_form_input {
-    @apply font-grotesk placeholder:font-grotesk flex w-full rounded-sm bg-neutral-50 text-sm text-neutral-600 shadow-sm placeholder:text-sm placeholder:text-neutral-600 focus-visible:shadow-none focus-visible:ring-0 md:max-w-[600px];
+    @apply font-body placeholder:font-body flex w-full rounded-sm border-border-subtle bg-surface-subtle text-body-sm text-text-secondary shadow-sm placeholder:text-body-sm placeholder:text-text-secondary focus-visible:shadow-none focus-visible:ring-0 md:max-w-[600px];
   }
 
   .signup_error_message {
-    @apply font-grotesk text-xs font-light text-red-500 capitalize;
+    @apply font-body text-caption font-light text-status-danger capitalize;
   }
 
   .explore_logo_wrapper {
-    @apply flex w-fit items-center justify-center rounded-full border border-white/20 bg-black/5 p-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),inset_0_-1px_0_0_rgba(0,0,0,0.2),0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-md;
+    @apply flex w-fit items-center justify-center rounded-pill border border-border-inverse bg-surface-glass p-2 shadow-glass backdrop-blur-md;
   }
 
   .explore_nav_wrapper {
-    @apply flex w-fit items-center justify-center rounded-full border border-white/20 bg-black/5 px-2.5 py-2 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),inset_0_-1px_0_0_rgba(0,0,0,0.2),0_4px_12px_rgba(0,0,0,0.15)] backdrop-blur-md;
+    @apply flex w-fit items-center justify-center rounded-pill border border-border-inverse bg-surface-glass px-2.5 py-2 shadow-glass backdrop-blur-md;
   }
 
   .upload_editor_button {
-    @apply font-grotesk relative inline-flex w-fit items-center gap-1 rounded-lg bg-orange-600 px-2.5 py-1.5 text-sm font-medium text-white capitalize outline outline-[#fff2f21f] sm:text-[16px];
+    @apply font-body relative inline-flex w-fit items-center gap-1 rounded-control bg-brand-action px-2.5 py-1.5 text-body-sm font-medium text-white capitalize outline outline-white/10 sm:text-body;
   }
 
   .upload_editor_input {
-    @apply placeholder:font-grotesk font-grotesk ml-3 [appearance:textfield] bg-transparent text-right font-bold text-white outline outline-[#fff2f21f] placeholder:text-white focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none;
+    @apply placeholder:font-body font-body ml-3 [appearance:textfield] bg-transparent text-right font-bold text-text-inverse outline outline-white/10 placeholder:text-text-inverse focus:outline-none [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none;
   }
 
   .editor_container {
@@ -220,15 +515,15 @@
   }
 
   .editor_title_font {
-    @apply font-helvetica text-[20px] font-bold text-neutral-800 capitalize;
+    @apply font-heading text-heading-4 font-bold text-text-primary capitalize;
   }
 
   .notification_card {
-    @apply flex min-h-[300px] min-w-[300px] flex-col rounded-[15px] border border-white/20 bg-white/10 px-2 py-4 shadow-lg backdrop-blur-md;
+    @apply flex min-h-[300px] min-w-[300px] flex-col rounded-panel border border-border-inverse bg-surface-inverse/85 px-2 py-4 text-text-inverse shadow-floating backdrop-blur-md;
   }
 
   .explore_card_wrapper {
-    @apply flex h-auto min-h-[300px] w-full max-w-[500px] flex-col gap-2 rounded-[15px] px-6 py-3;
+    @apply flex h-auto min-h-[300px] w-full max-w-[500px] flex-col gap-2 rounded-card px-card py-3;
   }
 
   .artwork-oak-frame {
@@ -275,52 +570,48 @@
     box-shadow: inset 0 2px 10px rgb(0 0 0 / 70%);
   }
 
-  .stats_title {
-    @apply font-helvetica text-[20px] text-neutral-800 capitalize md:text-[24px];
-  }
-
   .stats_sub_title {
-    @apply font-grotesk text-xs font-medium text-neutral-600 capitalize sm:text-sm;
+    @apply font-body text-caption font-medium text-text-secondary capitalize sm:text-body-sm;
   }
 
   .stats_content {
-    @apply font-grotesk text-sm font-light text-[#666666] capitalize sm:text-[16px];
+    @apply font-body text-body-sm font-light text-text-secondary capitalize sm:text-body;
   }
 
   .stats_value {
-    @apply font-grotesk text-[20px] font-semibold text-neutral-800 capitalize md:text-[32px];
+    @apply font-heading text-stat font-semibold text-text-primary capitalize;
   }
 
   .profile_title {
-    @apply font-helvetica font-bold text-neutral-800 capitalize sm:text-lg;
+    @apply font-heading text-body-lg font-bold text-text-primary capitalize;
   }
 
   .profile_title_2 {
-    @apply font-helvetica font-bold text-neutral-50 capitalize sm:text-lg;
+    @apply font-heading text-body font-bold text-text-inverse capitalize sm:text-body-lg;
   }
 
   .order_title {
-    @apply font-helvetica font-bold text-neutral-800 capitalize sm:text-2xl lg:text-3xl;
+    @apply font-heading text-body font-bold text-text-primary capitalize sm:text-heading-3;
   }
 
   .order_sub_title {
-    @apply font-grotesk text-sm font-semibold text-neutral-600 capitalize sm:text-[16px];
+    @apply font-body text-body-sm font-semibold text-text-secondary capitalize sm:text-body;
   }
 
   .profile_content {
-    @apply font-grotesk text-xs text-[#666666] sm:text-sm;
+    @apply font-body text-caption text-text-secondary sm:text-body-sm;
   }
 
   .profile_content_2 {
-    @apply font-grotesk text-xs text-neutral-50 sm:text-sm;
+    @apply font-body text-caption text-text-inverse sm:text-body-sm;
   }
 
   .shipping_info_label {
-    @apply font-grotesk text-sm font-semibold text-neutral-600 capitalize sm:text-[16px];
+    @apply font-body text-body-sm font-semibold text-text-secondary capitalize sm:text-body;
   }
 
   .shipping_info_content {
-    @apply font-grotesk text-xs text-neutral-600 sm:text-sm;
+    @apply font-body text-caption text-text-secondary sm:text-body-sm;
   }
 }
 .purple-glow {

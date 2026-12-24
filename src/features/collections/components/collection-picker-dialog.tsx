@@ -56,17 +56,17 @@ export default function CollectionPickerDialog({
           role="dialog"
           aria-modal="true"
           aria-label="Add artwork to a collection"
-          className="w-full max-w-lg overflow-hidden rounded-2xl bg-white shadow-2xl"
+          className="w-full max-w-card overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating"
           initial={{ opacity: 0, y: 16, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10 }}
         >
-          <header className="flex items-center justify-between border-b p-5">
+          <header className="flex items-center justify-between border-b border-border-subtle p-5">
             <div>
-              <h2 className="font helvetica text-lg font-semibold">
+              <h2 className="font-heading text-heading-4 font-semibold text-text-primary">
                 Add to collection
               </h2>
-              <p className="font-grotesk mt-1 text-sm text-neutral-500">
+              <p className="body-copy-muted mt-1">
                 Choose one of your collections for this artwork.
               </p>
             </div>
@@ -75,26 +75,26 @@ export default function CollectionPickerDialog({
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className="rounded-full p-2 hover:bg-neutral-100"
+              className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle"
             >
               <X className="h-5 w-5" />
             </button>
           </header>
           <div className="max-h-[60vh] space-y-2 overflow-y-auto p-4">
             {collectionsQuery.isLoading && (
-              <p className="font-bebas py-8 text-center text-sm tracking-wider text-neutral-500">
+              <p className="body-copy-muted py-8 text-center">
                 Loading collections…
               </p>
             )}
             {collectionsQuery.isError && (
               <div className="py-6 text-center">
-                <p className="font-bebas text-sm tracking-wider text-red-600">
+                <p className="font-display text-body-sm tracking-wider text-status-danger">
                   Could not load your collections.
                 </p>
                 <button
                   type="button"
                   onClick={() => void collectionsQuery.refetch()}
-                  className="mt-2 text-sm underline"
+                  className="mt-2 text-body-sm text-action-strong underline hover:text-action-hover"
                 >
                   Try again
                 </button>
@@ -103,7 +103,7 @@ export default function CollectionPickerDialog({
             {!collectionsQuery.isLoading &&
               !collectionsQuery.isError &&
               collections.length === 0 && (
-                <p className="font-bebas py-6 text-center text-sm tracking-wider text-neutral-500">
+                <p className="body-copy-muted py-6 text-center">
                   You haven’t created a collection yet.
                 </p>
               )}
@@ -118,11 +118,11 @@ export default function CollectionPickerDialog({
                     `Adding asset to collection: ${collection.title}`,
                     {
                       style: {
-                        backgroundColor: "oklch(62.7% 0.194 149.214)",
-                        fontSize: "12px",
-                        fontFamily: "Space Grotesk",
-                        color: "#ffffff",
-                        fontWeight: "600",
+                        backgroundColor: "var(--status-success-surface)",
+                        fontSize: "var(--font-size-toast-compact)",
+                        fontFamily: "var(--font-family-body)",
+                        color: "var(--status-foreground)",
+                        fontWeight: "var(--weight-ui)",
                       },
                     },
                   );
@@ -141,11 +141,11 @@ export default function CollectionPickerDialog({
                           style: {
                             backdropFilter: "-moz-initial",
                             opacity: "-moz-initial",
-                            backgroundColor: "oklch(62.7% 0.194 149.214)",
-                            fontSize: "15px",
-                            font: "Space Grotesk",
-                            color: "#ffffff",
-                            fontWeight: "bolder",
+                            backgroundColor: "var(--status-success-surface)",
+                            fontSize: "var(--font-size-toast)",
+                            fontFamily: "var(--font-family-body)",
+                            color: "var(--status-foreground)",
+                            fontWeight: "var(--weight-display)",
                           },
                         });
                         onClose();
@@ -166,31 +166,31 @@ export default function CollectionPickerDialog({
                           style: {
                             backdropFilter: "-moz-initial",
                             opacity: "-moz-initial",
-                            backgroundColor: "oklch(62.8% 0.258 29.234)",
-                            fontSize: "15px",
-                            font: "Space Grotesk",
-                            color: "#ffffff",
-                            fontWeight: "bolder",
+                            backgroundColor: "var(--status-danger-surface)",
+                            fontSize: "var(--font-size-toast)",
+                            fontFamily: "var(--font-family-body)",
+                            color: "var(--status-foreground)",
+                            fontWeight: "var(--weight-display)",
                           },
                         });
                       },
                     },
                   );
                 }}
-                className="flex w-full items-center gap-3 rounded-xl border border-neutral-200 p-3 text-left transition hover:bg-neutral-50 disabled:opacity-60"
+                className="flex w-full items-center gap-3 rounded-card border border-border-subtle p-3 text-left transition hover:bg-surface-subtle disabled:opacity-60"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500">
+                <span className="flex h-12 w-12 items-center justify-center rounded-control bg-surface-subtle text-text-muted">
                   <Folder className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-helvetica block truncate font-medium">
+                  <span className="font-heading block truncate font-medium text-text-primary">
                     {collection.title}
                   </span>
-                  <span className="font-grotesk text-sm text-neutral-500 capitalize">
+                  <span className="font-body text-body-sm text-text-muted capitalize">
                     {collection.assetCount ?? 0} assets
                   </span>
                 </span>
-                <span className="font-grotesk text-sm text-neutral-500">
+                <span className="font-body text-body-sm text-text-muted">
                   {selectedCollectionId === collection.id && addAsset.isPending
                     ? "Adding…"
                     : "Add"}
@@ -202,7 +202,7 @@ export default function CollectionPickerDialog({
                 type="button"
                 disabled={collectionsQuery.isFetchingNextPage}
                 onClick={() => void collectionsQuery.fetchNextPage()}
-                className="font-bebas w-full rounded-lg py-3 text-sm tracking-wider text-neutral-600 hover:bg-neutral-50"
+                className="font-display w-full rounded-control py-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
               >
                 {collectionsQuery.isFetchingNextPage
                   ? "Loading…"
@@ -212,17 +212,17 @@ export default function CollectionPickerDialog({
             {addAsset.isError && (
               <p
                 role="alert"
-                className="font-bebas text-center text-sm tracking-wider text-red-600"
+                className="font-display text-center text-body-sm tracking-wider text-status-danger"
               >
                 Could not add this artwork. It may already be in the collection.
               </p>
             )}
           </div>
-          <footer className="border-t p-4">
+          <footer className="border-t border-border-subtle p-4">
             <Link
               href="/collections/new"
               onClick={onClose}
-              className="font-bebas inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#1E3A8A] px-4 py-2 text-sm font-medium tracking-wider text-white transition-all hover:scale-105 active:scale-90"
+              className="app-button-action min-h-11 w-full py-2 transition-transform hover:scale-105 active:scale-90"
             >
               <Plus className="h-4 w-4" />
               Create a collection

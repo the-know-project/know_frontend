@@ -15,14 +15,11 @@ const GridBackground: React.FC<IGridBackground> = ({
   const getGridStyles = () => {
     switch (variant) {
       case "dark":
-        return "[background-image:linear-gradient(to_right,#404040_1px,transparent_1px),linear-gradient(to_bottom,#404040_1px,transparent_1px)]";
+        return "grid-background-lines-dark";
       case "light":
-        return "[background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]";
+        return "grid-background-lines-light";
       default:
-        return cn(
-          "[background-image:linear-gradient(to_right,#e4e4e7_1px,transparent_1px),linear-gradient(to_bottom,#e4e4e7_1px,transparent_1px)]",
-          "dark:[background-image:linear-gradient(to_right,#404040_1px,transparent_1px),linear-gradient(to_bottom,#404040_1px,transparent_1px)]",
-        );
+        return "";
     }
   };
 
@@ -35,6 +32,7 @@ const GridBackground: React.FC<IGridBackground> = ({
         className={cn(
           "absolute inset-0 z-0",
           "[background-size:20px_20px]",
+          "grid-background-lines",
           getGridStyles(),
         )}
       />

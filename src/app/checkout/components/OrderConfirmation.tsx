@@ -75,11 +75,11 @@ export function OrderConfirmation() {
   const handleCreateOrder = async () => {
     const orderToastId = toast.loading(`Placing your order`, {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -107,11 +107,11 @@ export function OrderConfirmation() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
 
@@ -124,11 +124,11 @@ export function OrderConfirmation() {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -139,13 +139,13 @@ export function OrderConfirmation() {
   }
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:space-y-6 sm:px-0 sm:py-8">
+    <div className="mx-auto max-w-3xl space-y-4 px-page-gutter py-section-compact sm:space-y-6 sm:px-0">
       {/* Heading */}
       <div>
-        <h2 className="font-helvetica text-base font-semibold text-neutral-900 capitalize sm:text-lg">
+        <h2 className="font-heading text-body font-semibold text-text-primary capitalize sm:text-body-lg">
           Order Details
         </h2>
-        <p className="font-grotesk text-xs text-neutral-600 sm:text-sm">
+        <p className="body-copy-muted">
           Review and confirm your order details.
         </p>
       </div>
@@ -159,24 +159,24 @@ export function OrderConfirmation() {
               alt={item.title}
               width={80}
               height={80}
-              className="h-20 w-20 flex-shrink-0 rounded-md object-cover sm:h-24 sm:w-24"
+              className="h-20 w-20 flex-shrink-0 rounded-control object-cover sm:h-24 sm:w-24"
             />
             <div className="flex min-w-0 flex-1 flex-col justify-between">
               <div>
-                <h4 className="font-grotesk text-xs text-neutral-600 capitalize sm:text-sm">
+                <h4 className="font-body text-caption text-text-muted capitalize sm:text-body-sm">
                   {item.artistFirstName} {item.artistLastName}{" "}
                 </h4>
-                <p className="font-helvetica text-lg font-bold text-neutral-800 capitalize">
+                <p className="font-heading text-body-lg font-bold text-text-primary capitalize">
                   {item.title}
                 </p>
-                <p className="font-grotesk motion-preset-expand motion-duration-700 text-sm font-semibold tracking-wide text-neutral-800">
+                <p className="font-body motion-preset-expand motion-duration-700 text-body-sm font-semibold tracking-wide text-text-primary">
                   {item.price}
                 </p>
               </div>
             </div>
 
             {/* Quantity Selector */}
-            <div className="flex h-8 flex-shrink-0 items-center gap-1.5 rounded-md border px-2 sm:h-9 sm:gap-2">
+            <div className="flex h-8 flex-shrink-0 items-center gap-1.5 rounded-control border border-border-subtle bg-surface-raised px-2 sm:h-9 sm:gap-2">
               <button
                 type="button"
                 onClick={() =>
@@ -184,9 +184,9 @@ export function OrderConfirmation() {
                 }
                 className="p-0.5"
               >
-                <Minus className="h-3 w-3 text-neutral-500 sm:h-4 sm:w-4" />
+                <Minus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
               </button>
-              <span className="font-bebas w-4 text-center text-xs tracking-wider sm:text-sm">
+              <span className="font-display w-4 text-center text-caption tracking-wider text-text-primary sm:text-body-sm">
                 {item.quantity}
               </span>
               <button
@@ -196,7 +196,7 @@ export function OrderConfirmation() {
                 }
                 className="p-0.5"
               >
-                <Plus className="h-3 w-3 text-neutral-500 sm:h-4 sm:w-4" />
+                <Plus className="h-3 w-3 text-text-muted sm:h-4 sm:w-4" />
               </button>
             </div>
           </div>
@@ -204,25 +204,25 @@ export function OrderConfirmation() {
       </div>
 
       {/* Summary */}
-      <div className="font-grotesk space-y-2 border-t pt-4 text-xs text-neutral-600 sm:pt-6 sm:text-sm">
+      <div className="font-body space-y-2 border-t border-border-subtle pt-4 text-caption text-text-secondary sm:pt-6 sm:text-body-sm">
         <div className="flex justify-between">
           <span>Subtotal</span>
-          <span className="font-bold text-neutral-800">
+          <span className="font-bold text-text-primary">
             {cartMeta.subTotal}
           </span>
         </div>
         <div className="flex justify-between">
           <span>Shipping fee</span>
-          <span className="font-bold text-neutral-800">
+          <span className="font-bold text-text-primary">
             {cartMeta.fixedShippingFee}
           </span>
         </div>
-        <div className="flex justify-between text-xs text-blue-600">
-          <button type="button" onClick={() => alert("Apply discount flow")}>
+        <div className="flex justify-between text-caption text-action-strong">
+          <button type="button" onClick={() => alert("Apply discount flow")} className="hover:text-action-hover hover:underline">
             Apply discount code
           </button>
         </div>
-        <div className="flex justify-between border-t pt-3 text-sm font-semibold text-neutral-800 sm:pt-4 sm:text-base">
+        <div className="flex justify-between border-t border-border-subtle pt-3 text-body-sm font-semibold text-text-primary sm:pt-4 sm:text-body">
           <span>Total</span>
           <span>{cartMeta.total}</span>
         </div>
@@ -232,7 +232,7 @@ export function OrderConfirmation() {
       <div className="pt-3 sm:pt-4">
         <Button
           onClick={handleSubmit}
-          className="font-bebas w-full bg-[#1F3C88] py-2.5 text-sm tracking-wider text-white hover:bg-[#1a3474] sm:py-3 sm:text-base"
+          className="font-display min-h-11 w-full rounded-control bg-action-surface py-2.5 text-body-sm tracking-wider text-white hover:bg-action-surface-hover sm:py-3 sm:text-body"
         >
           Confirm Order
         </Button>
@@ -246,15 +246,15 @@ const LoadingGrid = () => (
     {[1, 2, 3, 4].map((i) => (
       <div
         key={i}
-        className="w-full overflow-hidden rounded-lg bg-white shadow"
+        className="w-full overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card"
       >
-        <div className="h-[300px] w-full animate-pulse bg-gray-200" />
+        <div className="h-[300px] w-full animate-pulse bg-border-subtle" />
         <div className="space-y-2 p-3 sm:space-y-3 sm:p-4">
-          <div className="h-4 w-3/4 animate-pulse rounded bg-gray-200 sm:h-5" />
-          <div className="h-3 w-1/2 animate-pulse rounded bg-gray-200 sm:h-4" />
+          <div className="h-4 w-3/4 animate-pulse rounded-control bg-border-subtle sm:h-5" />
+          <div className="h-3 w-1/2 animate-pulse rounded-control bg-border-subtle sm:h-4" />
           <div className="flex justify-between">
-            <div className="h-3 w-12 animate-pulse rounded bg-gray-200 sm:h-4 sm:w-16" />
-            <div className="h-3 w-16 animate-pulse rounded bg-gray-200 sm:h-4 sm:w-20" />
+            <div className="h-3 w-12 animate-pulse rounded-control bg-border-subtle sm:h-4 sm:w-16" />
+            <div className="h-3 w-16 animate-pulse rounded-control bg-border-subtle sm:h-4 sm:w-20" />
           </div>
         </div>
       </div>
@@ -264,17 +264,17 @@ const LoadingGrid = () => (
 
 const EmptyState = ({ message }: { message: string }) => (
   <div className="flex min-h-[300px] flex-col items-center justify-center self-center py-8 sm:min-h-[400px] sm:py-12">
-    <div className="rounded-full bg-gray-100 p-4 sm:p-6">
-      <ShoppingCart className="h-10 w-10 text-gray-400 sm:h-12 sm:w-12" />
+    <div className="rounded-full bg-surface-subtle p-4 sm:p-6">
+      <ShoppingCart className="h-10 w-10 text-text-muted sm:h-12 sm:w-12" />
     </div>
-    <p className="font-bebas text-sm tracking-wider text-neutral-600">
+    <p className="font-display text-body-sm tracking-wider text-text-secondary">
       {message}
     </p>
     <p className="profile_content">
       Browse our collection to find something you love
     </p>
     <Link href="/explore">
-      <button className="font-bebas mt-4 rounded-lg bg-[#1E3A8A] px-5 py-2 text-xs font-medium tracking-wider text-white transition-colors hover:bg-blue-700 sm:mt-6 sm:px-6 sm:py-2.5 sm:text-sm">
+      <button className="font-display mt-4 min-h-11 rounded-control bg-action-surface px-5 py-2 text-caption font-medium tracking-wider text-white transition-colors hover:bg-action-surface-hover sm:mt-6 sm:px-6 sm:py-2.5 sm:text-body-sm">
         Browse Artworks
       </button>
     </Link>

@@ -83,11 +83,11 @@ export default function AssetPickerDialog({
 
     const toastId = toast.loading("Adding selected assets to collection", {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
     let addedCount = 0;
@@ -108,11 +108,11 @@ export default function AssetPickerDialog({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       onClose();
@@ -128,11 +128,11 @@ export default function AssetPickerDialog({
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
       // React Query's mutation state renders the failure message below.
@@ -156,17 +156,17 @@ export default function AssetPickerDialog({
           role="dialog"
           aria-modal="true"
           aria-label="Choose assets to add to this collection"
-          className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl"
+          className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating"
           initial={{ opacity: 0, y: 16, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10 }}
         >
-          <header className="flex items-center justify-between border-b p-5">
+          <header className="flex items-center justify-between border-b border-border-subtle p-5">
             <div>
-              <h2 className="font-helvetica text-lg font-semibold">
+              <h2 className="font-heading text-heading-4 font-semibold text-text-primary">
                 Add assets
               </h2>
-              <p className="font-grotesk mt-1 text-sm text-neutral-500">
+              <p className="body-copy-muted mt-1">
                 Select the artworks you want in this collection.
               </p>
             </div>
@@ -175,26 +175,26 @@ export default function AssetPickerDialog({
               aria-label="Close"
               disabled={addAsset.isPending}
               onClick={onClose}
-              className="rounded-full p-2 hover:bg-neutral-100 disabled:opacity-50"
+              className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle disabled:opacity-50"
             >
               <X className="h-5 w-5" />
             </button>
           </header>
           <div className="min-h-0 flex-1 overflow-y-auto p-5">
             {assetsQuery.isLoading && (
-              <p className="font-bebas py-12 text-center text-sm tracking-wider text-neutral-500">
+              <p className="body-copy-muted py-12 text-center">
                 Loading your artworks…
               </p>
             )}
             {assetsQuery.isError && (
               <div className="py-10 text-center">
-                <p className="font-bebas text-sm tracking-wider text-red-600">
+                <p className="font-display text-body-sm tracking-wider text-status-danger">
                   Could not load your artworks.
                 </p>
                 <button
                   type="button"
                   onClick={() => void assetsQuery.refetch()}
-                  className="mt-2 text-sm underline"
+                  className="mt-2 text-body-sm text-action-strong underline hover:text-action-hover"
                 >
                   Try again
                 </button>
@@ -204,8 +204,8 @@ export default function AssetPickerDialog({
               !assetsQuery.isError &&
               assets.length === 0 && (
                 <div className="py-12 text-center">
-                  <ImagePlus className="mx-auto h-8 w-8 text-neutral-400" />
-                  <p className="font-bebas mt-3 text-sm tracking-wider text-neutral-600">
+                  <ImagePlus className="mx-auto h-8 w-8 text-text-muted" />
+                  <p className="font-display mt-3 text-body-sm tracking-wider text-text-secondary">
                     You haven’t uploaded any artworks yet.
                   </p>
                 </div>
@@ -218,7 +218,7 @@ export default function AssetPickerDialog({
                   return (
                     <article
                       key={asset.fileId}
-                      className={`overflow-hidden rounded-xl border transition ${alreadyAdded ? "border-neutral-200 opacity-80" : selected ? "border-blue-800 ring-2 ring-blue-800" : "border-neutral-200"}`}
+                      className={`overflow-hidden rounded-card border transition ${alreadyAdded ? "border-border-subtle opacity-80" : selected ? "border-action-surface ring-2 ring-action-surface" : "border-border-subtle"}`}
                     >
                       <button
                         type="button"
@@ -227,7 +227,7 @@ export default function AssetPickerDialog({
                         onClick={() => toggleAsset(asset.fileId)}
                         className="group relative block w-full text-left disabled:cursor-not-allowed"
                       >
-                        <div className="relative aspect-square bg-neutral-100">
+                        <div className="relative aspect-square bg-surface-subtle">
                           {asset.url && (
                             <Image
                               src={asset.highResUrl || asset.url}
@@ -238,17 +238,17 @@ export default function AssetPickerDialog({
                             />
                           )}
                           {(selected || alreadyAdded) && (
-                            <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-blue-800 text-white">
+                            <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-action-surface text-white">
                               <Check className="h-4 w-4" />
                             </span>
                           )}
                         </div>
-                        <span className="font-grotesk block truncate p-2 text-sm font-medium capitalize">
+                        <span className="font-body block truncate p-2 text-body-sm font-medium text-text-primary capitalize">
                           {asset.name}
                         </span>
                       </button>
-                      <div className="flex items-center justify-between gap-2 border-t px-2 py-2">
-                        <span className="font-grotesk text-xs text-neutral-500">
+                      <div className="flex items-center justify-between gap-2 border-t border-border-subtle px-2 py-2">
+                        <span className="font-body text-caption text-text-muted">
                           {asset.isPrivacyToggled ? "Private" : "Public"}
                         </span>
                         <button
@@ -261,7 +261,7 @@ export default function AssetPickerDialog({
                               : `Make ${asset.name} private`
                           }
                           onClick={() => void togglePrivacy(asset)}
-                          className="font-grotesk inline-flex min-h-8 items-center gap-1 rounded-lg px-2 text-xs font-medium text-neutral-700 transition hover:bg-neutral-100 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="font-body inline-flex min-h-8 items-center gap-1 rounded-control px-2 text-caption font-medium text-text-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {asset.isPrivacyToggled ? (
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -277,7 +277,7 @@ export default function AssetPickerDialog({
                         </button>
                       </div>
                       {alreadyAdded && (
-                        <p className="font-grotesk border-t bg-neutral-50 px-2 py-1 text-center text-xs text-neutral-500">
+                        <p className="font-body border-t border-border-subtle bg-surface-subtle px-2 py-1 text-center text-caption text-text-muted">
                           Already in collection
                         </p>
                       )}
@@ -291,7 +291,7 @@ export default function AssetPickerDialog({
                 type="button"
                 disabled={assetsQuery.isFetchingNextPage || addAsset.isPending}
                 onClick={() => void assetsQuery.fetchNextPage()}
-                className="mt-5 w-full rounded-lg py-3 text-sm text-neutral-600 hover:bg-neutral-50"
+                className="font-body mt-5 w-full rounded-control py-3 text-body-sm text-text-secondary hover:bg-surface-subtle"
               >
                 {assetsQuery.isFetchingNextPage
                   ? "Loading…"
@@ -301,14 +301,14 @@ export default function AssetPickerDialog({
             {addAsset.isError && (
               <p
                 role="alert"
-                className="font-bebas mt-4 text-center text-sm tracking-wider text-red-600"
+                className="font-display mt-4 text-center text-body-sm tracking-wider text-status-danger"
               >
                 One or more artworks could not be added. Try again.
               </p>
             )}
           </div>
-          <footer className="flex items-center justify-between border-t p-4">
-            <span className="font-grotesk text-sm text-neutral-500">
+          <footer className="flex items-center justify-between border-t border-border-subtle p-4">
+            <span className="font-body text-body-sm text-text-muted">
               {selectedAssetIds.length} selected
             </span>
             <div className="flex gap-2">
@@ -316,7 +316,7 @@ export default function AssetPickerDialog({
                 type="button"
                 disabled={addAsset.isPending}
                 onClick={onClose}
-                className="font-bebas rounded-lg border px-4 py-2 text-sm tracking-wider"
+                className="font-display rounded-control border border-border-subtle px-4 py-2 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
               >
                 Cancel
               </button>
@@ -324,7 +324,7 @@ export default function AssetPickerDialog({
                 type="button"
                 disabled={!selectedAssetIds.length || addAsset.isPending}
                 onClick={() => void handleAddSelected()}
-                className="font-bebas rounded-lg bg-[#1E3A8A] px-4 py-2 text-sm font-medium tracking-wider text-white disabled:opacity-50"
+                className="app-button-action py-2 disabled:opacity-50"
               >
                 {addAsset.isPending ? "Adding…" : "Add selected"}
               </button>

@@ -49,11 +49,11 @@ const LoginForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
 
@@ -73,11 +73,11 @@ const LoginForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     } else {
@@ -87,11 +87,11 @@ const LoginForm = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -170,7 +170,7 @@ const LoginForm = () => {
                 <div className="flex w-full flex-col items-end justify-end">
                   <Link
                     href="/forgot-password"
-                    className="font-grotesk flex cursor-pointer text-sm font-medium text-red-500"
+                    className="font-body flex cursor-pointer text-body-sm font-medium text-action-strong hover:text-action-hover"
                   >
                     Forgot password?
                   </Link>
@@ -186,7 +186,7 @@ const LoginForm = () => {
           className="flex w-full items-center justify-center"
         >
           <button
-            className="font-bebas text-md group relative inline-flex h-9 w-full items-center justify-center gap-1 self-center rounded-lg bg-blue-500 px-2.5 py-1.5 font-medium text-nowrap text-white capitalize outline outline-[#fff2f21f] transition-all duration-200"
+            className="app-button-action group w-full py-1.5"
             type="submit"
             disabled={isPending && activeButton === "regular"}
           >
@@ -210,7 +210,7 @@ const LoginForm = () => {
 
         {/* Sign Up With Google */}
         <button
-          className="font-bebas text-md relative inline-flex h-9 w-full items-center justify-center gap-1 self-center rounded-lg bg-white px-2.5 py-1.5 font-medium text-nowrap text-neutral-900 capitalize shadow-sm outline outline-[#fff2f21f] transition-all duration-200 hover:scale-110 active:scale-95"
+          className="app-button-provider py-1.5 hover:scale-110 active:scale-95"
           type="button"
           onClick={handleGoogleSignup}
           disabled={activeButton === "google"}
@@ -237,7 +237,7 @@ const LoginForm = () => {
 
         {/* Sign Up With Discord Button */}
         <button
-          className="font-bebas text-md relative inline-flex h-9 w-full items-center justify-center gap-1 self-center rounded-lg bg-white px-2.5 py-1.5 font-medium text-nowrap text-neutral-900 capitalize shadow-sm outline outline-[#fff2f21f] transition-all duration-200 hover:scale-110 active:scale-95"
+          className="app-button-provider py-1.5 hover:scale-110 active:scale-95"
           type="button"
           onClick={handleDiscordSignup}
           disabled={activeButton === "discord"}

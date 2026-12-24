@@ -82,11 +82,11 @@ const Page = () => {
           style: {
             backdropFilter: "-moz-initial",
             opacity: "-moz-initial",
-            backgroundColor: "oklch(62.8% 0.258 29.234)",
-            fontSize: "15px",
-            font: "Space Grotesk",
-            color: "#ffffff",
-            fontWeight: "bolder",
+            backgroundColor: "var(--status-danger-surface)",
+            fontSize: "var(--font-size-toast)",
+            fontFamily: "var(--font-family-body)",
+            color: "var(--status-foreground)",
+            fontWeight: "var(--weight-display)",
           },
         });
       }
@@ -212,11 +212,11 @@ const Page = () => {
   const handleClearCart = async () => {
     const clearCartToastId = toast.loading(`Clearing user cart`, {
       style: {
-        backgroundColor: "oklch(62.7% 0.194 149.214)",
-        fontSize: "12px",
-        fontFamily: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "600",
+        backgroundColor: "var(--status-success-surface)",
+        fontSize: "var(--font-size-toast-compact)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-ui)",
       },
     });
 
@@ -230,11 +230,11 @@ const Page = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: " oklch(62.7% 0.194 149.214)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     } else {
@@ -245,11 +245,11 @@ const Page = () => {
         style: {
           backdropFilter: "-moz-initial",
           opacity: "-moz-initial",
-          backgroundColor: "oklch(62.8% 0.258 29.234)",
-          fontSize: "15px",
-          font: "Space Grotesk",
-          color: "#ffffff",
-          fontWeight: "bolder",
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-display)",
         },
       });
     }
@@ -294,7 +294,7 @@ const Page = () => {
                   ease: "easeInOut",
                   duration: 0.09,
                 }}
-                className="relative w-full max-w-[400px] cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg"
+                className="relative w-full max-w-[400px] cursor-pointer items-center justify-center overflow-hidden rounded-card bg-surface-raised shadow-card transition-shadow hover:shadow-floating"
               >
                 <Image
                   onClick={() => handleOpenCartArtDetails(item)}
@@ -303,21 +303,21 @@ const Page = () => {
                   quality={100}
                   width={500}
                   height={300}
-                  className="w-full rounded-tl-[15px] rounded-tr-[15px] object-cover transition-all duration-300"
+                  className="w-full rounded-tl-card rounded-tr-card object-cover transition-all duration-300"
                 />
                 <div className="absolute right-0 bottom-0 left-0 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-                  <h3 className="font-helvetica font-bold text-neutral-50 capitalize sm:text-lg">
+                  <h3 className="font-heading text-body-lg font-bold text-white capitalize">
                     {item.title || "Untitled"}
                   </h3>
-                  <p className="font-grotesk text-xs text-neutral-50 capitalize sm:text-sm">
+                  <p className="font-body text-body-sm text-white capitalize">
                     {`${item.artistFirstName} ${item.artistLastName}`}
                   </p>
                   <div className="mt-3 flex items-center justify-between">
                     {/*Price and quantity toggle*/}
                     <div className="flex flex-col items-start gap-2">
-                      <div className="font-grotesk flex items-center gap-1 text-xs text-neutral-50 sm:text-sm">
+                      <div className="font-body flex items-center gap-1 text-body-sm text-white">
                         <span
-                          className="font-grotesk motion-preset-expand motion-duration-700 text-[15px] font-semibold tracking-wide text-neutral-50"
+                          className="font-body motion-preset-expand motion-duration-700 text-body font-semibold tracking-wide text-white"
                           style={{
                             animationDelay: `${index * 100}ms`,
                           }}
@@ -337,7 +337,7 @@ const Page = () => {
                           className="h-4 w-4 text-white sm:h-5 sm:w-5"
                         />
                         <span
-                          className="font-grotesk motion-preset-expand motion-duration-600 font-semibold text-neutral-50"
+                          className="font-body motion-preset-expand motion-duration-600 font-semibold text-white"
                           style={{
                             animationDelay: `${index * 100}ms`,
                           }}
@@ -367,10 +367,10 @@ const Page = () => {
                             url: item.url,
                           })
                         }
-                        className="group flex items-center gap-1 rounded-[15px] bg-neutral-300 p-2 text-xs font-medium shadow-sm transition-colors sm:text-sm"
+                        className="font-body group flex items-center gap-1 rounded-control border border-status-danger/30 bg-surface-raised/90 p-2 text-body-sm font-medium text-status-danger shadow-sm transition-colors hover:bg-status-danger/10"
                       >
-                        <Trash2 className="h-3 w-3 text-red-500 group-hover:scale-105 group-active:scale-95 sm:h-4 sm:w-4" />
-                        <p className="font-bold text-red-500 group-hover:scale-105 group-active:scale-95">
+                        <Trash2 className="h-3 w-3 group-hover:scale-105 group-active:scale-95 sm:h-4 sm:w-4" />
+                        <p className="font-bold group-hover:scale-105 group-active:scale-95">
                           Delete
                         </p>
                       </button>
@@ -378,7 +378,7 @@ const Page = () => {
                         href={`/checkout?orderId=${item.id}`}
                         onClick={(e) => e.stopPropagation()}
                       >
-                        <button className="group flex items-center gap-1 rounded-[15px] bg-neutral-300 p-2 text-xs font-medium text-[#1E3A8A] shadow-sm transition-colors hover:text-blue-700 sm:text-sm">
+                        <button className="font-body group flex items-center gap-1 rounded-control border border-border-subtle bg-surface-raised/90 p-2 text-body-sm font-medium text-action-surface shadow-sm transition-colors hover:bg-action-soft">
                           <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
                           <p className="font-bold group-hover:scale-105 group-active:scale-95">
                             Checkout
@@ -395,16 +395,16 @@ const Page = () => {
 
         {/*Checkout & Clear Cart button*/}
         <div className="flex w-full flex-col self-center">
-          <div className="mx-auto mt-[100px] flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:max-w-xl">
+          <div className="mx-auto mt-section flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:max-w-xl">
             <Button
               onClick={handleCheckout}
-              className="font-bebas w-full bg-[#1F3C88] py-2.5 text-sm tracking-wider text-white transition-all duration-300 hover:scale-110 hover:bg-[#1a3474] active:scale-90 sm:py-3 sm:text-base"
+              className="font-display min-h-11 w-full rounded-control bg-action-surface py-2.5 text-body-sm tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:py-3 sm:text-body"
             >
               <p>Checkout: {cartMeta.subTotal}</p>
             </Button>
             <Button
               onClick={handleClearCart}
-              className="font-bebas w-full bg-neutral-600 py-2.5 text-sm tracking-wider text-white transition-all duration-300 hover:scale-110 hover:bg-[#1a3474] active:scale-90 sm:py-3 sm:text-base"
+              className="font-display min-h-11 w-full rounded-control bg-primary py-2.5 text-body-sm tracking-wider text-primary-foreground transition-all duration-300 hover:scale-105 hover:bg-primary/90 active:scale-95 sm:py-3 sm:text-body"
             >
               Clear cart
             </Button>
@@ -440,7 +440,7 @@ const Page = () => {
                 ease: "easeInOut",
                 duration: 0.09,
               }}
-              className="grid grid-cols-1 gap-4 rounded-lg bg-white p-4 shadow sm:p-6 lg:grid-cols-2 lg:gap-6"
+              className="grid grid-cols-1 gap-4 rounded-card border border-border-subtle bg-surface-raised p-card shadow-card lg:grid-cols-2 lg:gap-6"
             >
               {/* Left Side - Artwork Image */}
               <div
@@ -453,7 +453,7 @@ const Page = () => {
                   quality={100}
                   width={500}
                   height={300}
-                  className="w-full rounded-[15px] object-cover transition-all duration-300"
+                  className="w-full rounded-card object-cover transition-all duration-300"
                 />
               </div>
 
@@ -477,7 +477,7 @@ const Page = () => {
                   <div className="space-y-3 sm:space-y-4">
                     {/* Package Confirmed */}
                     <div className="flex items-start gap-2 sm:gap-3">
-                      <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-orange-500 sm:h-3 sm:w-3"></div>
+                      <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-brand sm:h-3 sm:w-3"></div>
                       <div className="min-w-0 flex-1">
                         <p className="order_sub_title">Order Confirmed</p>
                         <p className="profile_content">
@@ -496,8 +496,8 @@ const Page = () => {
                           order.status === "accepted" ||
                           order.status === "fulfilled" ||
                           order.status === "completed"
-                            ? "bg-orange-500"
-                            : "bg-gray-300"
+                            ? "bg-brand"
+                            : "bg-border-strong"
                         }`}
                       ></div>
                       <div className="min-w-0 flex-1">
@@ -516,8 +516,8 @@ const Page = () => {
                       <div
                         className={`mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full sm:h-3 sm:w-3 ${
                           order.status === "completed"
-                            ? "bg-green-500"
-                            : "bg-gray-300"
+                            ? "bg-status-success"
+                            : "bg-border-strong"
                         }`}
                       ></div>
                       <div className="min-w-0 flex-1">
@@ -535,7 +535,7 @@ const Page = () => {
                 <div className="mt-4 flex gap-3 sm:mt-6">
                   <button
                     onClick={() => handleOpenOrderArtDetails(order)}
-                    className="font-bebas w-full rounded-lg border border-gray-300 px-3 py-2 text-xs font-medium tracking-wider text-neutral-800 transition-colors hover:bg-gray-50 sm:px-4 sm:text-sm"
+                    className="font-display min-h-11 w-full rounded-control border border-border-subtle bg-surface-raised px-3 py-2 text-body-sm font-medium tracking-wider text-text-secondary transition-colors hover:bg-surface-subtle sm:px-4"
                   >
                     View Details
                   </button>
@@ -574,7 +574,7 @@ const Page = () => {
                 ease: "easeInOut",
                 duration: 0.09,
               }}
-              className="w-full cursor-pointer overflow-hidden rounded-lg bg-white shadow transition-shadow hover:shadow-lg"
+              className="w-full cursor-pointer overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card transition-shadow hover:shadow-floating"
               onClick={() => handleOpenOrderArtDetails(order)}
             >
               <Image
@@ -583,7 +583,7 @@ const Page = () => {
                 quality={100}
                 width={500}
                 height={300}
-                className="h-[300px] w-full rounded-lg object-cover object-center"
+                className="h-[300px] w-full rounded-t-card object-cover object-center"
               />
               <div className="p-3 sm:p-4">
                 <h3 className="order_title capitalize">
@@ -604,12 +604,12 @@ const Page = () => {
                   </p>
                 </div>
                 <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <span className="font-bricolage inline-flex w-fit items-center rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
+                  <span className="font-body inline-flex w-fit items-center rounded-pill bg-status-success/10 px-2.5 py-0.5 text-caption font-medium text-status-success">
                     Completed
                   </span>
                   <Link
                     href={`/orders/${order.id}`}
-                    className="text-xs font-medium text-blue-600 hover:text-blue-700 sm:ml-auto sm:text-sm"
+                    className="font-body text-caption font-medium text-action-strong hover:text-action-hover sm:ml-auto sm:text-body-sm"
                     onClick={(e) => e.stopPropagation()}
                   >
                     View Details
@@ -625,12 +625,12 @@ const Page = () => {
 
   return (
     <BuyerGuard>
-      <div className="-mt-[50px] flex w-full flex-col items-center justify-center px-4 py-4 sm:px-6 sm:py-6 lg:items-start lg:justify-start lg:px-8">
+      <div className="page-container -mt-12 flex min-h-screen flex-col items-center justify-center py-section-compact lg:items-start lg:justify-start">
         <ArtDetails />
         {/* Tabs */}
         <div
           ref={tabContainerRef}
-          className="relative mb-6 flex w-full justify-around border-b border-gray-200 sm:mb-8"
+          className="relative mb-6 flex w-full justify-around border-b border-border-subtle sm:mb-8"
         >
           {tabs.map((tab) => (
             <button
@@ -639,19 +639,19 @@ const Page = () => {
                 if (el) tabRefs.current.set(tab, el);
               }}
               onClick={() => setActiveTab(tab)}
-              className={`font-bebas text-[16px] capitalize hover:scale-105 active:scale-95 lg:text-[18px] ${
+              className={`font-display text-body capitalize transition-transform hover:scale-105 active:scale-95 sm:text-body-lg ${
                 activeTab === tab
-                  ? "font-semibold text-neutral-900 transition-colors duration-300"
-                  : "text-neutral-500"
+                  ? "font-semibold text-text-primary transition-colors duration-300"
+                  : "text-text-muted"
               }`}
             >
               {tab}
             </button>
           ))}
-          <div className="absolute right-0 bottom-0 left-0 h-[2px] bg-gray-300"></div>
+          <div className="absolute right-0 bottom-0 left-0 h-[2px] bg-border-subtle"></div>
           {/* Active section highlight */}
           <div
-            className="absolute bottom-0 h-[2px] rounded-full bg-gray-900 transition-all duration-300"
+            className="absolute bottom-0 h-[2px] rounded-full bg-text-primary transition-all duration-300"
             style={{ left: indicatorStyle.left, width: indicatorStyle.width }}
           ></div>
         </div>
@@ -670,16 +670,16 @@ const LoadingGrid = () => (
     {[1, 2, 3, 4].map((i) => (
       <div
         key={i}
-        className="relative w-full max-w-[400px] overflow-hidden rounded-lg bg-white shadow"
+        className="relative w-full max-w-[400px] overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card"
       >
         {/* Pulse Image Skeleton maintaining the same 5:3 aspect ratio as width={500} height={300} */}
-        <div className="aspect-[500/300] w-full animate-pulse bg-gray-200" />
+        <div className="aspect-[500/300] w-full animate-pulse bg-border-subtle" />
         <div className="absolute right-0 bottom-0 left-0 space-y-2 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-          <div className="h-4 w-3/4 animate-pulse rounded bg-gray-300/60 sm:h-5" />
-          <div className="h-3 w-1/2 animate-pulse rounded bg-gray-300/50 sm:h-4" />
+          <div className="h-4 w-3/4 animate-pulse rounded-control bg-white/40 sm:h-5" />
+          <div className="h-3 w-1/2 animate-pulse rounded-control bg-white/30 sm:h-4" />
           <div className="flex justify-between pt-2">
-            <div className="h-3 w-12 animate-pulse rounded bg-gray-300/50 sm:h-4 sm:w-16" />
-            <div className="h-3 w-16 animate-pulse rounded bg-gray-300/50 sm:h-4 sm:w-20" />
+            <div className="h-3 w-12 animate-pulse rounded-control bg-white/30 sm:h-4 sm:w-16" />
+            <div className="h-3 w-16 animate-pulse rounded-control bg-white/30 sm:h-4 sm:w-20" />
           </div>
         </div>
       </div>
@@ -692,37 +692,37 @@ const LoadingPendingOrders = () => (
     {[1, 2, 3].map((i) => (
       <div
         key={i}
-        className="grid grid-cols-1 gap-4 rounded-lg bg-white p-4 shadow sm:p-6 lg:grid-cols-2 lg:gap-6"
+        className="grid grid-cols-1 gap-4 rounded-card border border-border-subtle bg-surface-raised p-card shadow-card lg:grid-cols-2 lg:gap-6"
       >
         {/* Left Side - Image Skeleton */}
         <div className="flex items-center justify-center overflow-hidden">
-          <div className="h-64 w-full animate-pulse rounded-lg bg-gray-200 lg:h-80" />
+          <div className="h-64 w-full animate-pulse rounded-card bg-border-subtle lg:h-80" />
         </div>
 
         {/* Right Side - Order Details Skeleton */}
         <div className="flex flex-col justify-between">
           {/* Order Header */}
           <div>
-            <div className="h-3 w-1/2 animate-pulse rounded bg-gray-200 sm:h-4" />
-            <div className="mt-2 h-5 w-3/4 animate-pulse rounded bg-gray-200 sm:h-6" />
+            <div className="h-3 w-1/2 animate-pulse rounded-control bg-border-subtle sm:h-4" />
+            <div className="mt-2 h-5 w-3/4 animate-pulse rounded-control bg-border-subtle sm:h-6" />
             <div className="mt-3 flex items-center justify-between border-b pb-3 sm:mt-4 sm:pb-4">
-              <div className="h-5 w-20 animate-pulse rounded bg-gray-200 sm:h-6 sm:w-24" />
-              <div className="h-3 w-16 animate-pulse rounded bg-gray-200 sm:h-4" />
+              <div className="h-5 w-20 animate-pulse rounded-control bg-border-subtle sm:h-6 sm:w-24" />
+              <div className="h-3 w-16 animate-pulse rounded-control bg-border-subtle sm:h-4" />
             </div>
           </div>
 
           {/* Order Tracking */}
           <div className="mt-4 sm:mt-6">
-            <div className="mb-3 h-4 w-32 animate-pulse rounded bg-gray-200 sm:h-5" />
+            <div className="mb-3 h-4 w-32 animate-pulse rounded-control bg-border-subtle sm:h-5" />
             <div className="space-y-3 sm:space-y-4">
               {[1, 2, 3].map((j) => (
                 <div key={j} className="flex items-start gap-2 sm:gap-3">
-                  <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-gray-300 sm:h-3 sm:w-3" />
+                  <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-border-strong sm:h-3 sm:w-3" />
                   <div className="min-w-0 flex-1 space-y-1">
-                    <div className="h-3 w-24 animate-pulse rounded bg-gray-200 sm:h-4" />
-                    <div className="h-2 w-32 animate-pulse rounded bg-gray-200 sm:h-3" />
+                    <div className="h-3 w-24 animate-pulse rounded-control bg-border-subtle sm:h-4" />
+                    <div className="h-2 w-32 animate-pulse rounded-control bg-border-subtle sm:h-3" />
                   </div>
-                  <div className="h-2 w-16 animate-pulse rounded bg-gray-200 sm:h-3" />
+                  <div className="h-2 w-16 animate-pulse rounded-control bg-border-subtle sm:h-3" />
                 </div>
               ))}
             </div>
@@ -730,7 +730,7 @@ const LoadingPendingOrders = () => (
 
           {/* Order Actions */}
           <div className="mt-4 flex gap-3 sm:mt-6">
-            <div className="h-9 flex-1 animate-pulse rounded-lg bg-gray-200 sm:h-10" />
+            <div className="h-9 flex-1 animate-pulse rounded-control bg-border-subtle sm:h-10" />
           </div>
         </div>
       </div>
@@ -740,17 +740,17 @@ const LoadingPendingOrders = () => (
 
 const EmptyState = ({ message }: { message: string }) => (
   <div className="flex min-h-[300px] flex-col items-center justify-center self-center py-8 sm:min-h-[400px] sm:py-12">
-    <div className="rounded-full bg-gray-100 p-4 sm:p-6">
-      <ShoppingCart className="h-10 w-10 text-gray-400 sm:h-12 sm:w-12" />
+    <div className="rounded-full bg-surface-subtle p-4 sm:p-6">
+      <ShoppingCart className="h-10 w-10 text-text-muted sm:h-12 sm:w-12" />
     </div>
-    <p className="font-bebas text-sm tracking-wider text-neutral-600">
+    <p className="font-display text-body-sm tracking-wider text-text-secondary">
       {message}
     </p>
     <p className="profile_content">
       Browse our collection to find something you love
     </p>
     <Link href="/explore">
-      <button className="font-bebas mt-4 rounded-lg bg-[#1E3A8A] px-5 py-2 text-xs font-medium tracking-wider text-white transition-colors hover:bg-blue-700 sm:mt-6 sm:px-6 sm:py-2.5 sm:text-sm">
+      <button className="font-display mt-4 min-h-11 rounded-control bg-action-surface px-5 py-2 text-caption font-medium tracking-wider text-white transition-colors hover:bg-action-surface-hover sm:mt-6 sm:px-6 sm:py-2.5 sm:text-body-sm">
         Browse Artworks
       </button>
     </Link>

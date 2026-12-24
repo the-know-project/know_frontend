@@ -13,7 +13,7 @@ const ExploreCheckoutButton = ({ artworkId }: ExploreCheckoutButtonProps) => {
   return (
     <Button
       onClick={handleCheckout}
-      className="w-full cursor-pointer border border-gray-100 bg-transparent p-6 font-bold text-[#1E3A8A] hover:bg-transparent"
+      className="w-full cursor-pointer border border-border-subtle bg-transparent p-6 font-bold text-action-surface hover:bg-transparent"
     >
       <ShoppingCart /> Checkout
     </Button>

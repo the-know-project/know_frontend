@@ -28,13 +28,13 @@ const VerifyCode = () => {
       style: {
         backdropFilter: "-moz-initial",
         opacity: "-moz-initial",
-        backgroundColor: success 
-          ? "oklch(62.7% 0.194 149.214)" 
-          : "oklch(62.8% 0.258 29.234)",
-        fontSize: "15px",
-        font: "Space Grotesk",
-        color: "#ffffff",
-        fontWeight: "bolder",
+        backgroundColor: success
+          ? "var(--status-success-surface)"
+          : "var(--status-danger-surface)",
+        fontSize: "var(--font-size-toast)",
+        fontFamily: "var(--font-family-body)",
+        color: "var(--status-foreground)",
+        fontWeight: "var(--weight-display)",
       },
     });
   };
@@ -93,13 +93,13 @@ const VerifyCode = () => {
   return (
     <div className="relative grid min-h-screen grid-cols-1 md:grid-cols-2">
       {/* Left Form Section */}
-      <div className="flex flex-col px-8 py-12 md:px-16">
+      <div className="flex flex-col px-page-gutter py-section-compact">
         {/* Logo and back link */}
         <div className="mb-10 flex items-center justify-between">
           <Image src="/Know-Logo.png" alt="Logo" width={60} height={60} />
           <Link
             href="/login"
-            className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline"
+            className="text-body-sm font-medium text-action-strong hover:text-action-hover hover:underline"
           >
             Back to Login
           </Link>
@@ -107,8 +107,8 @@ const VerifyCode = () => {
 
         {/* Title & description */}
         <div className="mb-8 flex flex-col gap-2">
-          <h1 className="text-3xl font-semibold text-black">Password Reset</h1>
-          <p className="text-sm text-neutral-600">
+          <h1 className="heading-2">Password Reset</h1>
+          <p className="body-copy-muted">
             We sent a code to your email
           </p>
         </div>
@@ -121,7 +121,7 @@ const VerifyCode = () => {
                 key={i}
                 type="text"
                 maxLength={1}
-                className="h-12 w-12 rounded-md border border-gray-300 text-center text-lg transition-all duration-150 focus:outline-blue-500"
+                className="h-12 w-12 rounded-control border border-border-subtle bg-surface-raised text-center text-lg text-text-primary transition-all duration-150 focus-visible:outline-2 focus-visible:outline-action"
                 {...register(`${i}`)}
                 ref={(el: any) => (inputRefs.current[i] = el)}
                 onChange={(e) => handleInputChange(e, i)}
@@ -130,9 +130,9 @@ const VerifyCode = () => {
             ))}
           </div>
 
-          <p className="text-center text-xs text-gray-500" onClick={resendOtp}>
+          <p className="text-center text-caption text-text-muted" onClick={resendOtp}>
             Didn't get the mail?{" "}
-            <button type="button" className="text-blue-600 hover:underline">
+            <button type="button" className="text-action-strong hover:text-action-hover hover:underline">
               Click to resend
             </button>
           </p>
@@ -140,7 +140,7 @@ const VerifyCode = () => {
           <div>
             <button
               type="submit"
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 py-2 font-medium text-white transition hover:bg-blue-700"
+              className="app-button-action mt-6 w-full py-2"
             >
               {isPending ? (
                 <div className="flex w-full items-center justify-center">
