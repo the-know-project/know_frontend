@@ -142,7 +142,7 @@ const ProfileCard: React.FC<IProfileCard> = ({
               value={displayCurrency}
               onChange={setDisplayCurrency}
               className="text-text-inverse font-bold"
-              selectClassName="font-body min-h-9 rounded-control border border-border-inverse bg-surface-inverse/85 px-2 text-caption text-text-inverse shadow-floating backdrop-blur-md transition duration-200 hover:bg-surface-inverse focus:border-text-inverse focus:outline-none"
+              selectClassName="font-body font-light min-h-9 rounded-control border border-border-inverse bg-surface-inverse/85 px-2 text-caption text-text-inverse shadow-floating backdrop-blur-md transition duration-200 hover:bg-surface-inverse focus:border-text-inverse focus:outline-none"
             />
           </div>
         )}
