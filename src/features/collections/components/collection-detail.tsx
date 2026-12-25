@@ -264,6 +264,7 @@ export default function CollectionDetail({ collectionId }: Props) {
   const [tags, setTags] = useState<string[] | null>(null);
   const [collectionCurrency, setCollectionCurrency] =
     useState<FiatCurrency>("USD");
+  const [collectionPrice, setCollectionPrice] = useState("");
   const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>("USD");
   const [tagInput, setTagInput] = useState("");
   const [tagInputOpen, setTagInputOpen] = useState(false);
@@ -315,6 +316,9 @@ export default function CollectionDetail({ collectionId }: Props) {
   useEffect(() => {
     if (collection) setTags(collection.tags ?? []);
   }, [collection?.id, collection?.tags]);
+  useEffect(() => {
+    if (collection) setCollectionPrice(collection.price ?? "");
+  }, [collection?.id, collection?.price]);
   useEffect(() => {
     if (isFiatCurrency(collection?.currency)) {
       setCollectionCurrency(collection.currency);
@@ -547,6 +551,7 @@ export default function CollectionDetail({ collectionId }: Props) {
         title: title ?? collection.title,
         description: description ?? collection.description ?? "",
         tags: tags ?? collection.tags ?? [],
+        price: collectionPrice || undefined,
         bannerImage,
         profileImage,
         bannerPositionX: bannerPositionX ?? collection.bannerPositionX ?? 50,
@@ -881,6 +886,20 @@ export default function CollectionDetail({ collectionId }: Props) {
                     </span>
                   </label>
                 )}
+                <label className="font-body block text-body-sm font-medium text-text-secondary capitalize">
+                  Collection price
+                  <input
+                    aria-label="Collection price"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    value={collectionPrice}
+                    onChange={(event) =>
+                      setCollectionPrice(event.target.value)
+                    }
+                    className="app-form-control mt-1 font-light"
+                  />
+                </label>
                 <div className="rounded-control bg-surface-subtle grid gap-3 p-3 sm:grid-cols-2">
                   <label className="font-body text-caption text-text-secondary uppercase">
                     Horizontal banner position:{" "}

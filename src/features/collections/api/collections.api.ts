@@ -145,6 +145,7 @@ export const updateCollection = (input: UpdateCollectionInput) => {
   body.append("title", input.title);
   body.append("description", input.description);
   body.append("tags", JSON.stringify(input.tags ?? []));
+  if (input.price) body.append("price", input.price);
   if (input.bannerImage) body.append("bannerImage", input.bannerImage);
   if (input.profileImage) body.append("profileImage", input.profileImage);
   body.append("bannerPositionX", String(input.bannerPositionX ?? 50));
