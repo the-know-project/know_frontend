@@ -170,7 +170,7 @@ const LoginForm = () => {
                 <div className="flex w-full flex-col items-end justify-end">
                   <Link
                     href="/forgot-password"
-                    className="font-body flex cursor-pointer text-body-sm font-medium text-action-strong hover:text-action-hover"
+                    className="font-display text-body-sm text-action-strong hover:text-action-hover flex cursor-pointer font-medium"
                   >
                     Forgot password?
                   </Link>
