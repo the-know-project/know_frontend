@@ -196,7 +196,7 @@ export default function CollectionPublicLinkDialog({
             role="dialog"
             aria-modal="true"
             aria-labelledby="collection-public-link-title"
-            className="w-full max-w-card rounded-panel border border-border-subtle bg-surface-raised p-card shadow-floating"
+            className="rounded-panel border-border-subtle bg-surface-raised p-card shadow-floating relative z-10 w-[min(32rem,calc(100vw-2rem))] flex-none border"
             initial={{ opacity: 0, y: 16, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10 }}
@@ -205,7 +205,7 @@ export default function CollectionPublicLinkDialog({
               <div>
                 <h2
                   id="collection-public-link-title"
-                  className="font-heading text-heading-4 font-semibold text-text-primary capitalize"
+                  className="font-heading text-heading-4 text-text-primary font-semibold capitalize"
                 >
                   Public collection link
                 </h2>
@@ -217,28 +217,26 @@ export default function CollectionPublicLinkDialog({
                 type="button"
                 onClick={onClose}
                 aria-label="Close public link dialog"
-                className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle"
+                className="text-text-secondary hover:bg-surface-subtle rounded-full p-2"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
             {linkQuery.isLoading ? (
-              <p className="body-copy-muted py-8 text-center">
-                Loading link…
-              </p>
+              <p className="body-copy-muted py-8 text-center">Loading link…</p>
             ) : linkQuery.isError ? (
               <div className="mt-6 space-y-3">
                 <p
                   role="alert"
-                  className="font-display text-body-sm tracking-wider text-status-danger"
+                  className="font-display text-body-sm text-status-danger tracking-wider"
                 >
                   Could not load this collection’s public link.
                 </p>
                 <button
                   type="button"
                   onClick={() => void linkQuery.refetch()}
-                  className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-border-subtle px-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
+                  className="font-display rounded-control border-border-subtle text-body-sm text-text-secondary hover:bg-surface-subtle inline-flex min-h-10 items-center gap-2 border px-3 tracking-wider"
                 >
                   <RefreshCw className="h-4 w-4" aria-hidden="true" />
                   Try again
@@ -246,7 +244,7 @@ export default function CollectionPublicLinkDialog({
               </div>
             ) : link ? (
               <div className="mt-6 space-y-4">
-                <label className="font-body block text-caption font-medium tracking-wide text-text-secondary uppercase">
+                <label className="font-body text-caption text-text-secondary block font-medium tracking-wide uppercase">
                   Current URL
                   <input
                     readOnly
@@ -269,7 +267,7 @@ export default function CollectionPublicLinkDialog({
                     type="button"
                     onClick={handleCreateOrReplace}
                     disabled={isMutating}
-                    className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-border-subtle px-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle disabled:opacity-50"
+                    className="font-display rounded-control border-border-subtle text-body-sm text-text-secondary hover:bg-surface-subtle inline-flex min-h-10 items-center gap-2 border px-3 tracking-wider disabled:opacity-50"
                   >
                     <RefreshCw className="h-4 w-4" aria-hidden="true" />
                     Replace
@@ -278,7 +276,7 @@ export default function CollectionPublicLinkDialog({
                     type="button"
                     onClick={handleRemove}
                     disabled={isMutating}
-                    className="font-display inline-flex min-h-10 items-center gap-2 rounded-control border border-status-danger/30 px-3 text-body-sm tracking-wider text-status-danger hover:bg-status-danger/10 disabled:opacity-50"
+                    className="font-display rounded-control border-status-danger/30 text-body-sm text-status-danger hover:bg-status-danger/10 inline-flex min-h-10 items-center gap-2 border px-3 tracking-wider disabled:opacity-50"
                   >
                     <Trash2 className="h-4 w-4" aria-hidden="true" />
                     Remove
@@ -307,20 +305,16 @@ export default function CollectionPublicLinkDialog({
             {(createOrReplace.isError || removeLink.isError) && (
               <p
                 role="alert"
-                className="font-display mt-4 text-body-sm tracking-wider text-status-danger"
+                className="font-display text-body-sm text-status-danger mt-4 tracking-wider"
               >
                 Could not update this public link. Please try again.
               </p>
             )}
             {createOrReplace.isPending && link && (
-              <p className="body-copy-muted mt-3">
-                Replacing link…
-              </p>
+              <p className="body-copy-muted mt-3">Replacing link…</p>
             )}
             {removeLink.isPending && (
-              <p className="body-copy-muted mt-3">
-                Removing link…
-              </p>
+              <p className="body-copy-muted mt-3">Removing link…</p>
             )}
           </motion.section>
         </motion.div>

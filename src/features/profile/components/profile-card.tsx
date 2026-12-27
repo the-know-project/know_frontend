@@ -186,34 +186,35 @@ const ProfileCard: React.FC<IProfileCard> = ({
             )}
           </div>
         </div>
-        <div className="mt-3 flex w-full min-w-0 items-center justify-between gap-3">
-          <div className="flex min-w-0 flex-col items-start">
-            <h3 className="font-heading text-body text-text-primary w-full truncate font-semibold capitalize">
+        <div className="mt-4 flex w-full min-w-0 flex-col gap-2.5">
+          <div className="flex min-w-0 items-baseline justify-between gap-3">
+            <h3 className="font-heading text-heading-4 text-text-primary min-w-0 truncate font-semibold capitalize">
               {title}
             </h3>
-            <p className="font-body text-caption text-text-muted mt-0.5 font-light">
-              {createdAt}
-            </p>
             {isListed && price !== undefined && (
-              <div className="mt-2">
-                <CurrencyPrice
-                  amount={price}
-                  sourceCurrency={currency ?? "NGN"}
-                  targetCurrency={displayCurrency}
-                  rates={ratesQuery.data?.rates}
-                  className="font-body text-body-sm text-text-primary font-medium"
-                />
-              </div>
+              <CurrencyPrice
+                amount={price}
+                sourceCurrency={currency ?? "NGN"}
+                targetCurrency={displayCurrency}
+                rates={ratesQuery.data?.rates}
+                className="font-heading text-body-sm text-text-primary shrink-0 font-semibold"
+              />
             )}
           </div>
-          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <div className="flex items-center gap-1">
-              <div className="flex items-center gap-1">
-                <IconEye width={15} height={15} className="text-text-muted" />
-                <p className="font-body text-caption text-text-secondary font-light">
-                  {formatViewCount(views)}
-                </p>
-              </div>
+          <div className="flex min-w-0 items-center justify-between gap-3">
+            <p className="font-body text-caption text-text-muted min-w-0 truncate font-light">
+              {createdAt}
+            </p>
+            <div className="flex shrink-0 items-center gap-3">
+              <span className="font-body text-caption text-text-secondary inline-flex items-center gap-1 font-light">
+                <IconEye
+                  width={15}
+                  height={15}
+                  className="text-text-muted"
+                  aria-hidden="true"
+                />
+                {formatViewCount(views)}
+              </span>
               {showLikeControl && (
                 <ProfileCardLikeButton
                   assetId={id}
@@ -221,23 +222,23 @@ const ProfileCard: React.FC<IProfileCard> = ({
                   initialLikeCount={likeCount}
                 />
               )}
+              {showEditControls && (
+                <button
+                  type="button"
+                  onClick={onEditPost}
+                  aria-label={`Edit ${title}`}
+                  title={`Edit ${title}`}
+                  className="text-text-secondary hover:bg-surface-subtle hover:text-text-primary focus-visible:ring-action-surface inline-flex h-9 w-9 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                >
+                  <IconPencil
+                    width={16}
+                    height={16}
+                    className="text-text-muted"
+                    aria-hidden="true"
+                  />
+                </button>
+              )}
             </div>
-
-            {showEditControls && (
-              <button
-                type="button"
-                onClick={onEditPost}
-                aria-label={`Edit ${title}`}
-                className="font-body rounded-control text-caption text-text-secondary hover:bg-surface-subtle hover:text-text-primary focus-visible:ring-action-surface inline-flex min-h-9 items-center gap-1 px-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
-              >
-                <IconPencil
-                  width={15}
-                  height={15}
-                  className="text-text-muted"
-                />
-                <span className="font-body font-light">Edit</span>
-              </button>
-            )}
           </div>
         </div>
       </div>

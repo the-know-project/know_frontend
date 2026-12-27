@@ -55,6 +55,15 @@ export default function AssetPickerDialog({
     const makePrivate = !asset.isPrivacyToggled;
     const toastId = toast.loading(
       makePrivate ? "Making artwork private" : "Making artwork public",
+      {
+        style: {
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast-compact)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
+        },
+      },
     );
     try {
       await updateAsset.mutateAsync({
@@ -63,12 +72,34 @@ export default function AssetPickerDialog({
       });
       toast.success(makePrivate ? "Artwork is private" : "Artwork is public", {
         id: toastId,
+        icon: <ToastIcon />,
+        style: {
+          backgroundColor: "var(--status-success-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
+        },
       });
     } catch (error) {
-      toast.error(
-        error instanceof Error ? error.message : "Could not update privacy",
-        { id: toastId },
-      );
+      toast.error("Could not update artwork privacy", {
+        id: toastId,
+        icon: <ToastIcon />,
+        description: (
+          <ToastDescription
+            description={
+              error instanceof Error ? error.message : "Please try again."
+            }
+          />
+        ),
+        style: {
+          backgroundColor: "var(--status-danger-surface)",
+          fontSize: "var(--font-size-toast)",
+          fontFamily: "var(--font-family-body)",
+          color: "var(--status-foreground)",
+          fontWeight: "var(--weight-ui)",
+        },
+      });
     }
   };
 
@@ -156,14 +187,14 @@ export default function AssetPickerDialog({
           role="dialog"
           aria-modal="true"
           aria-label="Choose assets to add to this collection"
-          className="flex max-h-[88vh] w-full max-w-4xl flex-col overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating"
+          className="rounded-panel border-border-subtle bg-surface-raised p-card shadow-floating relative z-10 w-[min(44rem,calc(100vw-2rem))] flex-none border"
           initial={{ opacity: 0, y: 16, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10 }}
         >
-          <header className="flex items-center justify-between border-b border-border-subtle p-5">
+          <header className="border-border-subtle flex items-center justify-between border-b p-5">
             <div>
-              <h2 className="font-heading text-heading-4 font-semibold text-text-primary">
+              <h2 className="font-heading text-heading-4 text-text-primary font-semibold">
                 Add assets
               </h2>
               <p className="body-copy-muted mt-1">
@@ -175,7 +206,7 @@ export default function AssetPickerDialog({
               aria-label="Close"
               disabled={addAsset.isPending}
               onClick={onClose}
-              className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle disabled:opacity-50"
+              className="text-text-secondary hover:bg-surface-subtle rounded-full p-2 disabled:opacity-50"
             >
               <X className="h-5 w-5" />
             </button>
@@ -188,13 +219,13 @@ export default function AssetPickerDialog({
             )}
             {assetsQuery.isError && (
               <div className="py-10 text-center">
-                <p className="font-display text-body-sm tracking-wider text-status-danger">
+                <p className="font-display text-body-sm text-status-danger tracking-wider">
                   Could not load your artworks.
                 </p>
                 <button
                   type="button"
                   onClick={() => void assetsQuery.refetch()}
-                  className="mt-2 text-body-sm text-action-strong underline hover:text-action-hover"
+                  className="text-body-sm text-action-strong hover:text-action-hover mt-2 underline"
                 >
                   Try again
                 </button>
@@ -204,21 +235,21 @@ export default function AssetPickerDialog({
               !assetsQuery.isError &&
               assets.length === 0 && (
                 <div className="py-12 text-center">
-                  <ImagePlus className="mx-auto h-8 w-8 text-text-muted" />
-                  <p className="font-display mt-3 text-body-sm tracking-wider text-text-secondary">
+                  <ImagePlus className="text-text-muted mx-auto h-8 w-8" />
+                  <p className="font-display text-body-sm text-text-secondary mt-3 tracking-wider">
                     You haven’t uploaded any artworks yet.
                   </p>
                 </div>
               )}
             {assets.length > 0 && (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {assets.map((asset) => {
                   const alreadyAdded = existingIds.has(asset.fileId);
                   const selected = selectedAssetIds.includes(asset.fileId);
                   return (
                     <article
                       key={asset.fileId}
-                      className={`overflow-hidden rounded-card border transition ${alreadyAdded ? "border-border-subtle opacity-80" : selected ? "border-action-surface ring-2 ring-action-surface" : "border-border-subtle"}`}
+                      className={`rounded-card relative min-w-0 overflow-hidden transition ${alreadyAdded ? "opacity-80" : selected ? "ring-action-surface ring-2" : ""}`}
                     >
                       <button
                         type="button"
@@ -227,30 +258,35 @@ export default function AssetPickerDialog({
                         onClick={() => toggleAsset(asset.fileId)}
                         className="group relative block w-full text-left disabled:cursor-not-allowed"
                       >
-                        <div className="relative aspect-square bg-surface-subtle">
-                          {asset.url && (
-                            <Image
-                              src={asset.highResUrl || asset.url}
-                              alt={asset.name}
-                              fill
-                              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
-                              className="object-cover"
-                            />
-                          )}
+                        <div className="artwork-oak-frame relative w-full shadow-none">
+                          <div className="artwork-oak-mat relative aspect-[4/3] w-full overflow-hidden">
+                            {asset.url && (
+                              <Image
+                                src={asset.highResUrl || asset.url}
+                                alt={asset.name}
+                                fill
+                                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                                className="object-contain transition-transform duration-300 select-none"
+                              />
+                            )}
+                          </div>
                           {(selected || alreadyAdded) && (
-                            <span className="absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-action-surface text-white">
+                            <span className="bg-action-surface absolute top-2 right-2 flex h-7 w-7 items-center justify-center rounded-full text-white">
                               <Check className="h-4 w-4" />
                             </span>
                           )}
                         </div>
-                        <span className="font-body block truncate p-2 text-body-sm font-medium text-text-primary capitalize">
-                          {asset.name}
-                        </span>
                       </button>
-                      <div className="flex items-center justify-between gap-2 border-t border-border-subtle px-2 py-2">
-                        <span className="font-body text-caption text-text-muted">
-                          {asset.isPrivacyToggled ? "Private" : "Public"}
-                        </span>
+                      <div className="flex min-w-0 items-center gap-2 px-2 py-1.5">
+                        <button
+                          type="button"
+                          disabled={alreadyAdded || addAsset.isPending}
+                          aria-pressed={selected || alreadyAdded}
+                          onClick={() => toggleAsset(asset.fileId)}
+                          className="font-heading text-heading-sm text-text-primary min-w-0 flex-1 truncate py-1 text-left font-medium capitalize disabled:cursor-not-allowed"
+                        >
+                          {asset.name}
+                        </button>
                         <button
                           type="button"
                           disabled={updateAsset.isPending}
@@ -261,7 +297,7 @@ export default function AssetPickerDialog({
                               : `Make ${asset.name} private`
                           }
                           onClick={() => void togglePrivacy(asset)}
-                          className="font-body inline-flex min-h-8 items-center gap-1 rounded-control px-2 text-caption font-medium text-text-secondary transition hover:bg-surface-subtle disabled:cursor-not-allowed disabled:opacity-50"
+                          className="font-body text-caption text-text-secondary border-border-subtle hover:bg-surface-subtle inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {asset.isPrivacyToggled ? (
                             <Eye className="h-3.5 w-3.5" aria-hidden="true" />
@@ -271,16 +307,8 @@ export default function AssetPickerDialog({
                               aria-hidden="true"
                             />
                           )}
-                          {asset.isPrivacyToggled
-                            ? "Make public"
-                            : "Make private"}
                         </button>
                       </div>
-                      {alreadyAdded && (
-                        <p className="font-body border-t border-border-subtle bg-surface-subtle px-2 py-1 text-center text-caption text-text-muted">
-                          Already in collection
-                        </p>
-                      )}
                     </article>
                   );
                 })}
@@ -291,7 +319,7 @@ export default function AssetPickerDialog({
                 type="button"
                 disabled={assetsQuery.isFetchingNextPage || addAsset.isPending}
                 onClick={() => void assetsQuery.fetchNextPage()}
-                className="font-body mt-5 w-full rounded-control py-3 text-body-sm text-text-secondary hover:bg-surface-subtle"
+                className="font-body rounded-control text-body-sm text-text-secondary hover:bg-surface-subtle mt-5 w-full py-3"
               >
                 {assetsQuery.isFetchingNextPage
                   ? "Loading…"
@@ -301,13 +329,13 @@ export default function AssetPickerDialog({
             {addAsset.isError && (
               <p
                 role="alert"
-                className="font-display mt-4 text-center text-body-sm tracking-wider text-status-danger"
+                className="font-display text-body-sm text-status-danger mt-4 text-center tracking-wider"
               >
                 One or more artworks could not be added. Try again.
               </p>
             )}
           </div>
-          <footer className="flex items-center justify-between border-t border-border-subtle p-4">
+          <footer className="border-border-subtle flex items-center justify-between border-t p-4">
             <span className="font-body text-body-sm text-text-muted">
               {selectedAssetIds.length} selected
             </span>
@@ -316,7 +344,7 @@ export default function AssetPickerDialog({
                 type="button"
                 disabled={addAsset.isPending}
                 onClick={onClose}
-                className="font-display rounded-control border border-border-subtle px-4 py-2 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
+                className="font-display rounded-control border-border-subtle text-body-sm text-text-secondary hover:bg-surface-subtle border px-4 py-2 tracking-wider"
               >
                 Cancel
               </button>

@@ -29,6 +29,7 @@ import type { FiatCurrency } from "@/src/features/currency/types/currency.types"
 import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
 import CollectionNotificationPortal from "./collection-notification-portal";
 import CollectionAddToCartButton from "./collection-add-to-cart-button";
+import CollectionPaymentNotice from "./collection-payment-notice";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -175,6 +176,7 @@ export default function SharedCollectionView({
   return (
     <main className="min-h-screen bg-surface-raised text-text-primary">
       <ArtDetails readOnly />
+      <CollectionPaymentNotice />
       <header className="flex min-h-16 items-center justify-between border-b border-border-subtle bg-surface-raised px-page-gutter">
         <Link
           href="/"
@@ -293,6 +295,20 @@ export default function SharedCollectionView({
                 ))}
               </div>
             ) : null}
+            <CollectionAddToCartButton
+              collectionId={collection.id}
+              ownerId={collection.ownerId}
+              price={collection.price}
+              currency={collection.currency}
+              title={collection.title}
+              imageUrl={collection.imageUrl}
+              bannerUrl={collection.bannerUrl}
+              artistFirstName={collection.firstName}
+              artistLastName={collection.lastName}
+              activeRole={activeRole}
+              isAuthenticated={isAuthenticated}
+              viewerId={viewer?.id}
+            />
           </div>
 
           <aside className="rounded-card bg-surface-subtle p-4 text-body-sm font-medium">
@@ -364,20 +380,6 @@ export default function SharedCollectionView({
                 />
               </span>
             </p>
-            <CollectionAddToCartButton
-              collectionId={collection.id}
-              ownerId={collection.ownerId}
-              price={collection.price}
-              currency={collection.currency}
-              title={collection.title}
-              imageUrl={collection.imageUrl}
-              bannerUrl={collection.bannerUrl}
-              artistFirstName={collection.firstName}
-              artistLastName={collection.lastName}
-              activeRole={activeRole}
-              isAuthenticated={isAuthenticated}
-              viewerId={viewer?.id}
-            />
             <button
               type="button"
               onClick={requireLogin}

@@ -238,12 +238,10 @@ const EditProfileForm: React.FC<IEditProfileForm> = ({
                   )}
                 </div>
                 <label
-                  htmlFor="profile-image"
                   className="absolute right-0 bottom-0 cursor-pointer rounded-full bg-surface-inverse p-1.5 text-text-inverse shadow-lg transition-colors hover:bg-surface-inverse/80 sm:p-2"
                 >
                   <IconCamera size={16} className="sm:h-5 sm:w-5" />
                   <input
-                    id="profile-image"
                     type="file"
                     accept="image/*"
                     onChange={handleImageChange}

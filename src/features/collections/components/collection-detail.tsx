@@ -47,10 +47,14 @@ import type { CollectionAsset } from "../types/collection.types";
 import CollectionPublicLinkDialog from "./collection-public-link-dialog";
 import CollectionNotificationPortal from "./collection-notification-portal";
 import CollectionAddToCartButton from "./collection-add-to-cart-button";
+import CollectionPaymentNotice from "./collection-payment-notice";
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
-import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/currency.utils";
+import {
+  convertCurrencyAmount,
+  sumConvertedCurrencyAmounts,
+} from "@/src/features/currency/utils/currency.utils";
 
 interface Props {
   collectionId: string;
@@ -317,7 +321,15 @@ export default function CollectionDetail({ collectionId }: Props) {
     if (collection) setTags(collection.tags ?? []);
   }, [collection?.id, collection?.tags]);
   useEffect(() => {
-    if (collection) setCollectionPrice(collection.price ?? "");
+    if (collection) {
+      const price = collection.price ?? "";
+      const numericPrice = Number(price);
+      setCollectionPrice(
+        price && Number.isFinite(numericPrice)
+          ? numericPrice.toFixed(2)
+          : price,
+      );
+    }
   }, [collection?.id, collection?.price]);
   useEffect(() => {
     if (isFiatCurrency(collection?.currency)) {
@@ -573,6 +585,29 @@ export default function CollectionDetail({ collectionId }: Props) {
     );
   };
 
+  const handleCollectionCurrencyChange = (nextCurrency: FiatCurrency) => {
+    if (nextCurrency === collectionCurrency) return;
+
+    const priceToConvert = collectionPrice.trim() || collection.price;
+    const conversion = convertCurrencyAmount(
+      priceToConvert,
+      collectionCurrency,
+      nextCurrency,
+      currencyRatesQuery.data?.rates,
+    );
+
+    if (!conversion.converted || !Number.isFinite(Number(conversion.amount))) {
+      void currencyRatesQuery.refetch();
+      toast.error(
+        "Could not convert the collection price. Please try again when exchange rates are available.",
+      );
+      return;
+    }
+
+    setCollectionPrice(Number(conversion.amount).toFixed(2));
+    setCollectionCurrency(nextCurrency);
+  };
+
   const handlePrivacyToggle = (isPrivacyToggled: boolean) => {
     update.mutate({
       collectionId,
@@ -678,6 +713,7 @@ export default function CollectionDetail({ collectionId }: Props) {
 
   return (
     <main className="bg-surface-raised text-text-primary min-h-screen">
+      <CollectionPaymentNotice />
       <div className="group bg-border-subtle relative h-56 sm:h-72">
         {(bannerPreview || collection.bannerUrl) && (
           <Image
@@ -870,7 +906,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     <select
                       value={collectionCurrency}
                       onChange={(event) =>
-                        setCollectionCurrency(
+                        handleCollectionCurrencyChange(
                           event.target.value as FiatCurrency,
                         )
                       }
@@ -886,7 +922,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                     </span>
                   </label>
                 )}
-                <label className="font-body block text-body-sm font-medium text-text-secondary capitalize">
+                <label className="font-heading rounded-control border-border-subtle text-body-sm text-text-primary block border p-3">
                   Collection price
                   <input
                     aria-label="Collection price"
@@ -894,10 +930,8 @@ export default function CollectionDetail({ collectionId }: Props) {
                     min="0"
                     step="0.01"
                     value={collectionPrice}
-                    onChange={(event) =>
-                      setCollectionPrice(event.target.value)
-                    }
-                    className="app-form-control mt-1 font-light"
+                    onChange={(event) => setCollectionPrice(event.target.value)}
+                    className="app-form-control mt-2 min-h-10 font-light"
                   />
                 </label>
                 <div className="rounded-control bg-surface-subtle grid gap-3 p-3 sm:grid-cols-2">
@@ -982,6 +1016,20 @@ export default function CollectionDetail({ collectionId }: Props) {
                 {tagsContent}
               </>
             )}
+            <CollectionAddToCartButton
+              collectionId={collection.id}
+              ownerId={collection.ownerId}
+              price={collection.price}
+              currency={collection.currency}
+              title={collection.title}
+              imageUrl={collection.imageUrl}
+              bannerUrl={collection.bannerUrl}
+              artistFirstName={collection.firstName}
+              artistLastName={collection.lastName}
+              activeRole={role}
+              isAuthenticated={isAuthenticated}
+              viewerId={viewerId}
+            />
           </div>
           <aside className="rounded-card bg-surface-subtle text-body-sm p-4 font-medium">
             <motion.div
@@ -1072,20 +1120,6 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
               </span>
             </p>
-            <CollectionAddToCartButton
-              collectionId={collection.id}
-              ownerId={collection.ownerId}
-              price={collection.price}
-              currency={collection.currency}
-              title={collection.title}
-              imageUrl={collection.imageUrl}
-              bannerUrl={collection.bannerUrl}
-              artistFirstName={collection.firstName}
-              artistLastName={collection.lastName}
-              activeRole={role}
-              isAuthenticated={isAuthenticated}
-              viewerId={viewerId}
-            />
             <p className="mt-2 flex items-center gap-2">
               <Images
                 aria-hidden="true"

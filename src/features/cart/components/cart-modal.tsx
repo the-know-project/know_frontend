@@ -13,7 +13,10 @@ import ToastIcon from "@/src/shared/components/toast-icon";
 import ToastDescription from "@/src/shared/components/toast-description";
 import { useRemoveFromCart } from "../hooks/use-remove-from-cart";
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
-import { formatCartItemAmount, formatCartTotal } from "../utils/cart-currency.utils";
+import {
+  formatCartItemAmount,
+  formatCartTotal,
+} from "../utils/cart-currency.utils";
 import { TCart } from "../types/cart.types";
 
 export interface ICartModalProps {
@@ -25,8 +28,9 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
   const router = useRouter();
   const { data: cartOrdersData, isLoading: cartLoading } = useFetchUserCart();
   const { mutateAsync: clearCart, isPending: isClearing } = useClearCart();
-  const { mutateAsync: removeItem, isPending: isRemoving } =
-    useRemoveFromCart({ enabled: true });
+  const { mutateAsync: removeItem, isPending: isRemoving } = useRemoveFromCart({
+    enabled: true,
+  });
   const { data: currencyRates } = useCurrencyRates();
 
   if (!isOpen) return null;
@@ -126,17 +130,17 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.2 }}
-            className="relative z-10 w-full max-w-card rounded-panel border border-border-subtle bg-surface-raised p-card shadow-floating"
+            className="rounded-panel border-border-subtle bg-surface-raised p-card shadow-floating relative z-10 w-[min(32rem,calc(100vw-2rem))] flex-none border"
           >
             {/* Header */}
             <div className="mb-4 flex items-center justify-between">
-              <h2 className="font-heading flex items-center gap-2 text-heading-3 font-semibold tracking-wider text-text-primary">
-                <IconShoppingCart className="h-8 w-8 text-action-surface" />
+              <h2 className="font-heading text-heading-3 text-text-primary flex items-center gap-2 font-semibold tracking-wider">
+                {/*<IconShoppingCart className="text-action-surface h-8 w-8" />*/}
                 Your Cart
               </h2>
               <button
                 onClick={onClose}
-                className="text-text-muted transition-colors hover:text-text-primary"
+                className="text-text-muted hover:text-text-primary transition-colors"
               >
                 <IconX className="h-5 w-5" />
               </button>
@@ -149,12 +153,12 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
               </div>
             ) : cartItems.length === 0 ? (
               <div className="flex h-40 flex-col items-center justify-center text-center">
-                <p className="font-body text-body-sm font-medium text-text-muted capitalize">
+                <p className="font-body text-body-sm text-text-muted font-medium capitalize">
                   Your cart is empty
                 </p>
                 <button
                   onClick={onClose}
-                  className="font-display mt-4 text-caption font-semibold text-action-strong uppercase hover:text-action-hover hover:underline"
+                  className="font-display text-caption text-action-strong hover:text-action-hover mt-4 font-semibold uppercase hover:underline"
                 >
                   Continue Shopping
                 </button>
@@ -166,9 +170,9 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                   {cartItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center gap-3 border-b border-border-subtle pb-3 last:border-0 last:pb-0"
+                      className="border-border-subtle flex items-center gap-3 border-b pb-3 last:border-0 last:pb-0"
                     >
-                      <div className="relative h-12 w-12 flex-shrink-0 overflow-hidden rounded-control bg-surface-subtle">
+                      <div className="rounded-control bg-surface-subtle relative h-12 w-12 flex-shrink-0 overflow-hidden">
                         <Image
                           src={item.url || "/placeholder-art.jpg"}
                           alt={item.title || "Artwork"}
@@ -177,7 +181,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h4 className="font-heading truncate text-body-sm font-semibold text-text-primary">
+                        <h4 className="font-heading text-body-sm text-text-primary truncate font-semibold">
                           {item.title || "Untitled"}
                         </h4>
                         <p className="text-caption text-text-muted">
@@ -187,7 +191,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                         </p>
                       </div>
                       <div className="flex items-center gap-2 text-right">
-                        <span className="text-body-sm font-bold text-text-primary">
+                        <span className="text-body-sm text-text-primary font-bold">
                           {formatCartItemAmount(
                             item,
                             "USD",
@@ -200,7 +204,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                           onClick={() => handleRemoveItem(item)}
                           disabled={isRemoving}
                           aria-label={`Remove ${item.title} from cart`}
-                          className="text-status-danger transition-colors hover:text-status-danger/80 disabled:opacity-50"
+                          className="text-status-danger hover:text-status-danger/80 transition-colors disabled:opacity-50"
                         >
                           <IconTrash className="h-4 w-4" />
                         </button>
@@ -210,11 +214,11 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                 </div>
 
                 {/* Subtotal */}
-                <div className="font-body flex items-center justify-between border-t border-border-subtle pt-4">
-                  <span className="text-body-sm font-semibold text-text-secondary">
+                <div className="font-body border-border-subtle flex items-center justify-between border-t pt-4">
+                  <span className="text-body-sm text-text-secondary font-semibold">
                     Total:
                   </span>
-                  <span className="font-heading text-heading-4 font-bold text-text-primary">
+                  <span className="font-heading text-heading-4 text-text-primary font-bold">
                     {cartTotal}
                   </span>
                 </div>
@@ -226,6 +230,8 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                       onClose();
                       router.push("/checkout");
                     }}
+                    // leave this disabled till payment is resolved
+                    disabled={true}
                     className="app-button-action w-full py-2 uppercase"
                   >
                     Checkout
@@ -235,7 +241,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                     <button
                       onClick={handleClearCart}
                       disabled={isClearing}
-                      className="font-display flex items-center justify-center gap-1 rounded-control border border-status-danger/30 bg-status-danger/10 py-2 text-center text-caption font-semibold tracking-wider text-status-danger uppercase transition-colors hover:bg-status-danger/20"
+                      className="font-display rounded-control border-status-danger/30 bg-status-danger/10 text-caption text-status-danger hover:bg-status-danger/20 flex items-center justify-center gap-1 border py-2 text-center font-semibold tracking-wider uppercase transition-colors"
                     >
                       <IconTrash className="h-4 w-4" />
                       Clear Cart
@@ -246,7 +252,7 @@ const CartModal: React.FC<ICartModalProps> = ({ isOpen, onClose }) => {
                         onClose();
                         router.push("/buyer-profile");
                       }}
-                      className="font-display rounded-control border border-border-subtle bg-surface-subtle py-2 text-center text-caption font-semibold tracking-wider text-text-secondary uppercase transition-colors hover:bg-border-subtle"
+                      className="font-display rounded-control border-border-subtle bg-surface-subtle text-caption text-text-secondary hover:bg-border-subtle border py-2 text-center font-semibold tracking-wider uppercase transition-colors"
                     >
                       View Cart
                     </button>

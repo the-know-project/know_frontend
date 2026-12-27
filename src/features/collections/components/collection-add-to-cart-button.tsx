@@ -140,19 +140,21 @@ export default function CollectionAddToCartButton({
   return (
     <>
       {purchasable && (
-        <div className="mt-5">
+        <div className="mt-5 flex justify-start">
           <button
             type="button"
             onClick={handleAddClick}
             disabled={addCollection.isPending}
-            className="app-button-action inline-flex w-full items-center justify-center gap-2 py-2 disabled:cursor-not-allowed disabled:opacity-60"
+            className="app-button-action inline-flex items-center justify-center gap-2 py-2 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {addCollection.isPending ? (
               <LoaderCircle className="h-4 w-4 animate-spin" />
             ) : (
-              <ShoppingCart className="h-4 w-4" />
+              <div className="flex items-center gap-2">
+                <p>Add to cart</p>
+                <ShoppingCart className="h-5 w-5" />
+              </div>
             )}
-            Add collection to cart
           </button>
         </div>
       )}

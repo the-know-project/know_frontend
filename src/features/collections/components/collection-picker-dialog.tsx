@@ -56,14 +56,14 @@ export default function CollectionPickerDialog({
           role="dialog"
           aria-modal="true"
           aria-label="Add artwork to a collection"
-          className="w-full max-w-card overflow-hidden rounded-panel border border-border-subtle bg-surface-raised shadow-floating"
+          className="rounded-panel border-border-subtle bg-surface-raised p-card shadow-floating relative z-10 w-[min(32rem,calc(100vw-2rem))] flex-none border"
           initial={{ opacity: 0, y: 16, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 10 }}
         >
-          <header className="flex items-center justify-between border-b border-border-subtle p-5">
+          <header className="border-border-subtle flex items-center justify-between border-b p-5">
             <div>
-              <h2 className="font-heading text-heading-4 font-semibold text-text-primary">
+              <h2 className="font-heading text-heading-4 text-text-primary font-semibold">
                 Add to collection
               </h2>
               <p className="body-copy-muted mt-1">
@@ -75,7 +75,7 @@ export default function CollectionPickerDialog({
               type="button"
               aria-label="Close"
               onClick={onClose}
-              className="rounded-full p-2 text-text-secondary hover:bg-surface-subtle"
+              className="text-text-secondary hover:bg-surface-subtle rounded-full p-2"
             >
               <X className="h-5 w-5" />
             </button>
@@ -88,13 +88,13 @@ export default function CollectionPickerDialog({
             )}
             {collectionsQuery.isError && (
               <div className="py-6 text-center">
-                <p className="font-display text-body-sm tracking-wider text-status-danger">
+                <p className="font-display text-body-sm text-status-danger tracking-wider">
                   Could not load your collections.
                 </p>
                 <button
                   type="button"
                   onClick={() => void collectionsQuery.refetch()}
-                  className="mt-2 text-body-sm text-action-strong underline hover:text-action-hover"
+                  className="text-body-sm text-action-strong hover:text-action-hover mt-2 underline"
                 >
                   Try again
                 </button>
@@ -177,13 +177,13 @@ export default function CollectionPickerDialog({
                     },
                   );
                 }}
-                className="flex w-full items-center gap-3 rounded-card border border-border-subtle p-3 text-left transition hover:bg-surface-subtle disabled:opacity-60"
+                className="rounded-card border-border-subtle hover:bg-surface-subtle flex w-full items-center gap-3 border p-3 text-left transition disabled:opacity-60"
               >
-                <span className="flex h-12 w-12 items-center justify-center rounded-control bg-surface-subtle text-text-muted">
+                <span className="rounded-control bg-surface-subtle text-text-muted flex h-12 w-12 items-center justify-center">
                   <Folder className="h-6 w-6" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="font-heading block truncate font-medium text-text-primary">
+                  <span className="font-heading text-text-primary block truncate font-medium">
                     {collection.title}
                   </span>
                   <span className="font-body text-body-sm text-text-muted capitalize">
@@ -202,7 +202,7 @@ export default function CollectionPickerDialog({
                 type="button"
                 disabled={collectionsQuery.isFetchingNextPage}
                 onClick={() => void collectionsQuery.fetchNextPage()}
-                className="font-display w-full rounded-control py-3 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
+                className="font-display rounded-control text-body-sm text-text-secondary hover:bg-surface-subtle w-full py-3 tracking-wider"
               >
                 {collectionsQuery.isFetchingNextPage
                   ? "Loading…"
@@ -212,13 +212,13 @@ export default function CollectionPickerDialog({
             {addAsset.isError && (
               <p
                 role="alert"
-                className="font-display text-center text-body-sm tracking-wider text-status-danger"
+                className="font-display text-body-sm text-status-danger text-center tracking-wider"
               >
                 Could not add this artwork. It may already be in the collection.
               </p>
             )}
           </div>
-          <footer className="border-t border-border-subtle p-4">
+          <footer className="border-border-subtle border-t p-4">
             <Link
               href="/collections/new"
               onClick={onClose}
