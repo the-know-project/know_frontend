@@ -149,15 +149,16 @@ Before you begin, make sure you have the following installed:
 
 3. **Configure the backend**
 
-   Create `.env.local` in the project root and set the backend API URLs and server-side API key:
+   Create `.env.local` in the project root and set the backend API URLs, frontend origin, and server-side API key:
 
    ```env
    NEXT_PUBLIC_PROD_URL=https://your-production-api.example.com
    NEXT_PUBLIC_STAGING_URL=http://localhost:8080
+   APP_ORIGIN=http://localhost:3000
    APP_API_KEY=your_backend_api_key
    ```
 
-   `NEXT_PUBLIC_STAGING_URL` defaults to `http://localhost:8080`. Set both API URLs to match your backend environments. Keep `APP_API_KEY` private; it is sent by the server-side API proxy and must not use a `NEXT_PUBLIC_` prefix.
+   `NEXT_PUBLIC_STAGING_URL` defaults to `http://localhost:8080`. Set both API URLs to match your backend environments. Set `APP_ORIGIN` to this frontend's origin for local development, staging, and production; it must match an origin accepted by the backend. Keep `APP_ORIGIN` and `APP_API_KEY` server-side (without a `NEXT_PUBLIC_` prefix); `APP_API_KEY` is sent by the server-side API proxy.
 
 4. **Run the development server**
 
@@ -211,8 +212,11 @@ NEXT_PUBLIC_PROD_URL=https://your-production-api.example.com
 NEXT_PUBLIC_STAGING_URL=http://localhost:8080
 
 # Required by the server-side backend proxy
+APP_ORIGIN=https://your-frontend.example.com
 APP_API_KEY=your_backend_api_key
 ```
+
+Set `APP_ORIGIN` to the frontend's HTTP(S) origin for each deployment (for example, `http://localhost:3000` locally and the deployed frontend origin in staging/production). It must match an origin accepted by the backend and must not include a path, query, or fragment. When a proxied request has no `Origin` header, the server-side proxy uses this value; incoming origins are preserved. Do not expose it with a `NEXT_PUBLIC_` prefix or derive it from the request host.
 
 The app selects `NEXT_PUBLIC_PROD_URL` in production and `NEXT_PUBLIC_STAGING_URL` otherwise. Backend-backed features require a reachable API configured for this frontend.
 
