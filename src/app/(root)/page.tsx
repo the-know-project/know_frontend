@@ -1,10 +1,10 @@
-import Footer from "@/src/shared/layout/footer";
 import Nav from "@/src/shared/layout/navbar";
 import About from "./components/about";
-import Faq from "./components/faq";
 import Hero from "./components/hero";
 import JoinCTA from "./components/joincta";
 import FeaturedWorks from "./components/featured-works";
+import Faq from "./components/faq";
+import Footer from "@/src/shared/layout/footer";
 
 export default function Home() {
   return (

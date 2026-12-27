@@ -11,7 +11,6 @@ import {
   FormMessage,
 } from "@/src/shared/ui/form";
 import { Input } from "@/src/shared/ui/input";
-import { NavbarButton } from "@/src/shared/ui/resizable-navbar";
 import {
   EmailSchema,
   IAddToMailList,
@@ -83,57 +82,52 @@ const JoinCtaForm = () => {
     }
   };
   return (
-    <section className="flex w-full flex-row items-center justify-start">
+    <div className="w-full">
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(handleCtaAction)}
-          className="relative flex flex-row items-center gap-2"
+          className="flex w-full flex-col gap-2 sm:flex-row sm:items-start"
         >
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
-              <FormItem>
+              <FormItem className="min-w-0 flex-1">
                 <FormControl>
                   <Input
-                    className="font-body placeholder:font-body flex w-full rounded-control bg-surface-subtle font-light text-body-sm text-text-secondary shadow-sm placeholder:text-body-sm placeholder:text-text-secondary focus-visible:shadow-none focus-visible:ring-0 md:min-w-[400px]"
+                    type="email"
+                    className="font-body min-h-12 w-full rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm text-white shadow-none placeholder:text-white/40 focus-visible:border-white/40 focus-visible:ring-2 focus-visible:ring-white/15 md:text-sm"
                     placeholder="Enter your email"
+                    autoComplete="email"
                     {...field}
                   />
                 </FormControl>
 
-                <div className="absolute left-3">
-                  <FormMessage className="font-bebas tracking-widest" />
-                </div>
+                <FormMessage className="font-body px-4 text-xs tracking-wide text-red-300" />
               </FormItem>
             )}
           />
-          <NavbarButton
-            colors={["#FF5733", "#33FF57", "#3357FF", "#F1C40F"]}
-            className="flex w-fit"
+          <button
+            className="group font-display inline-flex min-h-12 w-full shrink-0 items-center justify-center gap-2 rounded-full bg-white px-5 text-sm font-semibold text-neutral-950 transition hover:bg-white/85 focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#111] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-70 sm:w-auto"
+            type="submit"
+            disabled={isPending}
           >
-            <button
-              className="app-button-action group w-fit py-1.5"
-              type="submit"
-            >
-              {isPending ? (
-                <Spinner />
-              ) : (
-                <div className="flex h-fit w-fit flex-row flex-nowrap items-center gap-1">
-                  Get Started
-                  <IconSend
-                    width={20}
-                    height={20}
-                    color="white"
-                    className="transiton-all duration-200 group-hover:translate-x-1 group-hover:-translate-y-1"
-                  />
-                </div>
-              )}
-            </button>
-          </NavbarButton>
+            {isPending ? (
+              <Spinner borderColor="border-neutral-900" />
+            ) : (
+              <>
+                Join Know
+                <IconSend
+                  width={17}
+                  height={17}
+                  className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                />
+              </>
+            )}
+          </button>
         </form>
       </Form>
-    </section>
+    </div>
   );
 };
 
