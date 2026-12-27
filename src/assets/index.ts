@@ -2,16 +2,13 @@ import hero1 from "./pastel_abstract_art.jpg";
 import hero2 from "./hero_art.jpg";
 import hero3 from "./hero_art_asset.jpg";
 import hero4 from "./abstract-art-on-white-can.jpg";
-import for_artist from "./forArtist.png";
-import for_buyers from "./for-buyers.png";
-import secure_tx from "./secure-transaction.png";
-import smoke_rose from "./smoke_rose.jpeg";
-import old_sage from "./old_sage.jpeg";
+import smoke_rose from "./muted_rose.png";
+import old_sage from "./ceramic_sculpture.png";
 import trusted from "./trusted.jpeg";
-import about_image from "./about_image.jpeg";
-import security from "./security.jpg";
+import about_image from "./about.jpg";
+import security from "./security_box.png";
 import signup_asset from "./signup_asset.png";
-import login_asset from "./login_asset.jpeg";
+import login_asset from "./login_asset2.png";
 import personalize_asset from "./personalize_asset.jpg";
 import know_logo from "./know-logo.png";
 import know_logo2 from "./know_logo2.png";
@@ -28,9 +25,6 @@ export {
   hero2,
   hero3,
   hero4,
-  for_artist,
-  for_buyers,
-  secure_tx,
   smoke_rose,
   old_sage,
   trusted,
