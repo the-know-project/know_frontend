@@ -7,6 +7,29 @@ export const maxDuration = 300;
 
 type ProxyMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE" | "HEAD";
 
+function getConfiguredAppOrigin(): string {
+  const appOrigin = process.env.APP_ORIGIN;
+  if (!appOrigin) throw new Error("APP_ORIGIN is not configured on the server");
+
+  let url: URL;
+  try {
+    url = new URL(appOrigin);
+  } catch {
+    throw new Error("APP_ORIGIN must be a valid HTTP(S) origin");
+  }
+
+  if (
+    (url.protocol !== "http:" && url.protocol !== "https:") ||
+    url.pathname !== "/" ||
+    url.search ||
+    url.hash
+  ) {
+    throw new Error("APP_ORIGIN must be a valid HTTP(S) origin");
+  }
+
+  return url.origin;
+}
+
 function getUpstreamUrl(path: string[], search: string): string {
   const baseUrl = isProduction() ? env.env.PROD_URL : env.env.STAGING_URL;
   return `${baseUrl.replace(/\/$/, "")}/${path.join("/")}${search}`;
@@ -15,10 +38,20 @@ function getUpstreamUrl(path: string[], search: string): string {
 function getForwardHeaders(request: NextRequest): Headers {
   const headers = new Headers();
 
-  for (const name of ["accept", "content-type", "cookie", "authorization"]) {
+  for (const name of [
+    "accept",
+    "content-type",
+    "cookie",
+    "authorization",
+  ]) {
     const value = request.headers.get(name);
     if (value) headers.set(name, value);
   }
+
+  headers.set(
+    "origin",
+    request.headers.get("origin") ?? getConfiguredAppOrigin(),
+  );
 
   const apiKey = process.env.APP_API_KEY;
   if (!apiKey) throw new Error("APP_API_KEY is not configured on the server");
