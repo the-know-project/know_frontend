@@ -5,9 +5,7 @@ import { useRemoveFromCart } from "@/src/features/cart/hooks/use-remove-from-car
 import { useUpdateQuantity } from "@/src/features/cart/hooks/use-update-quantity";
 import { useCartActions } from "@/src/features/cart/state/cart.store";
 import { TCart } from "@/src/features/cart/types/cart.types";
-import {
-  useToggleExploreContent,
-} from "@/src/features/explore/state/explore-content.store";
+import { useToggleExploreContent } from "@/src/features/explore/state/explore-content.store";
 import { useFetchOrdersSummary } from "@/src/features/orders/hooks/use-fetch-orders-summary";
 import { useFetchUserOrders } from "@/src/features/orders/hooks/use-fetch-user-orders";
 import { TOrdersData } from "@/src/features/orders/types/orders.types";
@@ -17,7 +15,7 @@ import { Button } from "@/src/shared/ui/button";
 import { formatDate } from "@/src/utils/date";
 import { IconCaretLeftFilled, IconCaretRightFilled } from "@tabler/icons-react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ShoppingCart, Trash2 } from "lucide-react";
+import { Folder, ShoppingCart, Trash2 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
@@ -30,6 +28,7 @@ import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rat
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import {
   formatCartItemAmount,
+  formatCartItemsSubtotal,
   formatCartTotal,
 } from "@/src/features/cart/utils/cart-currency.utils";
 
@@ -43,13 +42,27 @@ const Page = () => {
   const [indicatorStyle, setIndicatorStyle] = useState({ left: 0, width: 0 });
 
   useEffect(() => {
-    const activeTabElement = tabRefs.current.get(activeTab);
-    if (activeTabElement) {
+    const updateIndicator = () => {
+      const activeTabElement = tabRefs.current.get(activeTab);
+      if (!activeTabElement) return;
+
       setIndicatorStyle({
         left: activeTabElement.offsetLeft,
         width: activeTabElement.offsetWidth,
       });
-    }
+    };
+    const tabContainer = tabContainerRef.current;
+    if (!tabContainer) return;
+
+    updateIndicator();
+    const resizeObserver = new ResizeObserver(updateIndicator);
+    resizeObserver.observe(tabContainer);
+    window.addEventListener("resize", updateIndicator);
+
+    return () => {
+      resizeObserver.disconnect();
+      window.removeEventListener("resize", updateIndicator);
+    };
   }, [activeTab]);
 
   const { mutateAsync: removeItem } = useRemoveFromCart({ enabled: true });
@@ -57,7 +70,12 @@ const Page = () => {
     enabled: true,
   });
 
-  const { data: cartOrdersData, isLoading: cartLoading } = useFetchUserCart();
+  const {
+    data: cartOrdersData,
+    isLoading: cartLoading,
+    isError: cartError,
+    refetch: refetchCart,
+  } = useFetchUserCart();
   const { data: currencyRates } = useCurrencyRates();
   const { getItemProps } = useCartActions();
   const quantityUpdateTimeouts = useRef(
@@ -118,15 +136,23 @@ const Page = () => {
     };
   }, []);
 
-  const { data: pendingOrdersData, isLoading: pendingOrdersLoading } =
-    useFetchUserOrders({
-      status: "pending",
-    });
+  const {
+    data: pendingOrdersData,
+    isLoading: pendingOrdersLoading,
+    isError: pendingOrdersError,
+    refetch: refetchPendingOrders,
+  } = useFetchUserOrders({
+    status: "pending",
+  });
 
-  const { data: completedOrdersData, isLoading: completedOrdersLoading } =
-    useFetchUserOrders({
-      status: "completed",
-    });
+  const {
+    data: completedOrdersData,
+    isLoading: completedOrdersLoading,
+    isError: completedOrdersError,
+    refetch: refetchCompletedOrders,
+  } = useFetchUserOrders({
+    status: "completed",
+  });
 
   const { data: ordersSummary } = useFetchOrdersSummary();
 
@@ -151,7 +177,8 @@ const Page = () => {
       id: item.fileId,
       userId: item.sellerId ?? item.sellerid ?? "",
       creatorProfileUrl: item.artistProfilePicture || "",
-      creatorName: `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
+      creatorName:
+        `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
       artName: item.name,
       description: null,
       artWorkUrl: item.assetUrl ?? "",
@@ -185,7 +212,8 @@ const Page = () => {
       id: item.fileId,
       userId: item.artistId ?? "",
       creatorProfileUrl: item.artistProfilePicture || "",
-      creatorName: `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
+      creatorName:
+        `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim(),
       artName: item.title,
       description: null,
       artWorkUrl: item.url ?? "",
@@ -292,10 +320,24 @@ const Page = () => {
 
   const renderCart = () => {
     if (cartLoading) {
-      return <LoadingGrid />;
+      return <CartLoadingState />;
+    }
+
+    if (cartError) {
+      return (
+        <ErrorState
+          message="We couldn’t load your cart. Please try again."
+          onRetry={refetchCart}
+        />
+      );
     }
 
     const cartItems = cartOrdersData?.data || [];
+    const cartSubtotal = formatCartItemsSubtotal(
+      cartItems,
+      "USD",
+      currencyRates?.rates,
+    );
 
     const cartTotal = formatCartTotal(
       cartOrdersData?.meta,
@@ -304,15 +346,15 @@ const Page = () => {
     );
 
     if (cartItems.length === 0) {
-      return <EmptyState message="Your cart is empty" />;
+      return <CartEmptyState />;
     }
 
     return (
-      <div className="relative flex w-full flex-col">
-        <div className="grid w-full grid-cols-1 items-center justify-center gap-4 lg:grid-cols-2 lg:items-start lg:justify-start lg:gap-6">
+      <div className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8">
+        <div className="space-y-4 sm:space-y-5">
           <AnimatePresence>
             {cartItems.map((item, index) => (
-              <motion.div
+              <motion.article
                 key={item.id}
                 variants={variants}
                 initial="hidden"
@@ -323,135 +365,291 @@ const Page = () => {
                   ease: "easeInOut",
                   duration: 0.09,
                 }}
-                className="relative w-full max-w-[400px] cursor-pointer items-center justify-center overflow-hidden rounded-card bg-surface-raised shadow-card transition-shadow hover:shadow-floating"
+                className="rounded-card border-border-subtle bg-surface-raised shadow-card grid min-w-0 grid-cols-1 gap-4 border p-4 sm:grid-cols-[minmax(8rem,11rem)_minmax(0,1fr)] sm:gap-5 sm:p-5"
               >
-                <Image
-                  onClick={() =>
-                    item.itemType === "asset"
-                      ? handleOpenCartArtDetails(item)
-                      : router.push(`/collections/${item.collectionId}`)
-                  }
-                  src={item.url || "/placeholder-art.jpg"}
-                  alt={item.title || "Cart item"}
-                  quality={100}
-                  width={500}
-                  height={300}
-                  className="w-full rounded-tl-card rounded-tr-card object-cover transition-all duration-300"
-                />
-                <div className="absolute right-0 bottom-0 left-0 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-                  <h3 className="font-heading text-body-lg font-bold text-white capitalize">
-                    {item.title || "Untitled"}
-                  </h3>
-                  <p className="font-body text-body-sm text-white capitalize">
-                    {item.itemType === "collection"
-                      ? "Collection"
-                      : `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim()}
-                  </p>
-                  <div className="mt-3 flex items-center justify-between">
-                    {/*Price and quantity toggle*/}
-                    <div className="flex flex-col items-start gap-2">
-                      <div className="font-body flex items-center gap-1 text-body-sm text-white">
-                        <span
-                          className="font-body motion-preset-expand motion-duration-700 text-body font-semibold tracking-wide text-white"
-                          style={{
-                            animationDelay: `${index * 100}ms`,
-                          }}
-                        >
+                <div className="w-full max-w-[11rem] justify-self-center sm:max-w-none">
+                  {item.itemType === "asset" ? (
+                    <button
+                      type="button"
+                      onClick={() => handleOpenCartArtDetails(item)}
+                      aria-label={`View details for ${item.title || "artwork"}`}
+                      className="group rounded-card focus-visible:ring-action-strong block w-full focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      <div className="artwork-oak-frame w-full shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5">
+                        <div className="artwork-oak-mat relative aspect-[3/4] w-full overflow-hidden">
+                          <Image
+                            src={item.url || "/placeholder-art.jpg"}
+                            alt={
+                              item.title ? `Artwork: ${item.title}` : "Artwork"
+                            }
+                            quality={90}
+                            fill
+                            sizes="(max-width: 639px) 50vw, 11rem"
+                            className="object-contain"
+                          />
+                        </div>
+                      </div>
+                    </button>
+                  ) : (
+                    <Link
+                      href={`/collections/${item.collectionId}`}
+                      aria-label={`Open collection ${item.title || "Untitled"}`}
+                      className="group rounded-card border-border-subtle bg-surface-subtle hover:shadow-card focus-visible:ring-action-strong block overflow-hidden border transition duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                    >
+                      <div className="bg-border-subtle text-text-muted group-hover:bg-border-strong flex aspect-[4/3] items-center justify-center transition-colors">
+                        <Folder
+                          aria-hidden="true"
+                          className="h-14 w-14"
+                          strokeWidth={1.1}
+                        />
+                      </div>
+                      <div className="p-3">
+                        {/*<p className="font-heading text-body-sm text-text-primary font-semibold capitalize">
+                          {item.title || "Untitled collection"}
+                        </p>
+                        <p className="font-body text-caption text-text-muted mt-1">
+                          Collection
+                        </p>*/}
+                      </div>
+                    </Link>
+                  )}
+                </div>
+
+                <div className="flex min-w-0 flex-col justify-between">
+                  <div>
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        {item.itemType === "asset" ? (
+                          <button
+                            type="button"
+                            onClick={() => handleOpenCartArtDetails(item)}
+                            className="font-heading text-heading-4 text-text-primary hover:text-action-strong text-left font-semibold capitalize focus-visible:underline focus-visible:outline-none"
+                          >
+                            {item.title || "Untitled"}
+                          </button>
+                        ) : (
+                          <Link
+                            href={`/collections/${item.collectionId}`}
+                            className="font-heading text-heading-4 text-text-primary hover:text-action-strong font-semibold capitalize focus-visible:underline focus-visible:outline-none"
+                          >
+                            {item.title || "Untitled collection"}
+                          </Link>
+                        )}
+                        <p className="font-body text-body-sm text-text-muted mt-1">
+                          {item.itemType === "collection"
+                            ? "Collection"
+                            : `${item.artistFirstName ?? ""} ${item.artistLastName ?? ""}`.trim() ||
+                              "Artwork"}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveFromCart(item)}
+                        aria-label={`Remove ${item.title || "item"} from cart`}
+                        className="font-body rounded-control text-body-sm text-status-danger hover:bg-status-danger/10 focus-visible:ring-status-danger inline-flex min-h-10 shrink-0 items-center gap-2 px-3 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                      >
+                        <Trash2 aria-hidden="true" className="h-4 w-4" />
+                        <span className="hidden sm:inline">Remove</span>
+                      </button>
+                    </div>
+
+                    <div className="border-border-subtle mt-5 grid grid-cols-2 gap-4 border-t pt-4">
+                      <div>
+                        <p className="font-body text-caption text-text-muted">
+                          Unit price
+                        </p>
+                        <p className="font-heading text-body text-text-primary mt-1 font-semibold">
                           {formatCartItemAmount(
                             item,
                             "USD",
-                            true,
+                            false,
                             currencyRates?.rates,
                           )}
-                        </span>
-                      </div>
-
-                      {item.itemType === "asset" ? (
-                        <div className="flex w-full max-w-md items-center justify-between">
-                        <IconCaretLeftFilled
-                          onClick={() =>
-                            handleQuantityUpdate({
-                              fileId: item.fileId,
-                              opts: "remove",
-                            })
-                          }
-                          className="h-4 w-4 text-white sm:h-5 sm:w-5"
-                        />
-                        <span
-                          className="font-body motion-preset-expand motion-duration-600 font-semibold text-white"
-                          style={{
-                            animationDelay: `${index * 100}ms`,
-                          }}
-                        >
-                          {item.quantity}
-                        </span>
-
-                        <IconCaretRightFilled
-                          onClick={() =>
-                            handleQuantityUpdate({
-                              fileId: item.fileId,
-                              opts: "add",
-                            })
-                          }
-                          className="h-4 w-4 text-white sm:h-5 sm:w-5"
-                        />
-                        </div>
-                      ) : (
-                        <span className="text-body-sm text-white">
-                          Collection · quantity 1
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="font-grotesk flex flex-col items-end gap-1 text-right">
-                      <button
-                        onClick={() =>
-                          handleRemoveFromCart(item)
-                        }
-                        className="font-body group flex items-center gap-1 rounded-control border border-status-danger/30 bg-surface-raised/90 p-2 text-body-sm font-medium text-status-danger shadow-sm transition-colors hover:bg-status-danger/10"
-                      >
-                        <Trash2 className="h-3 w-3 group-hover:scale-105 group-active:scale-95 sm:h-4 sm:w-4" />
-                        <p className="font-bold group-hover:scale-105 group-active:scale-95">
-                          Delete
                         </p>
-                      </button>
-                      <Link
-                        href="/checkout"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <button className="font-body group flex items-center gap-1 rounded-control border border-border-subtle bg-surface-raised/90 p-2 text-body-sm font-medium text-action-surface shadow-sm transition-colors hover:bg-action-soft">
-                          <ShoppingCart className="h-3 w-3 sm:h-4 sm:w-4" />
-                          <p className="font-bold group-hover:scale-105 group-active:scale-95">
-                            Checkout
+                      </div>
+                      <div>
+                        <p className="font-body text-caption text-text-muted">
+                          Quantity
+                        </p>
+                        {item.itemType === "asset" ? (
+                          <div className="rounded-control border-border-subtle bg-surface-subtle mt-1 inline-flex min-h-9 items-center border">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleQuantityUpdate({
+                                  fileId: item.fileId,
+                                  opts: "remove",
+                                })
+                              }
+                              aria-label={`Decrease quantity of ${item.title || "artwork"}`}
+                              disabled={item.quantity <= 1}
+                              className="rounded-control text-text-secondary hover:bg-border-subtle flex h-9 w-9 items-center justify-center transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                              <IconCaretLeftFilled
+                                aria-hidden="true"
+                                className="h-4 w-4"
+                              />
+                            </button>
+                            <span className="font-body text-body-sm text-text-primary min-w-8 text-center font-medium">
+                              {item.quantity}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleQuantityUpdate({
+                                  fileId: item.fileId,
+                                  opts: "add",
+                                })
+                              }
+                              aria-label={`Increase quantity of ${item.title || "artwork"}`}
+                              className="rounded-control text-text-secondary hover:bg-border-subtle flex h-9 w-9 items-center justify-center transition-colors"
+                            >
+                              <IconCaretRightFilled
+                                aria-hidden="true"
+                                className="h-4 w-4"
+                              />
+                            </button>
+                          </div>
+                        ) : (
+                          <p className="font-body text-body-sm text-text-primary mt-1 font-medium">
+                            {item.quantity}
                           </p>
-                        </button>
-                      </Link>
+                        )}
+                      </div>
                     </div>
                   </div>
+
+                  <div className="border-border-subtle mt-5 flex items-center justify-between gap-3 border-t pt-4">
+                    <p className="font-body text-body-sm text-text-muted">
+                      Item total
+                    </p>
+                    <p className="font-heading text-body text-text-primary font-semibold">
+                      {formatCartItemAmount(
+                        item,
+                        "USD",
+                        true,
+                        currencyRates?.rates,
+                      )}
+                    </p>
+                  </div>
                 </div>
-              </motion.div>
+              </motion.article>
             ))}
           </AnimatePresence>
         </div>
 
-        {/*Checkout & Clear Cart button*/}
-        <div className="flex w-full flex-col self-center">
-          <div className="mx-auto mt-section flex w-full max-w-sm flex-col items-center justify-center gap-3 sm:max-w-xl">
+        <aside className="rounded-card border-border-subtle bg-surface-raised shadow-card border p-5 sm:p-6 lg:sticky lg:top-24">
+          <h2 className="font-heading text-heading-4 text-text-primary font-semibold">
+            Order summary
+          </h2>
+          <div className="font-body text-body-sm mt-5 space-y-3">
+            <div className="flex items-center justify-between gap-4">
+              <span className="text-text-secondary">Subtotal</span>
+              <span className="text-text-primary font-medium">
+                {cartSubtotal}
+              </span>
+            </div>
+            <div className="border-border-subtle flex items-center justify-between gap-4 border-t pt-4">
+              <span className="font-heading text-body text-text-primary font-semibold">
+                Total
+              </span>
+              <span className="font-heading text-body text-text-primary font-semibold">
+                {cartTotal || cartSubtotal}
+              </span>
+            </div>
+          </div>
+          <p className="font-body text-caption text-text-muted mt-4">
+            Shipping and applicable fees are included where available.
+          </p>
+          <div className="mt-6 flex flex-col gap-3">
             <Button
+              type="button"
               onClick={handleCheckout}
-              className="font-display min-h-11 w-full rounded-control bg-action-surface py-2.5 text-body-sm tracking-wider text-white transition-all duration-300 hover:scale-105 hover:bg-action-surface-hover active:scale-95 sm:py-3 sm:text-body"
+              className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover sm:text-body min-h-11 w-full py-2.5 font-semibold text-white transition-colors sm:py-3"
+              // leave this disabled till payments is solved
+              disabled={true}
             >
-              <p>Checkout: {cartTotal}</p>
+              <span className="inline-flex items-center justify-center gap-2">
+                <ShoppingCart aria-hidden="true" className="h-4 w-4" />
+                Continue to checkout
+              </span>
             </Button>
             <Button
+              type="button"
               onClick={handleClearCart}
-              className="font-display min-h-11 w-full rounded-control bg-primary py-2.5 text-body-sm tracking-wider text-primary-foreground transition-all duration-300 hover:scale-105 hover:bg-primary/90 active:scale-95 sm:py-3 sm:text-body"
+              className="font-body rounded-control border-border-subtle bg-surface-subtle text-body-sm text-text-primary hover:bg-border-subtle min-h-11 w-full border py-2.5 font-medium transition-colors sm:py-3"
             >
               Clear cart
             </Button>
           </div>
-        </div>
+        </aside>
       </div>
+    );
+  };
+
+  const renderOrderItemVisual = (order: TOrdersData) => {
+    if (order.itemType === "collection") {
+      const collectionVisual = (
+        <>
+          <div className="bg-border-subtle text-text-muted group-hover:bg-border-strong flex aspect-[4/3] items-center justify-center transition-colors">
+            <Folder
+              aria-hidden="true"
+              className="h-14 w-14"
+              strokeWidth={1.1}
+            />
+          </div>
+          <div className="p-3">
+            {/*<p className="font-heading text-body-sm text-text-primary font-semibold capitalize">
+              {order.name || "Untitled collection"}
+            </p>
+            <p className="font-body text-caption text-text-muted mt-1">
+              Collection
+            </p>*/}
+          </div>
+        </>
+      );
+      const className =
+        "group block overflow-hidden rounded-card border border-border-subtle bg-surface-subtle transition duration-300 hover:-translate-y-0.5 hover:shadow-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-action-strong focus-visible:ring-offset-2";
+
+      return order.collectionId ? (
+        <Link
+          href={`/collections/${order.collectionId}`}
+          aria-label={`Open collection ${order.name || "Untitled"}`}
+          className={className}
+        >
+          {collectionVisual}
+        </Link>
+      ) : (
+        <div
+          aria-label={`Collection ${order.name || "Untitled"}`}
+          role="img"
+          className={className}
+        >
+          {collectionVisual}
+        </div>
+      );
+    }
+
+    return (
+      <button
+        type="button"
+        onClick={() => handleOpenOrderArtDetails(order)}
+        aria-label={`View details for ${order.name || "artwork"}`}
+        className="group rounded-card focus-visible:ring-action-strong block w-full focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+      >
+        <div className="artwork-oak-frame w-full shadow-lg transition-transform duration-300 group-hover:-translate-y-0.5">
+          <div className="artwork-oak-mat relative aspect-[3/4] w-full overflow-hidden">
+            <Image
+              src={order.assetUrl || "/placeholder-art.jpg"}
+              alt={order.name ? `Artwork: ${order.name}` : "Artwork"}
+              quality={90}
+              fill
+              sizes="(max-width: 767px) 50vw, 16rem"
+              className="object-contain"
+            />
+          </div>
+        </div>
+      </button>
     );
   };
 
@@ -459,7 +657,16 @@ const Page = () => {
     const pendingOrders = pendingOrdersData?.data?.orders || [];
 
     if (pendingOrdersLoading) {
-      return <LoadingPendingOrders />;
+      return <OrderLoadingState />;
+    }
+
+    if (pendingOrdersError) {
+      return (
+        <ErrorState
+          message="We couldn’t load your pending orders. Please try again."
+          onRetry={refetchPendingOrders}
+        />
+      );
     }
 
     if (pendingOrders.length === 0) {
@@ -467,10 +674,10 @@ const Page = () => {
     }
 
     return (
-      <div className="space-y-4 sm:space-y-6 lg:space-y-8">
+      <div className="space-y-4 sm:space-y-5">
         <AnimatePresence>
           {pendingOrders.map((order, index) => (
-            <motion.div
+            <motion.article
               key={order.id}
               variants={variants}
               initial="hidden"
@@ -481,117 +688,141 @@ const Page = () => {
                 ease: "easeInOut",
                 duration: 0.09,
               }}
-              className="grid grid-cols-1 gap-4 rounded-card border border-border-subtle bg-surface-raised p-card shadow-card lg:grid-cols-2 lg:gap-6"
+              className="rounded-card border-border-subtle bg-surface-raised shadow-card grid min-w-0 grid-cols-1 gap-5 border p-4 sm:p-5 md:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] md:gap-6"
             >
-              {/* Left Side - Artwork Image */}
-              <div
-                className="flex cursor-pointer items-center justify-center overflow-hidden"
-                onClick={() => handleOpenOrderArtDetails(order)}
-              >
-                <Image
-                  src={order.assetUrl ?? "/placeholder-art.jpg"}
-                  alt={order.name || "Artwork"}
-                  quality={100}
-                  width={500}
-                  height={300}
-                  className="w-full rounded-card object-cover transition-all duration-300"
-                />
+              <div className="w-full max-w-[16rem] justify-self-center sm:max-w-none">
+                {renderOrderItemVisual(order)}
               </div>
-
-              {/* Right Side - Order Details and Tracking */}
-              <div className="flex flex-col justify-between">
-                {/* Order Header */}
+              <div className="flex min-w-0 flex-col justify-between">
                 <div>
-                  <p className="profile_content capitalize">
-                    {order.itemType === "collection"
-                      ? "Collection"
-                      : `${order.artistFirstName ?? ""} ${order.artistLastName ?? ""}`.trim()}
-                  </p>
-                  <h3 className="order_title">{order.name || "Untitled"}</h3>
-                  <div className="mt-3 flex items-center justify-between border-b pb-3 sm:mt-4 sm:pb-4">
-                    <p className="order_title">
-                      <CurrencyPrice
-                        amount={order.totalAmount}
-                        sourceCurrency={order.currency}
-                        targetCurrency="USD"
-                        rates={currencyRates?.rates}
-                      />
-                    </p>
-                    <p className="profile_content">Qty: {order.quantity}</p>
+                  <div className="flex flex-wrap items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <p className="font-body text-caption text-text-muted font-medium tracking-wide uppercase">
+                        Pending order
+                      </p>
+                      <p className="font-body text-body-sm text-text-secondary mt-2">
+                        {order.itemType === "collection"
+                          ? "Collection"
+                          : `${order.artistFirstName ?? ""} ${order.artistLastName ?? ""}`.trim() ||
+                            "Artwork"}
+                      </p>
+                      <h3 className="font-heading text-heading-4 text-text-primary mt-1 font-semibold capitalize">
+                        {order.name || "Untitled"}
+                      </h3>
+                    </div>
+                    <span className="font-body rounded-pill bg-action-soft text-caption text-action-strong inline-flex items-center px-3 py-1 font-medium capitalize">
+                      {order.status}
+                    </span>
                   </div>
-                </div>
 
-                {/* Order Tracking */}
-                <div className="mt-4 sm:mt-6">
-                  <h4 className="profile_title mb-3">Track your order</h4>
-                  <div className="space-y-3 sm:space-y-4">
-                    {/* Package Confirmed */}
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full bg-brand sm:h-3 sm:w-3"></div>
-                      <div className="min-w-0 flex-1">
-                        <p className="order_sub_title">Order Confirmed</p>
-                        <p className="profile_content">
-                          Status: {order.status}
-                        </p>
-                      </div>
-                      <p className="profile_content">
-                        {formatDate(order.createdAt)}
+                  <div className="border-border-subtle mt-5 grid grid-cols-2 gap-4 border-y py-4">
+                    <div>
+                      <p className="font-body text-caption text-text-muted">
+                        Order total
+                      </p>
+                      <p className="font-heading text-body text-text-primary mt-1 font-semibold">
+                        <CurrencyPrice
+                          amount={order.totalAmount}
+                          sourceCurrency={order.currency}
+                          targetCurrency="USD"
+                          rates={currencyRates?.rates}
+                        />
                       </p>
                     </div>
-
-                    {/* Processing */}
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <div
-                        className={`mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full sm:h-3 sm:w-3 ${
-                          order.status === "accepted" ||
-                          order.status === "fulfilled" ||
-                          order.status === "completed"
-                            ? "bg-brand"
-                            : "bg-border-strong"
-                        }`}
-                      ></div>
-                      <div className="min-w-0 flex-1">
-                        <p className="order_sub_title">Processing</p>
-                        <p className="profile_content">
-                          Your order is being prepared
-                        </p>
-                      </div>
-                      <p className="profile_content">
-                        {order.updatedAt ? formatDate(order.updatedAt) : ""}
+                    <div>
+                      <p className="font-body text-caption text-text-muted">
+                        Quantity
                       </p>
-                    </div>
-
-                    {/* Completed */}
-                    <div className="flex items-start gap-2 sm:gap-3">
-                      <div
-                        className={`mt-1 h-2.5 w-2.5 flex-shrink-0 rounded-full sm:h-3 sm:w-3 ${
-                          order.status === "completed"
-                            ? "bg-status-success"
-                            : "bg-border-strong"
-                        }`}
-                      ></div>
-                      <div className="min-w-0 flex-1">
-                        <p className="order_sub_title">Completed</p>
-                        <p className="profile_content">Order fulfilled</p>
-                      </div>
-                      <p className="profile_content">
-                        {order.completedAt ? formatDate(order.completedAt) : ""}
+                      <p className="font-heading text-body text-text-primary mt-1 font-semibold">
+                        {order.quantity}
                       </p>
                     </div>
                   </div>
+
+                  <section aria-label="Order progress" className="mt-5">
+                    <h4 className="font-heading text-body-sm text-text-primary font-semibold">
+                      Track your order
+                    </h4>
+                    <div className="mt-3 space-y-3">
+                      <div className="flex items-start gap-3">
+                        <span className="bg-brand mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full" />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm text-text-primary font-medium">
+                            Order confirmed
+                          </p>
+                          <p className="font-body text-caption text-text-muted">
+                            Status: {order.status}
+                          </p>
+                        </div>
+                        <time className="font-body text-caption text-text-muted shrink-0">
+                          {formatDate(order.createdAt)}
+                        </time>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${
+                            ["accepted", "fulfilled", "completed"].includes(
+                              order.status,
+                            )
+                              ? "bg-brand"
+                              : "bg-border-strong"
+                          }`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm text-text-primary font-medium">
+                            Processing
+                          </p>
+                          <p className="font-body text-caption text-text-muted">
+                            Your order is being prepared
+                          </p>
+                        </div>
+                        <time className="font-body text-caption text-text-muted shrink-0">
+                          {order.updatedAt ? formatDate(order.updatedAt) : ""}
+                        </time>
+                      </div>
+                      <div className="flex items-start gap-3">
+                        <span
+                          className={`mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ${
+                            order.status === "completed"
+                              ? "bg-status-success"
+                              : "bg-border-strong"
+                          }`}
+                        />
+                        <div className="min-w-0 flex-1">
+                          <p className="font-body text-body-sm text-text-primary font-medium">
+                            Completed
+                          </p>
+                          <p className="font-body text-caption text-text-muted">
+                            Order fulfilled
+                          </p>
+                        </div>
+                        <time className="font-body text-caption text-text-muted shrink-0">
+                          {order.completedAt
+                            ? formatDate(order.completedAt)
+                            : ""}
+                        </time>
+                      </div>
+                    </div>
+                  </section>
                 </div>
 
-                {/* Order Actions */}
-                <div className="mt-4 flex gap-3 sm:mt-6">
+                <div className="mt-5 flex flex-wrap gap-3">
                   <button
+                    type="button"
                     onClick={() => handleOpenOrderArtDetails(order)}
-                    className="font-display min-h-11 w-full rounded-control border border-border-subtle bg-surface-raised px-3 py-2 text-body-sm font-medium tracking-wider text-text-secondary transition-colors hover:bg-surface-subtle sm:px-4"
+                    className="font-body rounded-control border-border-subtle bg-surface-subtle text-body-sm text-text-primary hover:bg-border-subtle focus-visible:ring-action-strong inline-flex min-h-11 flex-1 items-center justify-center border px-4 py-2 font-medium transition-colors focus-visible:ring-2 focus-visible:outline-none"
                   >
-                    View Details
+                    View details
                   </button>
+                  <Link
+                    href={`/orders/${order.id}`}
+                    className="font-body rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover focus-visible:ring-action-strong inline-flex min-h-11 flex-1 items-center justify-center px-4 py-2 font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+                  >
+                    Order details
+                  </Link>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </AnimatePresence>
       </div>
@@ -602,7 +833,16 @@ const Page = () => {
     const completedOrders = completedOrdersData?.data?.orders || [];
 
     if (completedOrdersLoading) {
-      return <LoadingGrid />;
+      return <OrderLoadingState />;
+    }
+
+    if (completedOrdersError) {
+      return (
+        <ErrorState
+          message="We couldn’t load your completed orders. Please try again."
+          onRetry={refetchCompletedOrders}
+        />
+      );
     }
 
     if (completedOrders.length === 0) {
@@ -610,10 +850,10 @@ const Page = () => {
     }
 
     return (
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:gap-6">
+      <div className="space-y-4 sm:space-y-5">
         <AnimatePresence>
           {completedOrders.map((order, index) => (
-            <motion.div
+            <motion.article
               key={order.id}
               variants={variants}
               initial="hidden"
@@ -624,54 +864,69 @@ const Page = () => {
                 ease: "easeInOut",
                 duration: 0.09,
               }}
-              className="w-full cursor-pointer overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card transition-shadow hover:shadow-floating"
-              onClick={() => handleOpenOrderArtDetails(order)}
+              className="rounded-card border-border-subtle bg-surface-raised shadow-card grid min-w-0 grid-cols-1 gap-5 border p-4 sm:p-5 md:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] md:gap-6"
             >
-              <Image
-                src={order.assetUrl ?? "/placeholder-art.jpg"}
-                alt={order.name || "Artwork"}
-                quality={100}
-                width={500}
-                height={300}
-                className="h-[300px] w-full rounded-t-card object-cover object-center"
-              />
-              <div className="p-3 sm:p-4">
-                <h3 className="order_title capitalize">
-                  {order.name || "Untitled"}
-                </h3>
-                <p className="profile_content capitalize">
-                  {`${order.artistFirstName} ${order.artistLastName}`}
-                </p>
-                <div className="mt-3 flex items-center justify-between">
-                  <div className="text-left">
-                    <p className="order_title">
-                    <CurrencyPrice
-                      amount={order.totalAmount}
-                      sourceCurrency={order.currency}
-                      targetCurrency="USD"
-                      rates={currencyRates?.rates}
-                    />
+              <div className="w-full max-w-[16rem] justify-self-center sm:max-w-none">
+                {renderOrderItemVisual(order)}
+              </div>
+              <div className="flex min-w-0 flex-col justify-between">
+                <div>
+                  <p className="font-body text-caption text-text-muted font-medium tracking-wide uppercase">
+                    Completed order
                   </p>
-                    <p className="profile_content">Qty: {order.quantity}</p>
+                  <p className="font-body text-body-sm text-text-secondary mt-2">
+                    {order.itemType === "collection"
+                      ? "Collection"
+                      : `${order.artistFirstName ?? ""} ${order.artistLastName ?? ""}`.trim() ||
+                        "Artwork"}
+                  </p>
+                  <h3 className="font-heading text-heading-4 text-text-primary mt-1 font-semibold capitalize">
+                    {order.name || "Untitled"}
+                  </h3>
+
+                  <div className="border-border-subtle mt-5 grid grid-cols-2 gap-4 border-y py-4">
+                    <div>
+                      <p className="font-body text-caption text-text-muted">
+                        Order total
+                      </p>
+                      <p className="font-heading text-body text-text-primary mt-1 font-semibold">
+                        <CurrencyPrice
+                          amount={order.totalAmount}
+                          sourceCurrency={order.currency}
+                          targetCurrency="USD"
+                          rates={currencyRates?.rates}
+                        />
+                      </p>
+                    </div>
+                    <div>
+                      <p className="font-body text-caption text-text-muted">
+                        Quantity
+                      </p>
+                      <p className="font-heading text-body text-text-primary mt-1 font-semibold">
+                        {order.quantity}
+                      </p>
+                    </div>
                   </div>
-                  <p className="profile_content">
-                    {formatDate(order.completedAt || order.updatedAt)}
-                  </p>
                 </div>
-                <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-center">
-                  <span className="font-body inline-flex w-fit items-center rounded-pill bg-status-success/10 px-2.5 py-0.5 text-caption font-medium text-status-success">
-                    Completed
-                  </span>
+
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <span className="font-body rounded-pill bg-status-success/10 text-caption text-status-success inline-flex items-center px-3 py-1 font-medium">
+                      Completed
+                    </span>
+                    <time className="font-body text-caption text-text-muted mt-2 block">
+                      {formatDate(order.completedAt || order.updatedAt)}
+                    </time>
+                  </div>
                   <Link
                     href={`/orders/${order.id}`}
-                    className="font-body text-caption font-medium text-action-strong hover:text-action-hover sm:ml-auto sm:text-body-sm"
-                    onClick={(e) => e.stopPropagation()}
+                    className="font-body rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover focus-visible:ring-action-strong inline-flex min-h-11 items-center justify-center px-4 py-2 font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
                   >
-                    View Details
+                    View order details
                   </Link>
                 </div>
               </div>
-            </motion.div>
+            </motion.article>
           ))}
         </AnimatePresence>
       </div>
@@ -680,113 +935,176 @@ const Page = () => {
 
   return (
     <BuyerGuard>
-      <div className="page-container -mt-12 flex min-h-screen flex-col items-center justify-center py-section-compact lg:items-start lg:justify-start">
+      <div className="page-container py-section-compact mx-auto flex min-h-screen w-full max-w-6xl flex-col items-stretch">
         <ArtDetails />
-        {/* Tabs */}
+        <header className="mb-8 w-full space-y-3 sm:mb-10">
+          <h1 className="font-display text-heading-lg text-text-primary sm:text-display-sm font-semibold">
+            Your purchases
+          </h1>
+          <p className="font-body text-body-base text-text-muted max-w-prose">
+            Review your cart and keep track of your orders.
+          </p>
+        </header>
         <div
           ref={tabContainerRef}
-          className="relative mb-6 flex w-full justify-around border-b border-border-subtle sm:mb-8"
+          role="tablist"
+          aria-label="Buyer profile sections"
+          className="border-border-subtle relative mb-8 flex w-full gap-4 overflow-x-auto border-b sm:mb-10 sm:gap-8"
         >
-          {tabs.map((tab) => (
+          {tabs.map((tab, index) => (
             <button
               key={tab}
+              id={`buyer-profile-tab-${index}`}
               ref={(el) => {
                 if (el) tabRefs.current.set(tab, el);
               }}
+              type="button"
+              role="tab"
+              aria-selected={activeTab === tab}
+              aria-controls="buyer-profile-panel"
+              tabIndex={activeTab === tab ? 0 : -1}
               onClick={() => setActiveTab(tab)}
-              className={`font-display text-body capitalize transition-transform hover:scale-105 active:scale-95 sm:text-body-lg ${
+              onKeyDown={(event) => {
+                const currentIndex = tabs.indexOf(tab);
+                let nextIndex = currentIndex;
+
+                if (event.key === "ArrowRight") {
+                  nextIndex = (currentIndex + 1) % tabs.length;
+                } else if (event.key === "ArrowLeft") {
+                  nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+                } else if (event.key === "Home") {
+                  nextIndex = 0;
+                } else if (event.key === "End") {
+                  nextIndex = tabs.length - 1;
+                }
+
+                if (nextIndex !== currentIndex) {
+                  event.preventDefault();
+                  const nextTab = tabs[nextIndex];
+                  setActiveTab(nextTab);
+                  tabRefs.current.get(nextTab)?.focus();
+                }
+              }}
+              className={`font-display text-body-sm focus-visible:ring-action-strong sm:text-body relative z-10 min-w-max px-2 py-4 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:px-4 ${
                 activeTab === tab
-                  ? "font-semibold text-text-primary transition-colors duration-300"
-                  : "text-text-muted"
+                  ? "text-text-primary font-semibold"
+                  : "text-text-muted hover:text-text-primary"
               }`}
             >
               {tab}
             </button>
           ))}
-          <div className="absolute right-0 bottom-0 left-0 h-[2px] bg-border-subtle"></div>
+          <div className="bg-border-subtle absolute right-0 bottom-0 left-0 h-[2px]"></div>
           {/* Active section highlight */}
           <div
-            className="absolute bottom-0 h-[2px] rounded-full bg-text-primary transition-all duration-300"
+            className="bg-text-primary absolute bottom-0 h-[2px] rounded-full transition-all duration-300"
             style={{ left: indicatorStyle.left, width: indicatorStyle.width }}
           ></div>
         </div>
 
-        {/* Tab Content */}
-        {activeTab === "Cart" && renderCart()}
-        {activeTab === "Pending Orders" && renderPendingOrders()}
-        {activeTab === "Completed Orders" && renderCompletedOrders()}
+        <section
+          id="buyer-profile-panel"
+          role="tabpanel"
+          aria-labelledby={`buyer-profile-tab-${tabs.indexOf(activeTab)}`}
+          tabIndex={0}
+          className="focus-visible:ring-action-strong w-full focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+        >
+          {activeTab === "Cart" && renderCart()}
+          {activeTab === "Pending Orders" && renderPendingOrders()}
+          {activeTab === "Completed Orders" && renderCompletedOrders()}
+        </section>
       </div>
     </BuyerGuard>
   );
 };
 
-const LoadingGrid = () => (
-  <div className="grid w-full grid-cols-1 items-center justify-center gap-4 lg:grid-cols-2 lg:items-start lg:justify-start lg:gap-6">
-    {[1, 2, 3, 4].map((i) => (
-      <div
-        key={i}
-        className="relative w-full max-w-[400px] overflow-hidden rounded-card border border-border-subtle bg-surface-raised shadow-card"
-      >
-        {/* Pulse Image Skeleton maintaining the same 5:3 aspect ratio as width={500} height={300} */}
-        <div className="aspect-[500/300] w-full animate-pulse bg-border-subtle" />
-        <div className="absolute right-0 bottom-0 left-0 space-y-2 bg-white/10 p-3 backdrop-blur-sm sm:p-4">
-          <div className="h-4 w-3/4 animate-pulse rounded-control bg-white/40 sm:h-5" />
-          <div className="h-3 w-1/2 animate-pulse rounded-control bg-white/30 sm:h-4" />
-          <div className="flex justify-between pt-2">
-            <div className="h-3 w-12 animate-pulse rounded-control bg-white/30 sm:h-4 sm:w-16" />
-            <div className="h-3 w-16 animate-pulse rounded-control bg-white/30 sm:h-4 sm:w-20" />
+const CartLoadingState = () => (
+  <div
+    role="status"
+    aria-label="Loading cart"
+    aria-busy="true"
+    className="grid w-full grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-8"
+  >
+    <div className="space-y-4 sm:space-y-5">
+      {[1, 2].map((item) => (
+        <div
+          key={item}
+          className="rounded-card border-border-subtle bg-surface-raised shadow-card grid grid-cols-1 gap-4 border p-4 sm:grid-cols-[minmax(8rem,11rem)_minmax(0,1fr)] sm:gap-5 sm:p-5"
+        >
+          <div className="rounded-card bg-border-subtle mx-auto aspect-[3/4] w-full max-w-[11rem] animate-pulse sm:mx-0" />
+          <div className="space-y-4 py-1">
+            <div className="rounded-control bg-border-subtle h-5 w-3/4 animate-pulse" />
+            <div className="rounded-control bg-border-subtle h-4 w-1/2 animate-pulse" />
+            <div className="rounded-control bg-surface-subtle h-12 w-full animate-pulse" />
+            <div className="rounded-control bg-border-subtle h-5 w-1/3 animate-pulse" />
           </div>
         </div>
-      </div>
-    ))}
+      ))}
+    </div>
+    <div className="rounded-card border-border-subtle bg-surface-raised shadow-card space-y-5 border p-5 sm:p-6">
+      <div className="rounded-control bg-border-subtle h-6 w-1/2 animate-pulse" />
+      <div className="rounded-control bg-surface-subtle h-10 animate-pulse" />
+      <div className="rounded-control bg-border-subtle h-11 animate-pulse" />
+      <div className="rounded-control bg-border-subtle h-11 animate-pulse" />
+    </div>
   </div>
 );
 
-const LoadingPendingOrders = () => (
-  <div className="space-y-4 sm:space-y-6 lg:space-y-8">
-    {[1, 2, 3].map((i) => (
+const CartEmptyState = () => (
+  <div className="rounded-card border-border-subtle bg-surface-raised shadow-card flex min-h-[20rem] w-full flex-col items-center justify-center border px-5 py-12 text-center sm:min-h-[24rem]">
+    <div className="bg-surface-subtle text-text-muted flex h-14 w-14 items-center justify-center rounded-full">
+      <ShoppingCart aria-hidden="true" className="h-7 w-7" />
+    </div>
+    <h2 className="font-display text-heading-4 text-text-primary mt-5 font-semibold">
+      Your cart is empty
+    </h2>
+    <p className="font-body text-body-sm text-text-muted mt-2 max-w-sm">
+      Browse our collection to find something you love.
+    </p>
+    <Link
+      href="/explore"
+      className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover focus-visible:ring-action-strong mt-6 inline-flex min-h-11 items-center justify-center px-5 py-2 font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+    >
+      Browse artworks
+    </Link>
+  </div>
+);
+
+const OrderLoadingState = () => (
+  <div
+    role="status"
+    aria-label="Loading orders"
+    aria-busy="true"
+    className="space-y-4 sm:space-y-5"
+  >
+    {[1, 2].map((item) => (
       <div
-        key={i}
-        className="grid grid-cols-1 gap-4 rounded-card border border-border-subtle bg-surface-raised p-card shadow-card lg:grid-cols-2 lg:gap-6"
+        key={item}
+        className="rounded-card border-border-subtle bg-surface-raised shadow-card grid min-w-0 grid-cols-1 gap-5 border p-4 sm:p-5 md:grid-cols-[minmax(12rem,16rem)_minmax(0,1fr)] md:gap-6"
       >
-        {/* Left Side - Image Skeleton */}
-        <div className="flex items-center justify-center overflow-hidden">
-          <div className="h-64 w-full animate-pulse rounded-card bg-border-subtle lg:h-80" />
+        <div className="mx-auto w-full max-w-[16rem] sm:mx-0 sm:max-w-none">
+          <div className="artwork-oak-frame w-full shadow-lg">
+            <div className="artwork-oak-mat bg-border-subtle aspect-[3/4] w-full animate-pulse" />
+          </div>
         </div>
-
-        {/* Right Side - Order Details Skeleton */}
-        <div className="flex flex-col justify-between">
-          {/* Order Header */}
-          <div>
-            <div className="h-3 w-1/2 animate-pulse rounded-control bg-border-subtle sm:h-4" />
-            <div className="mt-2 h-5 w-3/4 animate-pulse rounded-control bg-border-subtle sm:h-6" />
-            <div className="mt-3 flex items-center justify-between border-b pb-3 sm:mt-4 sm:pb-4">
-              <div className="h-5 w-20 animate-pulse rounded-control bg-border-subtle sm:h-6 sm:w-24" />
-              <div className="h-3 w-16 animate-pulse rounded-control bg-border-subtle sm:h-4" />
-            </div>
+        <div className="space-y-5 py-1">
+          <div className="space-y-3">
+            <div className="rounded-control bg-border-subtle h-3 w-1/3 animate-pulse" />
+            <div className="rounded-control bg-border-subtle h-4 w-1/2 animate-pulse" />
+            <div className="rounded-control bg-border-subtle h-6 w-3/4 animate-pulse" />
           </div>
-
-          {/* Order Tracking */}
-          <div className="mt-4 sm:mt-6">
-            <div className="mb-3 h-4 w-32 animate-pulse rounded-control bg-border-subtle sm:h-5" />
-            <div className="space-y-3 sm:space-y-4">
-              {[1, 2, 3].map((j) => (
-                <div key={j} className="flex items-start gap-2 sm:gap-3">
-                  <div className="mt-1 h-2.5 w-2.5 flex-shrink-0 animate-pulse rounded-full bg-border-strong sm:h-3 sm:w-3" />
-                  <div className="min-w-0 flex-1 space-y-1">
-                    <div className="h-3 w-24 animate-pulse rounded-control bg-border-subtle sm:h-4" />
-                    <div className="h-2 w-32 animate-pulse rounded-control bg-border-subtle sm:h-3" />
-                  </div>
-                  <div className="h-2 w-16 animate-pulse rounded-control bg-border-subtle sm:h-3" />
-                </div>
-              ))}
-            </div>
+          <div className="rounded-control bg-surface-subtle h-16 animate-pulse" />
+          <div className="space-y-3">
+            <div className="rounded-control bg-border-subtle h-4 w-1/3 animate-pulse" />
+            {[1, 2, 3].map((step) => (
+              <div key={step} className="flex items-center gap-3">
+                <div className="bg-border-strong h-2.5 w-2.5 animate-pulse rounded-full" />
+                <div className="rounded-control bg-border-subtle h-4 flex-1 animate-pulse" />
+                <div className="rounded-control bg-border-subtle h-3 w-16 animate-pulse" />
+              </div>
+            ))}
           </div>
-
-          {/* Order Actions */}
-          <div className="mt-4 flex gap-3 sm:mt-6">
-            <div className="h-9 flex-1 animate-pulse rounded-control bg-border-subtle sm:h-10" />
-          </div>
+          <div className="rounded-control bg-border-subtle h-11 animate-pulse" />
         </div>
       </div>
     ))}
@@ -794,21 +1112,46 @@ const LoadingPendingOrders = () => (
 );
 
 const EmptyState = ({ message }: { message: string }) => (
-  <div className="flex min-h-[300px] flex-col items-center justify-center self-center py-8 sm:min-h-[400px] sm:py-12">
-    <div className="rounded-full bg-surface-subtle p-4 sm:p-6">
-      <ShoppingCart className="h-10 w-10 text-text-muted sm:h-12 sm:w-12" />
+  <div className="rounded-card border-border-subtle bg-surface-raised shadow-card flex min-h-[20rem] w-full flex-col items-center justify-center border px-5 py-12 text-center sm:min-h-[24rem]">
+    <div className="bg-surface-subtle text-text-muted flex h-14 w-14 items-center justify-center rounded-full">
+      <ShoppingCart aria-hidden="true" className="h-7 w-7" />
     </div>
-    <p className="font-display text-body-sm tracking-wider text-text-secondary">
+    <h2 className="font-display text-heading-4 text-text-primary mt-5 font-semibold">
+      {message}
+    </h2>
+    <p className="font-body text-body-sm text-text-muted mt-2 max-w-sm">
+      Browse our collection to find something you love.
+    </p>
+    <Link
+      href="/explore"
+      className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover focus-visible:ring-action-strong mt-6 inline-flex min-h-11 items-center justify-center px-5 py-2 font-medium text-white transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+    >
+      Browse artworks
+    </Link>
+  </div>
+);
+
+const ErrorState = ({
+  message,
+  onRetry,
+}: {
+  message: string;
+  onRetry: () => void;
+}) => (
+  <div
+    role="alert"
+    className="rounded-card border-status-danger/30 bg-surface-raised shadow-card flex min-h-[18rem] w-full flex-col items-center justify-center border px-5 py-10 text-center"
+  >
+    <p className="font-body text-body-sm text-text-primary max-w-md">
       {message}
     </p>
-    <p className="profile_content">
-      Browse our collection to find something you love
-    </p>
-    <Link href="/explore">
-      <button className="font-display mt-4 min-h-11 rounded-control bg-action-surface px-5 py-2 text-caption font-medium tracking-wider text-white transition-colors hover:bg-action-surface-hover sm:mt-6 sm:px-6 sm:py-2.5 sm:text-body-sm">
-        Browse Artworks
-      </button>
-    </Link>
+    <Button
+      type="button"
+      onClick={onRetry}
+      className="font-display rounded-control bg-action-surface text-body-sm hover:bg-action-surface-hover mt-5 min-h-11 px-5 py-2 font-medium text-white transition-colors"
+    >
+      Try again
+    </Button>
   </div>
 );
 
