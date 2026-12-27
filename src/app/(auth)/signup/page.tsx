@@ -16,11 +16,11 @@ const SignUp = () => {
             height={60}
             quality={100}
           />
-          <p className="font-body text-body-sm font-medium text-text-secondary">
+          <p className="font-bebas text-body-sm text-text-secondary font-medium tracking-wider">
             Already have an account?{" "}
             <Link
               href="/login"
-              className="font-semibold text-action-strong transition-colors hover:text-action-hover hover:underline"
+              className="text-action-strong hover:text-action-hover font-semibold transition-colors hover:underline"
             >
               Log In
             </Link>
