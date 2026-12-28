@@ -893,7 +893,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                 />
                 <textarea
                   aria-label="Collection description"
-                  maxLength={1500}
+                  maxLength={10000}
                   className="app-form-control app-form-control-compact min-h-28 resize-y font-light"
                   rows={4}
                   value={description ?? collection.description ?? ""}
