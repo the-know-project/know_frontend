@@ -30,8 +30,8 @@ import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/curre
 import CollectionNotificationPortal from "./collection-notification-portal";
 import CollectionAddToCartButton from "./collection-add-to-cart-button";
 import CollectionPaymentNotice from "./collection-payment-notice";
-import CollectionExternalLinksManager from "./collection-external-links-manager";
 import CollectionExternalLinksRow from "./collection-external-links-row";
+import CollectionDescription from "./collection-description";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -64,7 +64,6 @@ export default function SharedCollectionView({
   const collection = collectionQuery.data?.data;
   const currencyRatesQuery = useCurrencyRates();
   const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>("USD");
-  const [externalLinksDialogOpen, setExternalLinksDialogOpen] = useState(false);
   const displayAssetPriceTotal =
     collection && isFiatCurrency(collection.currency)
       ? sumConvertedCurrencyAmounts(
@@ -137,9 +136,6 @@ export default function SharedCollectionView({
   const creatorName =
     [collection.firstName, collection.lastName].filter(Boolean).join(" ") ||
     "Know Creator";
-  const isCollectionOwner = Boolean(
-    viewer?.id && collection.ownerId === viewer.id,
-  );
 
   const openAssetDetails = (asset: SharedCollectionAsset) => {
     const content: IExploreContent = {
@@ -279,9 +275,10 @@ export default function SharedCollectionView({
             <h1 className="font-heading text-heading-1 text-text-primary font-bold">
               {collection.title}
             </h1>
-            <p className="font-body text-body-sm text-text-secondary mt-3 font-light whitespace-pre-wrap">
-              {collection.description}
-            </p>
+            <CollectionDescription
+              key={collection.description ?? ""}
+              description={collection.description}
+            />
             {collection.tags?.length ? (
               <div
                 className="rounded-card bg-surface-subtle mt-3 flex w-full flex-wrap items-center gap-2 px-3 py-3"
@@ -303,9 +300,7 @@ export default function SharedCollectionView({
             ) : null}
             <CollectionExternalLinksRow
               links={collection.externalLinks ?? []}
-              isOwner={isCollectionOwner}
-              onAdd={() => setExternalLinksDialogOpen(true)}
-              onManage={() => setExternalLinksDialogOpen(true)}
+              isOwner={false}
             />
             <CollectionAddToCartButton
               collectionId={collection.id}
@@ -515,15 +510,6 @@ export default function SharedCollectionView({
           )}
         </section>
       </section>
-      {isCollectionOwner && (
-        <CollectionExternalLinksManager
-          collectionId={collection.id}
-          links={collection.externalLinks ?? []}
-          open={externalLinksDialogOpen}
-          onClose={() => setExternalLinksDialogOpen(false)}
-          onChanged={() => void collectionQuery.refetch()}
-        />
-      )}
     </main>
   );
 }

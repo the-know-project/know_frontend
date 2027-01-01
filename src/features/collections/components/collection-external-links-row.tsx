@@ -61,7 +61,7 @@ function getPlatformIcon(value: string) {
 
 function StoryRing({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex rounded-full bg-gradient-to-br from-rose-500 via-orange-400 to-amber-300 p-[3px] shadow-sm">
+    <span className="inline-flex rounded-full bg-gradient-to-br from-blue-600 via-blue-500 to-sky-400 p-[3px] shadow-sm">
       <span className="bg-surface-raised inline-flex rounded-full border-2 border-white p-[3px]">
         <span className="border-border-subtle bg-surface-subtle relative flex h-[3.75rem] w-[3.75rem] items-center justify-center overflow-hidden rounded-full border">
           {children}

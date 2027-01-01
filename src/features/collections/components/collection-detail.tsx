@@ -51,6 +51,7 @@ import CollectionAddToCartButton from "./collection-add-to-cart-button";
 import CollectionPaymentNotice from "./collection-payment-notice";
 import CollectionExternalLinksManager from "./collection-external-links-manager";
 import CollectionExternalLinksRow from "./collection-external-links-row";
+import CollectionDescription from "./collection-description";
 
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
@@ -930,7 +931,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                   aria-label="Collection description"
                   maxLength={10000}
                   className="app-form-control app-form-control-compact min-h-28 resize-y font-light"
-                  rows={4}
+                  rows={5}
                   value={description ?? collection.description ?? ""}
                   onChange={(event) => setDescription(event.target.value)}
                 />
@@ -1029,7 +1030,7 @@ export default function CollectionDetail({ collectionId }: Props) {
                   </p>
                 </div>
                 <button
-                  className="app-button-action py-2 transition-transform hover:scale-105 active:scale-95"
+                  className="app-button-action py-2 tracking-widest transition-transform hover:scale-105 active:scale-95"
                   disabled={update.isPending}
                 >
                   {update.isPending ? "Saving…" : "Save"}
@@ -1045,9 +1046,10 @@ export default function CollectionDetail({ collectionId }: Props) {
                 <h1 className="font-heading text-heading-2 text-text-primary font-bold">
                   {collection.title}
                 </h1>
-                <p className="font-body text-body-sm text-text-secondary mt-3 font-light whitespace-pre-wrap">
-                  {collection.description}
-                </p>
+                <CollectionDescription
+                  key={collection.description ?? ""}
+                  description={collection.description}
+                />
                 {tagsContent}
               </>
             )}
