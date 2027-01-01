@@ -27,6 +27,14 @@ export interface CollectionAsset {
   artViewCount?: number | null;
 }
 
+export interface CollectionExternalLink {
+  id: string;
+  title: string;
+  url: string;
+  thumbnailUrl: string | null;
+  position: number;
+}
+
 export interface Collection {
   id: string;
   ownerId: string;
@@ -50,6 +58,7 @@ export interface Collection {
   bannerPositionX: number;
   bannerPositionY: number;
   imageUrl?: string;
+  externalLinks: CollectionExternalLink[];
   assetData: CollectionAsset[];
 }
 
