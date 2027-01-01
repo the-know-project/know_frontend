@@ -30,6 +30,8 @@ import { sumConvertedCurrencyAmounts } from "@/src/features/currency/utils/curre
 import CollectionNotificationPortal from "./collection-notification-portal";
 import CollectionAddToCartButton from "./collection-add-to-cart-button";
 import CollectionPaymentNotice from "./collection-payment-notice";
+import CollectionExternalLinksManager from "./collection-external-links-manager";
+import CollectionExternalLinksRow from "./collection-external-links-row";
 
 interface SharedCollectionViewProps {
   token: string;
@@ -62,6 +64,7 @@ export default function SharedCollectionView({
   const collection = collectionQuery.data?.data;
   const currencyRatesQuery = useCurrencyRates();
   const [displayCurrency, setDisplayCurrency] = useState<FiatCurrency>("USD");
+  const [externalLinksDialogOpen, setExternalLinksDialogOpen] = useState(false);
   const displayAssetPriceTotal =
     collection && isFiatCurrency(collection.currency)
       ? sumConvertedCurrencyAmounts(
@@ -86,7 +89,7 @@ export default function SharedCollectionView({
 
   if (collectionQuery.isLoading) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-surface-subtle px-page-gutter">
+      <main className="bg-surface-subtle px-page-gutter flex min-h-screen items-center justify-center">
         <TextEffectWithExit
           text="loading collection"
           style="!font-display items-center !text-text-secondary tracking-wider"
@@ -97,17 +100,14 @@ export default function SharedCollectionView({
 
   if (isNotFound) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-3 bg-surface-subtle px-page-gutter text-center">
-        <h1 className="font-display text-heading-3 font-semibold tracking-wider text-text-primary">
+      <main className="bg-surface-subtle px-page-gutter flex min-h-screen flex-col items-center justify-center gap-3 text-center">
+        <h1 className="font-display text-heading-3 text-text-primary font-semibold tracking-wider">
           Collection not found
         </h1>
         <p className="body-copy-muted max-w-md">
           This public link may have been removed or replaced.
         </p>
-        <Link
-          href="/"
-          className="app-button-action mt-2 py-2"
-        >
+        <Link href="/" className="app-button-action mt-2 py-2">
           Go to Know
         </Link>
       </main>
@@ -116,17 +116,17 @@ export default function SharedCollectionView({
 
   if (collectionQuery.isError || !collection) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-4 bg-surface-subtle px-page-gutter text-center">
+      <main className="bg-surface-subtle px-page-gutter flex min-h-screen flex-col items-center justify-center gap-4 text-center">
         <p
           role="alert"
-          className="font-display text-body-sm tracking-wider text-status-danger"
+          className="font-display text-body-sm text-status-danger tracking-wider"
         >
           Could not load this shared collection.
         </p>
         <button
           type="button"
           onClick={() => void collectionQuery.refetch()}
-          className="font-display inline-flex min-h-11 items-center rounded-control border border-border-subtle bg-surface-raised px-4 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
+          className="font-display rounded-control border-border-subtle bg-surface-raised text-body-sm text-text-secondary hover:bg-surface-subtle inline-flex min-h-11 items-center border px-4 tracking-wider"
         >
           Try again
         </button>
@@ -137,6 +137,9 @@ export default function SharedCollectionView({
   const creatorName =
     [collection.firstName, collection.lastName].filter(Boolean).join(" ") ||
     "Know Creator";
+  const isCollectionOwner = Boolean(
+    viewer?.id && collection.ownerId === viewer.id,
+  );
 
   const openAssetDetails = (asset: SharedCollectionAsset) => {
     const content: IExploreContent = {
@@ -174,13 +177,13 @@ export default function SharedCollectionView({
   };
 
   return (
-    <main className="min-h-screen bg-surface-raised text-text-primary">
+    <main className="bg-surface-raised text-text-primary min-h-screen">
       <ArtDetails readOnly />
       <CollectionPaymentNotice />
-      <header className="flex min-h-16 items-center justify-between border-b border-border-subtle bg-surface-raised px-page-gutter">
+      <header className="border-border-subtle bg-surface-raised px-page-gutter flex min-h-16 items-center justify-between border-b">
         <Link
           href="/"
-          className="font-heading text-body-lg font-bold tracking-wide text-text-primary"
+          className="font-heading text-body-lg text-text-primary font-bold tracking-wide"
         >
           <Image
             src="/Know-Logo.png"
@@ -194,14 +197,14 @@ export default function SharedCollectionView({
           <button
             type="button"
             onClick={requireLogin}
-            className="font-display min-h-10 rounded-control border border-border-subtle bg-surface-raised px-4 text-body-sm tracking-wider text-text-secondary hover:bg-surface-subtle"
+            className="font-display rounded-control border-border-subtle bg-surface-raised text-body-sm text-text-secondary hover:bg-surface-subtle min-h-10 border px-4 tracking-wider"
           >
             Sign in to interact
           </button>
         )}
       </header>
 
-      <div className="group relative h-56 bg-border-subtle sm:h-72">
+      <div className="group bg-border-subtle relative h-56 sm:h-72">
         {collection.bannerUrl && (
           <Image
             src={collection.bannerUrl}
@@ -225,9 +228,9 @@ export default function SharedCollectionView({
         </Link>
       </div>
 
-      <section className="page-container relative z-10 pb-section-compact">
+      <section className="page-container pb-section-compact relative z-10">
         <div className="relative -mt-12">
-          <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-card border-4 border-white bg-border-strong shadow-sm">
+          <div className="rounded-card bg-border-strong relative h-24 w-24 shrink-0 overflow-hidden border-4 border-white shadow-sm">
             {collection.imageUrl && (
               <Image
                 src={collection.imageUrl}
@@ -252,10 +255,13 @@ export default function SharedCollectionView({
               type="button"
               onClick={requireLogin}
               aria-label="Sign in to like collection"
-              className="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 text-status-danger transition hover:text-status-danger/80 focus-visible:ring-2 focus-visible:ring-status-danger focus-visible:outline-none"
+              className="text-status-danger hover:text-status-danger/80 focus-visible:ring-status-danger ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-full px-1 py-1 transition focus-visible:ring-2 focus-visible:outline-none"
             >
-              <Heart aria-hidden="true" className="h-5 w-5 text-status-danger" />
-              <span className="font-body text-caption font-bold uppercase sm:text-body-sm">
+              <Heart
+                aria-hidden="true"
+                className="text-status-danger h-5 w-5"
+              />
+              <span className="font-body text-caption sm:text-body-sm font-bold uppercase">
                 {formatMetricCount(collection.numOfLikes, "like")}
               </span>
             </button>
@@ -270,24 +276,24 @@ export default function SharedCollectionView({
 
         <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_280px]">
           <div>
-            <h1 className="font-heading text-heading-1 font-bold text-text-primary">
+            <h1 className="font-heading text-heading-1 text-text-primary font-bold">
               {collection.title}
             </h1>
-            <p className="font-body mt-3 text-body-sm font-light whitespace-pre-wrap text-text-secondary">
+            <p className="font-body text-body-sm text-text-secondary mt-3 font-light whitespace-pre-wrap">
               {collection.description}
             </p>
             {collection.tags?.length ? (
               <div
-                className="mt-3 flex w-full flex-wrap items-center gap-2 rounded-card bg-surface-subtle px-3 py-3"
+                className="rounded-card bg-surface-subtle mt-3 flex w-full flex-wrap items-center gap-2 px-3 py-3"
                 aria-label="Collection tags"
               >
                 {collection.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="font-display inline-flex min-h-8 items-center gap-2 rounded-pill border border-border-subtle bg-surface-raised px-3 py-1 text-caption font-medium tracking-widest text-text-secondary"
+                    className="font-display rounded-pill border-border-subtle bg-surface-raised text-caption text-text-secondary inline-flex min-h-8 items-center gap-2 border px-3 py-1 font-medium tracking-widest"
                   >
                     <Tag
-                      className="h-4 w-4 text-text-muted"
+                      className="text-text-muted h-4 w-4"
                       aria-hidden="true"
                     />
                     {tag}
@@ -295,6 +301,12 @@ export default function SharedCollectionView({
                 ))}
               </div>
             ) : null}
+            <CollectionExternalLinksRow
+              links={collection.externalLinks ?? []}
+              isOwner={isCollectionOwner}
+              onAdd={() => setExternalLinksDialogOpen(true)}
+              onManage={() => setExternalLinksDialogOpen(true)}
+            />
             <CollectionAddToCartButton
               collectionId={collection.id}
               ownerId={collection.ownerId}
@@ -311,11 +323,14 @@ export default function SharedCollectionView({
             />
           </div>
 
-          <aside className="rounded-card bg-surface-subtle p-4 text-body-sm font-medium">
-            <div className="flex flex-wrap items-center gap-2 text-text-secondary">
+          <aside className="rounded-card bg-surface-subtle text-body-sm p-4 font-medium">
+            <div className="text-text-secondary flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-2">
-                <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
-                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
+                <Images
+                  aria-hidden="true"
+                  className="text-action-surface h-4 w-4"
+                />
+                <span className="font-body text-caption text-text-secondary sm:text-body-sm uppercase">
                   {formatMetricCount(collection.numOfArt, "asset")}
                 </span>
               </div>
@@ -323,8 +338,8 @@ export default function SharedCollectionView({
                 ·
               </span>
               <div className="flex items-center gap-2">
-                <Eye aria-hidden="true" className="h-4 w-4 text-status-info" />
-                <span className="font-body text-caption text-text-secondary uppercase sm:text-body-sm">
+                <Eye aria-hidden="true" className="text-status-info h-4 w-4" />
+                <span className="font-body text-caption text-text-secondary sm:text-body-sm uppercase">
                   {formatMetricCount(collection.numOfViews, "view")}
                 </span>
               </div>
@@ -332,7 +347,7 @@ export default function SharedCollectionView({
             <p className="mt-5 flex items-center gap-2 lg:mt-10">
               <DollarSign
                 aria-hidden="true"
-                className="h-4 w-4 text-status-success"
+                className="text-status-success h-4 w-4"
               />
               <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Collection price:{" "}
@@ -346,7 +361,10 @@ export default function SharedCollectionView({
               </span>
             </p>
             <p className="mt-2 flex items-center gap-2">
-              <Images aria-hidden="true" className="h-4 w-4 text-action-surface" />
+              <Images
+                aria-hidden="true"
+                className="text-action-surface h-4 w-4"
+              />
               <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Asset price total:{" "}
                 {displayAssetPriceTotal === null ? (
@@ -367,7 +385,7 @@ export default function SharedCollectionView({
             <p className="mt-2 flex items-center gap-2">
               <TrendingUp
                 aria-hidden="true"
-                className="h-4 w-4 text-status-warning"
+                className="text-status-warning h-4 w-4"
               />
               <span className="font-heading text-body-sm text-text-secondary capitalize">
                 Completed sales:{" "}
@@ -395,7 +413,7 @@ export default function SharedCollectionView({
           aria-label="Collection artwork"
         >
           {isFiatCurrency(collection.currency) && (
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-card border border-border-subtle bg-surface-subtle px-4 py-3">
+            <div className="rounded-card border-border-subtle bg-surface-subtle mt-5 flex flex-wrap items-center justify-between gap-3 border px-4 py-3">
               <p className="font-body text-caption text-text-secondary sm:text-body-sm">
                 Choose how prices appear across this collection.
               </p>
@@ -407,7 +425,7 @@ export default function SharedCollectionView({
               {currencyRatesQuery.isError && (
                 <p
                   role="status"
-                  className="font-body w-full text-caption text-status-warning"
+                  className="font-body text-caption text-status-warning w-full"
                 >
                   Exchange rates are unavailable; prices remain in their listed
                   currencies.
@@ -426,7 +444,7 @@ export default function SharedCollectionView({
                     type="button"
                     onClick={() => openAssetDetails(asset)}
                     aria-label={`View details for ${asset.artTitle}`}
-                    className="artwork-oak-frame group relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none active:scale-[0.99]"
+                    className="artwork-oak-frame group focus-visible:ring-action-surface relative block w-full cursor-pointer border-0 text-left shadow-lg transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:outline-none active:scale-[0.99]"
                   >
                     <div className="artwork-oak-mat aspect-[3/4] w-full overflow-hidden">
                       {asset.assetUrl && (
@@ -442,10 +460,10 @@ export default function SharedCollectionView({
                   </button>
                   <div className="flex items-center justify-between gap-3 p-3">
                     <div>
-                      <h2 className="font-heading text-body-lg font-semibold text-text-primary">
+                      <h2 className="font-heading text-body-lg text-text-primary font-semibold">
                         {asset.artTitle}
                       </h2>
-                      <p className="font-body text-caption font-light text-text-muted uppercase">
+                      <p className="font-body text-caption text-text-muted font-light uppercase">
                         <CurrencyPrice
                           amount={asset.artPrice ?? 0}
                           sourceCurrency={asset.artCurrency ?? "NGN"}
@@ -462,11 +480,11 @@ export default function SharedCollectionView({
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
                       <div
-                        className="font-body inline-flex items-center gap-1 text-caption text-text-muted"
+                        className="font-body text-caption text-text-muted inline-flex items-center gap-1"
                         aria-label={`${formatCount(asset.artViewCount)} views`}
                       >
                         <Eye
-                          className="h-3.5 w-3.5 text-text-muted"
+                          className="text-text-muted h-3.5 w-3.5"
                           aria-hidden="true"
                         />
                         {formatCount(asset.artViewCount)}
@@ -475,10 +493,10 @@ export default function SharedCollectionView({
                         type="button"
                         onClick={requireLogin}
                         aria-label={`Sign in to like ${asset.artTitle}`}
-                        className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-text-secondary transition hover:text-action-surface focus-visible:ring-2 focus-visible:ring-action-surface focus-visible:outline-none"
+                        className="text-text-secondary hover:text-action-surface focus-visible:ring-action-surface inline-flex items-center gap-1 rounded-full px-2 py-1 transition focus-visible:ring-2 focus-visible:outline-none"
                       >
                         <IconThumbUp
-                          className="h-3.5 w-3.5 text-text-muted"
+                          className="text-text-muted h-3.5 w-3.5"
                           aria-hidden="true"
                         />
                         <span className="font-body text-caption text-text-muted">
@@ -497,6 +515,15 @@ export default function SharedCollectionView({
           )}
         </section>
       </section>
+      {isCollectionOwner && (
+        <CollectionExternalLinksManager
+          collectionId={collection.id}
+          links={collection.externalLinks ?? []}
+          open={externalLinksDialogOpen}
+          onClose={() => setExternalLinksDialogOpen(false)}
+          onChanged={() => void collectionQuery.refetch()}
+        />
+      )}
     </main>
   );
 }
