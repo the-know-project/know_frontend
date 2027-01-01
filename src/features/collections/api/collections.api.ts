@@ -24,6 +24,14 @@ import type {
   CollectionPublicLinkResponse,
   SharedCollectionResponse,
 } from "../dto/collection-link.dto";
+import type {
+  CollectionExternalLinkResponse,
+  CollectionExternalLinksResponse,
+  CreateCollectionExternalLinkInput,
+  DeleteCollectionExternalLinkInput,
+  ReorderCollectionExternalLinksInput,
+  UpdateCollectionExternalLinkInput,
+} from "../dto/collection-external-link.dto";
 
 export const fetchArtistCollections = (
   artistId: string,
@@ -37,6 +45,52 @@ export const fetchArtistCollections = (
 export const fetchCollection = (collectionId: string) =>
   ApiClient.get<FetchCollectionResponse>(
     `${COLLECTIONS_ROUTES.FETCH_COLLECTIONS}?collectionId=${encodeURIComponent(collectionId)}`,
+  );
+
+const collectionExternalLinksPath = (collectionId: string) =>
+  `/api/collections/${encodeURIComponent(collectionId)}/external-links`;
+
+export const createCollectionExternalLink = (
+  input: CreateCollectionExternalLinkInput,
+) => {
+  const body = new FormData();
+  body.append("title", input.title);
+  body.append("url", input.url);
+  if (input.thumbnail) body.append("thumbnail", input.thumbnail);
+  return ApiClient.post<CollectionExternalLinkResponse>(
+    collectionExternalLinksPath(input.collectionId),
+    body,
+    { headers: { "Content-Type": undefined } },
+  );
+};
+
+export const updateCollectionExternalLink = (
+  input: UpdateCollectionExternalLinkInput,
+) => {
+  const body = new FormData();
+  if (input.title !== undefined) body.append("title", input.title);
+  if (input.thumbnail) body.append("thumbnail", input.thumbnail);
+  if (input.removeThumbnail) body.append("removeThumbnail", "true");
+  return ApiClient.patch<CollectionExternalLinkResponse>(
+    `${collectionExternalLinksPath(input.collectionId)}/${encodeURIComponent(input.linkId)}`,
+    body,
+    { headers: { "Content-Type": undefined } },
+  );
+};
+
+export const deleteCollectionExternalLink = (
+  input: DeleteCollectionExternalLinkInput,
+) =>
+  ApiClient.delete<CollectionExternalLinkResponse>(
+    `${collectionExternalLinksPath(input.collectionId)}/${encodeURIComponent(input.linkId)}`,
+  );
+
+export const reorderCollectionExternalLinks = (
+  input: ReorderCollectionExternalLinksInput,
+) =>
+  ApiClient.put<CollectionExternalLinksResponse>(
+    `${collectionExternalLinksPath(input.collectionId)}/reorder`,
+    { linkIds: input.linkIds },
   );
 
 const collectionResourcePath = (target: CollectionNotificationTarget) => {
