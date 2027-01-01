@@ -19,6 +19,7 @@ import {
   X,
   SlidersHorizontal,
   Share2,
+  Link2,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -48,6 +49,9 @@ import CollectionPublicLinkDialog from "./collection-public-link-dialog";
 import CollectionNotificationPortal from "./collection-notification-portal";
 import CollectionAddToCartButton from "./collection-add-to-cart-button";
 import CollectionPaymentNotice from "./collection-payment-notice";
+import CollectionExternalLinksManager from "./collection-external-links-manager";
+import CollectionExternalLinksRow from "./collection-external-links-row";
+
 import { useCurrencyRates } from "@/src/features/currency/hooks/use-currency-rates";
 import { CurrencyPrice } from "@/src/features/currency/components/currency-price";
 import { CurrencySelector } from "@/src/features/currency/components/currency-selector";
@@ -55,6 +59,11 @@ import {
   convertCurrencyAmount,
   sumConvertedCurrencyAmounts,
 } from "@/src/features/currency/utils/currency.utils";
+import {
+  getCollectionMutationErrorMessage,
+  showCollectionMutationLoading,
+  showCollectionMutationResult,
+} from "../utils/collection-toast";
 
 interface Props {
   collectionId: string;
@@ -295,6 +304,7 @@ export default function CollectionDetail({ collectionId }: Props) {
     "middle" | "high" | "premium" | null
   >(null);
   const [publicLinkDialogOpen, setPublicLinkDialogOpen] = useState(false);
+  const [externalLinksDialogOpen, setExternalLinksDialogOpen] = useState(false);
   const collectionQuery = useCollection(collectionId);
   const currencyRatesQuery = useCurrencyRates();
   const categoriesQuery = useGetCategories();
@@ -557,6 +567,7 @@ export default function CollectionDetail({ collectionId }: Props) {
 
   const save = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const toastId = showCollectionMutationLoading("Saving collection changes");
     update.mutate(
       {
         collectionId,
@@ -580,6 +591,20 @@ export default function CollectionDetail({ collectionId }: Props) {
           setProfileImage(null);
           setBannerPositionX(null);
           setBannerPositionY(null);
+          showCollectionMutationResult(
+            toastId,
+            "success",
+            "Collection saved",
+            "Your collection changes were saved.",
+          );
+        },
+        onError: (error) => {
+          showCollectionMutationResult(
+            toastId,
+            "error",
+            "Could not save collection",
+            getCollectionMutationErrorMessage(error),
+          );
         },
       },
     );
@@ -771,6 +796,16 @@ export default function CollectionDetail({ collectionId }: Props) {
             >
               <Share2 className="h-4 w-4" aria-hidden="true" />
               Manage link
+            </button>
+          )}
+          {owner && (
+            <button
+              type="button"
+              onClick={() => setExternalLinksDialogOpen(true)}
+              className="font-bebas inline-flex min-h-11 items-center gap-2 rounded-full border border-white/30 bg-black/55 px-4 text-sm font-medium tracking-wider text-white shadow-md backdrop-blur transition hover:bg-black/75 focus-visible:ring-2 focus-visible:ring-white focus-visible:outline-none"
+            >
+              <Link2 className="h-4 w-4" aria-hidden="true" />
+              External links
             </button>
           )}
         </div>
@@ -1016,6 +1051,12 @@ export default function CollectionDetail({ collectionId }: Props) {
                 {tagsContent}
               </>
             )}
+            <CollectionExternalLinksRow
+              links={collection.externalLinks ?? []}
+              isOwner={owner}
+              onAdd={() => setExternalLinksDialogOpen(true)}
+              onManage={() => setExternalLinksDialogOpen(true)}
+            />
             <CollectionAddToCartButton
               collectionId={collection.id}
               ownerId={collection.ownerId}
@@ -1531,6 +1572,14 @@ export default function CollectionDetail({ collectionId }: Props) {
         open={canManagePublicLink && publicLinkDialogOpen}
         onClose={() => setPublicLinkDialogOpen(false)}
       />
+      {owner && (
+        <CollectionExternalLinksManager
+          collectionId={collectionId}
+          links={collection.externalLinks ?? []}
+          open={externalLinksDialogOpen}
+          onClose={() => setExternalLinksDialogOpen(false)}
+        />
+      )}
       <ArtDetails />
     </main>
   );
