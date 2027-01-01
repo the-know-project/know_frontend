@@ -1,3 +1,5 @@
+import type { CollectionExternalLink } from "../types/collection.types";
+
 export interface CollectionPublicLink {
   token: string;
   createdAt: string;
@@ -49,6 +51,7 @@ export interface SharedCollection {
   assetPriceTotal: string;
   completedSalesVolume: string;
   createdAt: string;
+  externalLinks: CollectionExternalLink[];
   assets: SharedCollectionAsset[];
 }
 
